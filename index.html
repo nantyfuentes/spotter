@@ -647,7 +647,7 @@ function historyV() {
     });
     h += "</div>";
   }
-  h += '<button class="btn" data-act="backup">Copy backup (JSON)</button><div id="bk" class="mut small" style="margin-top:8px"></div><div class="mut small" style="margin-top:18px">Signed in as ' + esc(userMail) + '</div><button class="link" data-act="signout">Sign out</button>';
+  h += '<button class="btn" data-act="backup">Copy backup (JSON)</button><button class="btn" data-act="impOpen">Import backup</button><div id="bk" class="mut small" style="margin-top:8px"></div><div class="mut small" style="margin-top:18px">Signed in as ' + esc(userMail) + '</div><button class="link" data-act="signout">Sign out</button>';
   return h;
 }
 function render() {
@@ -782,6 +782,28 @@ function act(a, d) {
       view = { name: "home" }; render(); break;
     case "signin": signIn(); break;
     case "signout": signOut(); break;
+    case "impOpen":
+      $("#bk").innerHTML = '<textarea id="impTxt" class="txt" rows="5" placeholder="Paste backup JSON here" style="width:100%"></textarea><button class="btn primary" data-act="impGo">Import</button>';
+      break;
+    case "impGo":
+      var out2 = $("#bk"), raw = ($("#impTxt").value || "").trim(), imp;
+      try { imp = JSON.parse(raw); } catch (x) { imp = null; }
+      if (!imp || !Array.isArray(imp.sessions)) { out2.insertAdjacentHTML("afterbegin", '<div class="note">That doesn\u2019t look like a Spotter backup.</div>'); break; }
+      var have = {}; sessions.forEach(function (q) { have[q.id] = 1; });
+      var added = 0;
+      imp.sessions.forEach(function (q) {
+        if (!q || !q.id || have[q.id]) return;
+        sessions.unshift(q); added++;
+        if (appRef) appRef.collection("sessions").doc(q.id).set(q).catch(function () {});
+      });
+      var rtxt = "";
+      if (Array.isArray(imp.routines) && imp.routines.length && confirm("Also replace your current routines (weights, order) with the ones in this backup?")) {
+        S.routines = clone(imp.routines); if (imp.settings) S.settings = clone(imp.settings); rtxt = " Routines replaced.";
+      }
+      save(); localSave();
+      render();
+      $("#bk").textContent = "Imported " + added + " session" + (added === 1 ? "" : "s") + "." + rtxt;
+      break;
     case "backup":
       var txt = JSON.stringify({ routines: S.routines, settings: S.settings, sessions: sessions });
       var out = $("#bk");
