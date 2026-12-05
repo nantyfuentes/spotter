@@ -200,7 +200,7 @@ function signIn() {
   loginErr = "";
   var p = new firebase.auth.GoogleAuthProvider();
   auth.signInWithPopup(p).catch(function (e) {
-    if (e && (e.code === "auth/popup-blocked" || e.code === "auth/operation-not-supported-in-this-environment")) { auth.signInWithRedirect(p); return; }
+    if (e && (e.code === "auth/popup-blocked" || e.code === "auth/operation-not-supported-in-this-environment")) { loginErr = "The sign-in window was blocked. Open this page directly in Safari (not inside another app) and try again."; render(); return; }
     if (e && (e.code === "auth/popup-closed-by-user" || e.code === "auth/cancelled-popup-request")) return;
     loginErr = "Sign-in failed (" + ((e && e.code) || "unknown") + ").";
     render();
