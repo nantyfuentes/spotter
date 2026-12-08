@@ -53,8 +53,8 @@ h1{font-size:24px;margin:0;font-weight:700}h2{font-size:20px;margin:0 0 4px;font
 .stepper input.err{background:#3a1a1a}
 .rest{display:flex;justify-content:space-between;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
 .rest.go{background:#183018;border-color:var(--ok)}
-.rtime{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums}
-.rbtns{display:flex;gap:8px}
+.rtime{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rbtns{display:flex;gap:6px;flex:none}.rbtns .btn.sm{white-space:nowrap;font-size:13px;padding:0 12px}
 .tag{display:inline-block;font-size:12px;font-weight:600;color:var(--acc);border:1px solid var(--acc);padding:2px 8px;border-radius:99px;margin-bottom:4px}
 input[type=text],input[type=number],textarea,.txt{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:10px;color:var(--text);font:inherit;font-size:16px;padding:10px 12px}
 textarea{min-height:70px;resize:vertical}
@@ -71,10 +71,10 @@ details{border-top:1px solid var(--line);padding:10px 0}details:first-of-type{bo
 summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
 .back{background:none;border:0;color:var(--acc);font:inherit;font-weight:600;padding:6px 0}
 .pin{position:sticky;bottom:calc(58px + env(safe-area-inset-bottom));background:var(--bg);padding:0 0 8px;margin-top:4px}
-.sets{display:flex;gap:6px;margin:10px 0 2px}
-.sets b{flex:1;min-width:0;height:36px;border-radius:10px;background:var(--card2);border:1px solid var(--line);color:var(--mut);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600}
-.sets b.d{background:#183018;border-color:var(--ok);color:var(--ok)}
-.sets b.c{background:var(--acc);border-color:var(--acc);color:var(--acct)}
+.sets{display:flex;gap:10px;margin:12px 0 14px}
+.sets i{width:12px;height:12px;border-radius:50%;border:2px solid var(--line);flex:none}
+.sets i.d{background:var(--ok);border-color:var(--ok)}
+.sets i.c{background:var(--acc);border-color:var(--acc);box-shadow:0 0 0 4px rgba(200,242,61,.22)}
 .hero{margin:10px 0 4px;border-radius:14px;overflow:hidden;background:var(--card2);border:1px solid var(--line)}
 .hero img{display:block;width:100%;height:auto}
 .thumb{width:52px;height:52px;border-radius:10px;object-fit:cover;object-position:12% center;background:var(--card2);flex:none;border:1px solid var(--line)}
@@ -105,6 +105,40 @@ button.mchip{font:inherit;font-size:14px;min-height:40px;padding:0 14px;cursor:p
 .gh{margin:14px 0 2px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
 .srow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-top:1px solid var(--line);cursor:pointer;min-height:60px}
 .srow:first-child{border-top:0}
+.restbar{position:fixed;left:0;right:0;bottom:0;z-index:15;background:rgba(13,14,17,.97);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.fillbtn{position:relative;overflow:hidden;border-color:var(--acc);display:flex;align-items:center;justify-content:center;white-space:nowrap;min-height:64px}
+.fillbtn>span:first-child,.fillbtn .rfill{flex-direction:column;gap:2px}
+.fillbtn>span:first-child{display:flex;align-items:center}
+.fillbtn .rl{font-size:19px;font-weight:700;line-height:1.1}
+.fillbtn .rs{font-size:13px;font-weight:600;opacity:.75;font-variant-numeric:tabular-nums;line-height:1.1}
+.fillbtn .rfill{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--acc);color:var(--acct);pointer-events:none;clip-path:inset(0 100% 0 0);transition:clip-path .35s ease-out}
+.nx{margin-top:0;margin-bottom:10px}
+.nximg{border-radius:10px;overflow:hidden;background:#0d0e11;margin-bottom:10px}
+.nximg img{display:block;width:100%;height:auto;max-height:180px;object-fit:contain}
+.restbar.go{background:#13281a;border-top-color:var(--ok)}
+.restin{max-width:480px;margin:0 auto;display:flex;gap:10px}
+.restin .btn{margin-top:0;white-space:nowrap}
+.restin .btn.big{flex:1;min-width:0;font-size:19px}
+.restin .btn.sec{flex:none;width:84px;min-height:64px}
+#rt{font-variant-numeric:tabular-nums}
+.effs{margin-top:2px}
+.eff{-webkit-appearance:none;appearance:none;display:block;width:100%;height:36px;margin:0;background:transparent;outline:none}
+.eff::-webkit-slider-runnable-track{height:12px;border-radius:99px;background:linear-gradient(90deg,#2a2e37 0%,#4ade80 20%,#a3e635 40%,#fbbf24 60%,#fb923c 80%,#f87171 100%)}
+.eff::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:36px;height:36px;margin-top:-12px;border-radius:50%;background:var(--tc,#6b7280);border:4px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.eff::-moz-range-track{height:12px;border-radius:99px;background:linear-gradient(90deg,#2a2e37 0%,#4ade80 20%,#a3e635 40%,#fbbf24 60%,#fb923c 80%,#f87171 100%)}
+.eff::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--tc,#6b7280);border:4px solid #fff}
+.effticks{position:relative;height:20px;margin-top:2px}
+.effticks span{position:absolute;top:0;transform:translateX(-50%);font-size:13px;font-weight:700}
+.etag{display:inline-flex;align-items:center;gap:5px;margin-left:10px;font-size:12px;color:var(--ec)}
+.etag i{width:9px;height:9px;border-radius:50%;background:var(--ec)}
+.lt{margin:0 0 12px}
+.ltr{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px}
+.ltc{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
+.ltc.cur{color:var(--text);font-weight:700}
+.ltc i{width:10px;height:10px;border-radius:50%;border:2px solid var(--line);flex:none}
+.zoom{position:fixed;inset:0;background:#000;z-index:40;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none}
+.zoom img{width:100%;height:auto;max-height:100%;object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+.zx{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:2;width:48px;height:48px;border-radius:50%;border:0;background:rgba(30,33,40,.9);color:#fff;font-size:20px}
 </style>
 </head>
 <body>
@@ -301,7 +335,62 @@ function suggested() {
 function getRoutine(id) { return S.routines.find(function (r) { return r.id === id; }); }
 function imgSrc(ex) { var i = (window.EXINFO || {})[ex.id]; return i && i.imgs && i.imgs[0] || ''; }
 function thumbH(ex) { var s = imgSrc(ex); return s ? '<img class="thumb" alt="" src="' + esc(s) + '">' : '<div class="thumb ph">' + esc(String(ex.name || '?').trim().charAt(0).toUpperCase()) + '</div>'; }
-function setsBar(ex, st, a) { var dn = a.logs[ex.id] || [], h = '<div class="sets">'; for (var i = 0; i < ex.sets; i++) h += '<b class="' + (dn[i] ? 'd' : i === st.setIdx ? 'c' : '') + '">' + (dn[i] ? '✓ ' : '') + (i + 1) + '</b>'; return h + '</div>'; }
+var EFF = [null,
+  { n: "Easy", d: "4+ reps left" },
+  { n: "Moderate", d: "about 3 left" },
+  { n: "Hard", d: "about 2 left" },
+  { n: "Near failure", d: "about 1 left" },
+  { n: "Failure", d: "couldn't do another rep" }];
+var EFFRGB = [[74, 222, 128], [163, 230, 53], [251, 191, 36], [251, 146, 60], [248, 113, 113]];
+function effC(e) {
+  var x = Math.max(1, Math.min(5, e)) - 1, i = Math.min(3, Math.floor(x)), t = x - i, a = EFFRGB[i], b = EFFRGB[i + 1];
+  return "rgb(" + a.map(function (v, k) { return Math.round(v + (b[k] - v) * t); }).join(",") + ")";
+}
+function effL(e) { return Math.max(1, Math.min(5, Math.round(e))); }
+function effLabel(e) { var L = effL(e), f = EFF[L]; return e ? '<b style="color:' + effC(e) + '">' + L + ' · ' + f.n + '</b> <span class="mut">' + f.d + '</span>' : ''; }
+function effTag(e) { return e ? '<span class="etag" style="--ec:' + effC(e) + '"><i></i>' + EFF[effL(e)].n + '</span>' : ''; }
+function effRow(e, k) {
+  e = e || 0;
+  var h = '<div class="fl" style="margin:0 0 12px"><label>How hard was it? (optional)</label><div class="effs"><input type="range" class="eff" data-k="' + esc(k || "") + '" min="0" max="5" step="any" value="' + e + '" style="--tc:' + (e ? effC(e) : '#6b7280') + '" aria-label="How hard was it"><div class="effticks">';
+  for (var i = 1; i <= 5; i++) h += '<span style="left:calc(18px + ' + (i / 5) + ' * (100% - 36px));color:' + effC(i) + '">' + i + '</span>';
+  return h + '</div></div><div class="effcap small" style="margin-top:6px;min-height:20px">' + (e ? effLabel(e) : '<span class="mut">Slide to rate</span>') + '</div></div>';
+}
+function effPaint(el, e) {
+  var bx = el.closest(".fl"), sl = el, cp = bx && bx.querySelector(".effcap"); if (sl) sl.style.setProperty("--tc", e ? effC(e) : "#6b7280");
+  if (cp) cp.innerHTML = e ? effLabel(e) : '<span class="mut">Slide to rate</span>';
+}
+function logAt(k) {
+  var a = S.active, q = String(k || "").split("|"); if (!a || q.length < 2) return null;
+  return (a.logs[q[0]] || [])[parseInt(q[1], 10)] || null;
+}
+function prevLogged() {
+  var a = S.active; if (!a) return null;
+  var ps = stepCtx().steps[a.idx - 1];
+  return ps ? ((a.logs[ps.exId] || [])[ps.setIdx] || null) : null;
+}
+function lastStrip(last, hi) {
+  var cs = last.sets[hi], h = '<div class="lt"><span class="mut small">Last time · ' + ago(last.ts) + '</span><div class="ltr">';
+  last.sets.forEach(function (q, i) {
+    var c = q.e ? effC(q.e) : "";
+    h += '<span class="ltc' + (i === hi ? ' cur' : '') + '"><i' + (c ? ' style="background:' + c + ';border-color:' + c + '"' : '') + '></i>' + num(q.w) + '×' + q.r + '</span>';
+  });
+  return h + '</div>' + (cs && cs.e ? '<div class="small" style="margin-top:6px">Set ' + (hi + 1) + ': ' + effLabel(cs.e) + '</div>' : '') + '</div>';
+}
+function rfp(a) { var t = a.restTotal || 0, rem = Math.ceil((a.restUntil - Date.now()) / 1000); return t > 0 && rem > 0 ? Math.max(0, Math.min(100, (t - rem) / t * 100)) : 100; }
+function nextCard(cst, snap) {
+  var list = cst.key.indexOf("ss:") === 0 ? snap.filter(function (e) { return e.ss && "ss:" + snap.find(function (x) { return x.ss === e.ss; }).id === cst.key; }) : [snap.find(function (e) { return e.id === cst.exId; })];
+  var h = '<div class="mut small" style="margin:14px 0 6px">Next exercise' + (list.length > 1 ? ' · superset' : '') + '</div>';
+  list.forEach(function (e) {
+    var inf = (window.EXINFO || {})[e.id], src = inf && inf.imgs && inf.imgs[0] || imgSrc(e), last = lastFor(e.id);
+    h += '<div class="card nx">' + (src ? '<div class="nximg" data-act="zoom" data-src="' + esc(src) + '"><img alt="" src="' + esc(src) + '"></div>' : '') +
+      '<h3 data-act="exDetail" data-id="' + esc(e.id) + '" style="cursor:pointer;margin:0 0 4px">' + esc(e.name) + ' <span class="mut">›</span></h3>' +
+      '<div class="hl" style="font-size:15px">' + esc(planText(e)) + '</div>' +
+      (e.note ? '<div class="info" style="margin-top:10px"><div><span class="k">Setup</span><span class="note">' + esc(e.note) + '</span></div></div>' : '') +
+      (last ? lastStrip(last, 0) : '<div class="mut small" style="margin-top:8px">First time doing this one</div>') + '</div>';
+  });
+  return h;
+}
+function setsBar(ex, st, a) { var dn = a.logs[ex.id] || [], h = '<div class="sets" aria-hidden="true">'; for (var i = 0; i < ex.sets; i++) h += '<i class="' + (dn[i] ? 'd' : i === st.setIdx ? 'c' : '') + '"></i>'; return h + '</div>'; }
 function isBlank(r) { return !r.exercises.length && r.name === 'New routine' && !sessions.some(function (s) { return s.routineId === r.id; }); }
 function cleanBlank() { var n = S.routines.length; S.routines = S.routines.filter(function (r) { return !isBlank(r) || (view.name === 'routine' && view.id === r.id); }); if (S.routines.length !== n) save(); }
 function leaveRoutine() { if (view.name !== 'routine') return; var r = getRoutine(view.id); if (r && isBlank(r)) { S.routines = S.routines.filter(function (x) { return x !== r; }); save(); } }
@@ -421,13 +510,10 @@ function stepCtx() {
 }
 function setCur() {
   var c = stepCtx(); if (!c.st) return;
-  var last = lastFor(c.ex.id), si = c.st.setIdx, w, r;
-  var done = (c.a.logs[c.ex.id] || []).filter(Boolean);
-  if (last) {
-    var ls = last.sets[si] || last.sets[last.sets.length - 1]; w = ls.w; r = ls.r;
-  } else if (done.length) {
-    w = done[done.length - 1].w; r = done[done.length - 1].r;
-  } else { w = planW(c.ex, si); r = lastNum(c.ex.reps); }
+  var si = c.st.setIdx, logs = c.a.logs[c.ex.id] || [], prev = si > 0 ? logs[si - 1] : null, w, r;
+  // plan weight for this set, unless the previous set today was logged at a different weight than planned: then carry it forward
+  w = prev && prev.w !== planW(c.ex, si - 1) ? prev.w : planW(c.ex, si);
+  r = lastNum(c.ex.reps);
   cur = { w: w, r: r };
 }
 function logSet() {
@@ -489,9 +575,10 @@ setInterval(function () {
   var rt = $("#rt"), box = $("#rest");
   if (a.restUntil && rt && box) {
     var rem = (a.restUntil - Date.now()) / 1000;
-    if (rem > 0) { rt.textContent = mmss(Math.ceil(rem)); box.classList.remove("go"); }
+    var rx = [].slice.call(document.querySelectorAll(".rtx")), rf = $("#rfill"); if (rf) rf.style.clipPath = "inset(0 " + (100 - rfp(a)) + "% 0 0)";
+    if (rem > 0) { rx.forEach(function (n) { n.textContent = mmss(Math.ceil(rem)); }); box.classList.remove("go"); }
     else {
-      rt.textContent = "Go · +" + mmss(Math.ceil(-rem)); box.classList.add("go");
+      rx.forEach(function (n) { n.textContent = "+" + mmss(Math.ceil(-rem)); }); box.classList.add("go");
       if (!a.beeped) { a.beeped = true; beep(); }
     }
   }
@@ -551,14 +638,33 @@ function liveV() {
   var nxt = steps[a.idx + 1], nex = nxt ? a.snap.find(function (e) { return e.id === nxt.exId; }) : null;
   var h = '<div class="top"><div><span class="mut small">' + esc(a.routineName) + ' · <span id="elapsed">' + mmss((Date.now() - a.startedAt) / 1000) + '</span></span></div><button class="btn sm" data-act="end">End</button></div>';
   h += '<div class="prog">' + prog + "</div>";
-  if (a.restUntil) h += '<div class="rest" id="rest"><div><div class="mut small">' + esc(a.restLbl) + '</div><div class="rtime" id="rt">' + mmss(Math.max(0, Math.ceil((a.restUntil - Date.now()) / 1000))) + '</div></div><div class="rbtns"><button class="btn sm" data-act="radd">+15s</button><button class="btn sm" data-act="rskip">Skip</button></div></div>';
+  var h0 = h;
+  if (a.restUntil) h += '<div class="rest" id="rest"><div><div class="mut small">' + esc(a.restLbl) + '</div><div class="rtime" id="rt">' + mmss(Math.max(0, Math.ceil((a.restUntil - Date.now()) / 1000))) + '</div></div><div class="rbtns"><button class="btn sm" data-act="radd">+15s</button><button class="btn sm" data-act="rskip" id="rskipb">' + (Date.now() >= a.restUntil ? "Next set" : "Skip") + '</button></div></div>';
+  var pst = steps[a.idx - 1], pex = pst && a.snap.find(function (e) { return e.id === pst.exId; }), pl = pex && (a.logs[pex.id] || [])[pst.setIdx];
+  if (a.restUntil && pl) {
+    h = h0;
+    for (var kk = pst.pos; kk >= 0; kk--) {
+      var rs = steps[a.idx - 1 - kk], rx = rs && a.snap.find(function (e) { return e.id === rs.exId; }), rl = rx && (a.logs[rx.id] || [])[rs.setIdx];
+      if (!rl) continue;
+      var rk = rx.id + "|" + rs.setIdx;
+      h += '<div class="card" style="margin-top:' + (kk === pst.pos ? 0 : 12) + 'px"><div class="mut small">Set ' + (rs.setIdx + 1) + ' of ' + rx.sets + ' logged' + (pst.len > 1 ? ' · superset' : '') + '</div><h3>' + esc(rx.name) + '</h3>' + setsBar(rx, { setIdx: -1 }, a) + '<div class="hl" style="font-size:22px;margin:4px 0 10px">' + num(rl.w) + ' ' + esc(rx.label || 'lb') + ' × ' + rl.r + '</div>' + effRow(rl.e, rk) + '<div class="fl" style="margin:0"><label>Comment (optional)</label><textarea data-field="scmt" data-k="' + esc(rk) + '">' + esc(rl.c || '') + '</textarea></div></div>';
+    }
+    var cst = steps[a.idx], cex = cst && a.snap.find(function (e) { return e.id === cst.exId; });
+    if (cex && cst.key !== pst.key) h += nextCard(cst, a.snap);
+    else if (cex) h += '<div class="mut small" style="margin-top:12px">Next: ' + esc(cex.name) + ' · set ' + (cst.setIdx + 1) + ' of ' + cex.sets + '</div>';
+    h += '<div class="row" style="margin-top:8px;flex-wrap:wrap"><button class="link" data-act="undo">Undo last set</button><button class="link" data-act="skip">Skip exercise</button><button class="link" data-act="liveAdd">+ Add exercise</button></div>';
+    var gone = Date.now() >= a.restUntil, lbl = cst ? (pst.key === cst.key ? 'Start set ' + (cst.setIdx + 1) : 'Next exercise') : 'Next';
+    h += '<div style="height:120px"></div><div class="restbar' + (gone ? ' go' : '') + '" id="rest"><div class="restin"><button class="btn big fillbtn" data-act="rskip"><span>' + '<span class="rl">' + lbl + '</span><span class="rs"><span id="rt" class="rtx">' + (gone ? '+' + mmss(Math.ceil((Date.now() - a.restUntil) / 1000)) : mmss(Math.ceil((a.restUntil - Date.now()) / 1000))) + '</span></span></span><span class="rfill" id="rfill" aria-hidden="true" style="clip-path:inset(0 ' + (100 - rfp(a)) + '% 0 0)"><span class="rl">' + lbl + '</span><span class="rs"><span class="rtx">' + (gone ? '+' + mmss(Math.ceil((Date.now() - a.restUntil) / 1000)) : mmss(Math.ceil((a.restUntil - Date.now()) / 1000))) + '</span></span></span></button><button class="btn sec" data-act="radd">+15s</button></div></div>';
+    return h;
+  }
   h += '<div class="mut small">Exercise ' + exNo + " of " + keys.length + "</div>";
   if (st.len > 1) h += '<div class="tag">Superset ' + (st.pos + 1) + "/" + st.len + "</div>";
   h += '<h2 data-act="exDetail" data-id="' + esc(ex.id) + '" style="cursor:pointer">' + esc(ex.name) + ' <span class="mut">›</span></h2><div class="mut">Set ' + (st.setIdx + 1) + " of " + ex.sets + "</div>";
   h += setsBar(ex, st, a);
-  var src = imgSrc(ex);
-  if (src && st.setIdx === 0) h += '<div class="hero" data-act="exDetail" data-id="' + esc(ex.id) + '"><img onload="this.classList.add(\'in\');this.parentNode.classList.add(\'ld\')" onerror="this.parentNode.classList.add(\'ld\')" alt="' + esc(ex.name) + '" src="' + esc(src) + '"></div>';
-  h += '<div class="info"><div><span class="k">Last time</span>' + (last ? fmtSets(last.sets, st.setIdx) + ' <span class="mut small">· ' + ago(last.ts) + "</span>" : '<span class="mut">first time</span>') + '</div><div><span class="k">Plan</span>' + esc(planText(ex)) + "</div>" + (ex.note ? '<div><span class="k">Setup</span><span class="note">' + esc(ex.note) + "</span></div>" : "") + "</div>";
+  var inf = (window.EXINFO || {})[ex.id], pics = inf && inf.imgs && inf.imgs.length ? inf.imgs : (imgSrc(ex) ? [imgSrc(ex)] : []), two = pics.length > 1;
+  if (pics.length) h += '<div class="gal">' + pics.map(function (p, i) { return '<div class="slide" data-act="zoom" data-src="' + esc(p) + '"><img onload="this.classList.add(\'in\');this.parentNode.classList.add(\'ld\')" onerror="this.parentNode.classList.add(\'ld\')" alt="' + esc(ex.name) + (two ? (i ? ' end position' : ' start position') : '') + '" src="' + esc(p) + '">' + (two ? '<span class="cap">' + (i ? 'End' : 'Start') + '</span>' : '') + '</div>'; }).join('') + '</div>';
+  if (last && last.sets.some(function (q) { return q && q.e; })) h += lastStrip(last, st.setIdx);
+  if (ex.note) h += '<div class="info"><div><span class="k">Setup</span><span class="note">' + esc(ex.note) + "</span></div></div>";
   h += '<div class="inputs"><div class="field"><label>Weight (' + esc(ex.label || "lb") + ')</label><div class="stepper"><button data-act="wm" aria-label="Less weight">−</button><input id="w" inputmode="decimal" value="' + num(cur.w) + '"><button data-act="wp" aria-label="More weight">+</button></div></div>' +
     '<div class="field"><label>Reps</label><div class="stepper"><button data-act="rm" aria-label="Fewer reps">−</button><input id="r" inputmode="numeric" value="' + cur.r + '"><button data-act="rp" aria-label="More reps">+</button></div></div></div>';
   h += '<button class="btn primary big" data-act="log">Log set ' + (st.setIdx + 1) + "</button>";
@@ -628,7 +734,7 @@ function sessionV() {
   if (!(s.exercises || []).length) h += '<div class="mut">No exercises recorded.</div>';
   (s.exercises || []).forEach(function (e) {
     h += '<div class="ex"><div style="flex:1"><b>' + esc(e.name) + '</b>';
-    if (e.sets && e.sets.length) e.sets.forEach(function (q, i) { h += '<div class="mut small" style="margin-top:4px">Set ' + (i + 1) + ' · <span style="color:var(--text)">' + num(q.w) + ' ' + esc(e.label || 'lb') + ' × ' + q.r + '</span></div>'; });
+    if (e.sets && e.sets.length) e.sets.forEach(function (q, i) { h += '<div class="mut small" style="margin-top:4px">Set ' + (i + 1) + ' · <span style="color:var(--text)">' + num(q.w) + ' ' + esc(e.label || 'lb') + ' × ' + q.r + '</span>' + effTag(q.e) + '</div>' + (q.c ? '<div class="small note" style="margin-top:2px">' + esc(q.c) + '</div>' : ''); });
     else h += '<div class="last">skipped</div>';
     h += '</div></div>';
   });
@@ -688,8 +794,14 @@ document.addEventListener("input", function (e) {
   var t = e.target;
   if (t.id === "w") { t.classList.remove("err"); var v = parseFloat(String(t.value).replace(",", ".")); if (!isNaN(v)) cur.w = v; }
   if (t.id === "r") { t.classList.remove("err"); var q = parseInt(t.value, 10); if (!isNaN(q)) cur.r = q; }
+  if (t.classList && t.classList.contains("eff") && S.active) { var fv = parseFloat(t.value) || 0, ev = fv < 0.5 ? 0 : Math.min(5, Math.max(1, fv)), po3 = logAt(t.dataset.k); if (po3) { if (ev) po3.e = Math.round(ev); else delete po3.e; } effPaint(t, ev); }
+  if (t.dataset && t.dataset.field === "scmt" && S.active) {
+    var po = logAt(t.dataset.k);
+    if (po) { po.c = t.value; save(); }
+  }
 });
 document.addEventListener("change", function (e) {
+  if (e.target.classList && e.target.classList.contains("eff")) { var lv = Math.round(Math.max(0, Math.min(5, parseFloat(e.target.value) || 0))); e.target.value = lv; effPaint(e.target, lv); save(); return; }
   var f = e.target.dataset && e.target.dataset.field; if (!f) return;
   if (f === "rname") { var r = getRoutine(view.id); if (r) { r.name = e.target.value.trim() || r.name; save(); } }
   if (f === "trest") { var n = parseInt(e.target.value, 10); if (!isNaN(n) && n >= 0) { S.settings.transitionRest = n; save(); } }
@@ -768,9 +880,11 @@ function act(a, d) {
       insertEx({ id: "x" + rid(), name: nm, sets: ns, reps: $("#lf-reps").value.trim() || "10", wts: isNaN(wv) ? [] : [wv], label: "lb", rest: isNaN(rv) ? 90 : rv, restAfter: null, step: 5, note: "", ss: "" });
       break;
     case "log": logSet(); break;
+    case "zoom": openZoom(d.src); break;
+    case "closeZoom": closeZoom(); break;
     case "undo": undoSet(); break;
     case "skip": skipEx(); break;
-    case "radd": if (S.active.restUntil) { S.active.restUntil += 15000; S.active.beeped = false; save(); var bx = $("#rest"); if (bx) bx.classList.remove("go"); } break;
+    case "radd": if (S.active.restUntil) { S.active.restUntil += 15000; S.active.restTotal = (S.active.restTotal || 0) + 15; S.active.beeped = false; save(); var bx = $("#rest"); if (bx) bx.classList.remove("go"); } break;
     case "rskip": S.active.restUntil = null; save(); render(); break;
     case "end": openSheet("<h3>End session?</h3><div class=\"mut\" style=\"margin:6px 0\">Sets you've logged so far can be saved.</div><button class=\"btn primary\" data-act=\"finish\">Finish and review</button><button class=\"btn danger\" data-act=\"discard\">Discard session</button><button class=\"btn\" data-act=\"closeSheet\">Keep training</button>"); break;
     case "finish": closeSheet(); S.active.restUntil = null; view = { name: "summary" }; render(); break;
@@ -810,6 +924,60 @@ function act(a, d) {
       try { navigator.clipboard.writeText(txt).then(function () { out.textContent = "Copied."; }).catch(function () { out.textContent = "Couldn't copy. Your data is still saved."; }); } catch (x) { out.textContent = "Couldn't copy. Your data is still saved."; }
       break;
   }
+}
+var zt = { s: 1, x: 0, y: 0, d: 0, mx: 0, my: 0, tap: 0, moved: false };
+function zApply() { var i = $("#zimg"); if (i) i.style.transform = "translate(" + zt.x + "px," + zt.y + "px) scale(" + zt.s + ")"; }
+function zClamp() {
+  var i = $("#zimg"), z = $("#zoom"); if (!i || !z) return;
+  if (zt.s <= 1) { zt.s = 1; zt.x = 0; zt.y = 0; return; }
+  var mx = Math.max(0, (i.offsetWidth * zt.s - z.clientWidth) / 2), my = Math.max(0, (i.offsetHeight * zt.s - z.clientHeight) / 2);
+  zt.x = Math.max(-mx, Math.min(mx, zt.x)); zt.y = Math.max(-my, Math.min(my, zt.y));
+}
+function zScale(ns, px, py) {
+  ns = Math.max(1, Math.min(5, ns)); var r = ns / zt.s;
+  zt.x = px - (px - zt.x) * r; zt.y = py - (py - zt.y) * r; zt.s = ns; zClamp(); zApply();
+}
+function closeZoom() { var z = $("#zoom"); if (z) z.remove(); }
+function openZoom(src) {
+  if (!src) return;
+  closeZoom();
+  var z = document.createElement("div"); z.id = "zoom"; z.className = "zoom";
+  z.innerHTML = '<button class="zx" data-act="closeZoom" aria-label="Close">✕</button><img id="zimg" alt="" src="' + esc(src) + '">';
+  document.body.appendChild(z);
+  zt = { s: 1, x: 0, y: 0, d: 0, mx: 0, my: 0, tap: 0, moved: false };
+  var rel = function (cx, cy) { var r = z.getBoundingClientRect(); return { x: cx - r.left - r.width / 2, y: cy - r.top - r.height / 2 }; };
+  z.addEventListener("touchstart", function (e) {
+    if (e.touches.length === 2) {
+      var a = e.touches[0], b = e.touches[1];
+      zt.d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); zt.mx = (a.clientX + b.clientX) / 2; zt.my = (a.clientY + b.clientY) / 2;
+    } else if (e.touches.length === 1) { zt.mx = e.touches[0].clientX; zt.my = e.touches[0].clientY; zt.moved = false; }
+  }, { passive: true });
+  z.addEventListener("touchmove", function (e) {
+    if (e.touches.length === 2) {
+      e.preventDefault(); zt.moved = true;
+      var a = e.touches[0], b = e.touches[1], d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), mx = (a.clientX + b.clientX) / 2, my = (a.clientY + b.clientY) / 2;
+      if (!zt.d) { zt.d = d; zt.mx = mx; zt.my = my; return; }
+      var p = rel(mx, my);
+      zt.x += mx - zt.mx; zt.y += my - zt.my; zt.mx = mx; zt.my = my;
+      var ns = zt.s * d / zt.d; zt.d = d; zScale(ns, p.x, p.y);
+    } else if (e.touches.length === 1 && zt.s > 1) {
+      e.preventDefault(); zt.moved = true;
+      var t = e.touches[0]; zt.x += t.clientX - zt.mx; zt.y += t.clientY - zt.my; zt.mx = t.clientX; zt.my = t.clientY; zClamp(); zApply();
+    }
+  }, { passive: false });
+  z.addEventListener("touchend", function (e) {
+    if (e.touches.length < 2) zt.d = 0;
+    if (e.touches.length === 1) { zt.mx = e.touches[0].clientX; zt.my = e.touches[0].clientY; }
+    if (e.touches.length === 0 && e.changedTouches.length === 1 && !zt.moved && e.target.id === "zimg") {
+      var n = Date.now();
+      if (n - zt.tap < 300) {
+        zt.tap = 0;
+        if (zt.s > 1) { zt.s = 1; zt.x = 0; zt.y = 0; zApply(); }
+        else { var p = rel(e.changedTouches[0].clientX, e.changedTouches[0].clientY); zScale(2.5, p.x, p.y); }
+      } else zt.tap = n;
+    }
+  }, { passive: true });
+  z.addEventListener("gesturestart", function (e) { e.preventDefault(); });
 }
 function releaseWake() { try { if (wakeLock) { wakeLock.release(); wakeLock = null; } } catch (e) {} }
 
