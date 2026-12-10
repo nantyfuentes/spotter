@@ -42,7 +42,18 @@ h1{font-size:24px;margin:0;font-weight:700}h2{font-size:20px;margin:0 0 4px;font
 .note{font-size:13px;color:var(--warn);margin-top:2px}
 .last{font-size:13px;color:var(--mut);margin-top:2px}
 .ctl{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
-.prog{display:flex;gap:4px;margin:6px 0 14px}.prog i{flex:1;height:5px;border-radius:3px;background:var(--line)}.prog i.d{background:var(--ok)}.prog i.c{background:var(--acc)}
+.pbar{display:flex;align-items:center;gap:10px;margin:6px 0 14px}.pbar .prog{flex:1;margin:0}.pbar b{flex:none;font-size:13px;font-weight:600;color:var(--mut);font-variant-numeric:tabular-nums}.setrow{display:flex;align-items:center;justify-content:space-between;gap:10px}.setrow .sets{margin:12px 0 14px}.btn.act{display:flex;align-items:center;justify-content:center;min-height:56px}.btn.act:disabled{opacity:.35}
+.stories{position:relative;display:flex;gap:14px;overflow-x:auto;margin:0 -16px 18px;padding:2px 16px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.stories::-webkit-scrollbar{display:none}
+.st{position:relative;flex:none;display:flex;gap:4px}
+.stc{width:68px;text-align:center}
+.ring{position:relative;width:68px;height:68px}
+.ring svg{position:absolute;inset:0}
+.ring img,.ring .ph{position:absolute;left:8px;top:8px;width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:12% center;background:var(--card2);display:flex;align-items:center;justify-content:center;color:var(--mut);font-weight:700;font-size:18px}
+.ssb{position:absolute;left:50%;top:52px;transform:translateX(-50%);font-size:10px;font-weight:700;background:var(--acc);color:var(--acct);padding:1px 6px;border-radius:99px;border:2px solid var(--bg)}
+.stc .nm{margin-top:3px;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st.fin .nm{color:var(--ok)}.stc.on .nm{color:var(--acc);font-weight:700}
+.prog{display:flex;gap:8px;margin:6px 0 14px}.prog>span{display:flex;gap:2px;min-width:0}.prog i{flex:1;height:8px;border-radius:3px;background:var(--line)}.prog i.d{background:var(--ok)}.prog i.c{background:var(--acc);box-shadow:0 0 0 2px rgba(200,242,61,.25)}
 .info{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;display:grid;gap:6px;font-size:15px}
 .hl{color:var(--acc);font-weight:700}
 .inputs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
@@ -623,6 +634,25 @@ function routineV() {
   else h += '<div class="pin"><button class="btn primary big" data-act="start" data-id="' + r.id + '">Start ' + esc(r.name) + "</button></div>";
   return h;
 }
+function storiesH(keys, steps, a) {
+  var h = '<div class="stories" id="stories">', pend = a.restUntil && a.idx > 0 ? steps[a.idx - 1] : null, ps = pend ? a.idx - 1 - pend.pos : (steps[a.idx] ? a.idx - steps[a.idx].pos : a.idx);
+  keys.forEach(function (k) {
+    var idxs = [], ids = [];
+    steps.forEach(function (s, i) { if (s.key === k) { idxs.push(i); if (ids.indexOf(s.exId) < 0) ids.push(s.exId); } });
+    var fin = idxs[idxs.length - 1] < ps, cur = idxs.some(function (q) { return q >= ps && (q < a.idx || (q === a.idx && !pend)); }), items = "";
+    ids.forEach(function (id) {
+      var e = a.snap.find(function (x) { return x.id === id; }), mine = idxs.filter(function (i) { return steps[i].exId === id; }), n = mine.length, rd = mine.filter(function (q) { return q < ps; }).length;
+      var on = mine.some(function (q) { return q >= ps && (q < a.idx || (q === a.idx && !pend)); }), C = 2 * Math.PI * 32, g = n > 1 ? 7 : 0, L = (C - n * g) / n, arcs = "", w = e.name.split(" "), src = imgSrc(e);
+      for (var i = 0; i < n; i++) {
+        var q = mine[i], col = q < ps ? "var(--ok)" : q < a.idx || (q === a.idx && !pend) ? "var(--acc)" : "#363b46";
+        arcs += '<circle cx="34" cy="34" r="32" fill="none" stroke="' + col + '" stroke-width="4" stroke-dasharray="' + L + ' ' + (C - L) + '" stroke-dashoffset="' + (-(i * (L + g) + g / 2)) + '" transform="rotate(-90 34 34)"/>';
+      }
+      items += '<div class="stc' + (on ? ' on' : '') + '"><div class="ring"><svg viewBox="0 0 68 68" width="68" height="68">' + arcs + '</svg>' + (src ? '<img alt="" src="' + esc(src) + '">' : '<div class="ph">' + esc(e.name.charAt(0).toUpperCase()) + '</div>') + '</div><div class="nm">' + esc(w[w.length - 1]) + '</div></div>';
+    });
+    h += '<div class="st' + (cur ? ' cur' : fin ? ' fin' : '') + '">' + items + (ids.length > 1 ? '<span class="ssb">SS</span>' : '') + '</div>';
+  });
+  return h + '</div>';
+}
 function liveV() {
   var a = S.active; if (!a) { view = { name: "home" }; return homeV(); }
   var c = stepCtx(); if (!c.st) { view = { name: "summary" }; return summaryV(); }
@@ -631,13 +661,12 @@ function liveV() {
   steps.forEach(function (s) { if (!seen[s.key]) { seen[s.key] = 1; keys.push(s.key); } });
   var prog = keys.map(function (k) {
     var idxs = []; steps.forEach(function (s, i) { if (s.key === k) idxs.push(i); });
-    var cls = idxs[idxs.length - 1] < a.idx ? "d" : idxs.indexOf(a.idx) >= 0 ? "c" : "";
-    return '<i class="' + cls + '"></i>';
+    return '<span style="flex:' + idxs.length + '">' + (idxs.indexOf(a.idx) >= 0 ? idxs.map(function (n) { return '<i class="' + (n < a.idx ? "d" : n === a.idx ? "c" : "") + '"></i>'; }).join("") : '<i class="' + (idxs[idxs.length - 1] < a.idx ? "d" : "") + '"></i>') + "</span>";
   }).join("");
   var exNo = keys.indexOf(st.key) + 1;
   var nxt = steps[a.idx + 1], nex = nxt ? a.snap.find(function (e) { return e.id === nxt.exId; }) : null;
-  var h = '<div class="top"><div><span class="mut small">' + esc(a.routineName) + ' · <span id="elapsed">' + mmss((Date.now() - a.startedAt) / 1000) + '</span></span></div><button class="btn sm" data-act="end">End</button></div>';
-  h += '<div class="prog">' + prog + "</div>";
+  var h = '<div class="top"><div><span class="mut small">' + esc(a.routineName) + ' · <span id="elapsed">' + mmss((Date.now() - a.startedAt) / 1000) + '</span></span></div><button class="btn sm" data-act="menu">Session ⋯</button></div>';
+  h += storiesH(keys, steps, a);
   var h0 = h;
   if (a.restUntil) h += '<div class="rest" id="rest"><div><div class="mut small">' + esc(a.restLbl) + '</div><div class="rtime" id="rt">' + mmss(Math.max(0, Math.ceil((a.restUntil - Date.now()) / 1000))) + '</div></div><div class="rbtns"><button class="btn sm" data-act="radd">+15s</button><button class="btn sm" data-act="rskip" id="rskipb">' + (Date.now() >= a.restUntil ? "Next set" : "Skip") + '</button></div></div>';
   var pst = steps[a.idx - 1], pex = pst && a.snap.find(function (e) { return e.id === pst.exId; }), pl = pex && (a.logs[pex.id] || [])[pst.setIdx];
@@ -647,32 +676,28 @@ function liveV() {
       var rs = steps[a.idx - 1 - kk], rx = rs && a.snap.find(function (e) { return e.id === rs.exId; }), rl = rx && (a.logs[rx.id] || [])[rs.setIdx];
       if (!rl) continue;
       var rk = rx.id + "|" + rs.setIdx;
-      h += '<div class="card" style="margin-top:' + (kk === pst.pos ? 0 : 12) + 'px"><div class="mut small">Set ' + (rs.setIdx + 1) + ' of ' + rx.sets + ' logged' + (pst.len > 1 ? ' · superset' : '') + '</div><h3>' + esc(rx.name) + '</h3>' + setsBar(rx, { setIdx: -1 }, a) + '<div class="hl" style="font-size:22px;margin:4px 0 10px">' + num(rl.w) + ' ' + esc(rx.label || 'lb') + ' × ' + rl.r + '</div>' + effRow(rl.e, rk) + '<div class="fl" style="margin:0"><label>Comment (optional)</label><textarea data-field="scmt" data-k="' + esc(rk) + '">' + esc(rl.c || '') + '</textarea></div></div>';
+      h += '<div class="card" style="margin-top:' + (kk === pst.pos ? 0 : 12) + 'px"><div class="mut small">Set ' + (rs.setIdx + 1) + ' of ' + rx.sets + ' logged' + (pst.len > 1 ? ' · superset' : '') + '</div><h3>' + esc(rx.name) + '</h3><div class="hl" style="font-size:22px;margin:4px 0 10px">' + num(rl.w) + ' ' + esc(rx.label || 'lb') + ' × ' + rl.r + '</div>' + effRow(rl.e, rk) + '<div class="fl" style="margin:0"><textarea data-field="scmt" data-k="' + esc(rk) + '" rows="1" placeholder="Add a comment (optional)" style="min-height:44px;height:44px;resize:none">' + esc(rl.c || '') + '</textarea></div></div>';
     }
     var cst = steps[a.idx], cex = cst && a.snap.find(function (e) { return e.id === cst.exId; });
     if (cex && cst.key !== pst.key) h += nextCard(cst, a.snap);
     else if (cex) h += '<div class="mut small" style="margin-top:12px">Next: ' + esc(cex.name) + ' · set ' + (cst.setIdx + 1) + ' of ' + cex.sets + '</div>';
-    h += '<div class="row" style="margin-top:8px;flex-wrap:wrap"><button class="link" data-act="undo">Undo last set</button><button class="link" data-act="skip">Skip exercise</button><button class="link" data-act="liveAdd">+ Add exercise</button></div>';
     var gone = Date.now() >= a.restUntil, lbl = cst ? (pst.key === cst.key ? 'Start set ' + (cst.setIdx + 1) : 'Next exercise') : 'Next';
     h += '<div style="height:120px"></div><div class="restbar' + (gone ? ' go' : '') + '" id="rest"><div class="restin"><button class="btn big fillbtn" data-act="rskip"><span>' + '<span class="rl">' + lbl + '</span><span class="rs"><span id="rt" class="rtx">' + (gone ? '+' + mmss(Math.ceil((Date.now() - a.restUntil) / 1000)) : mmss(Math.ceil((a.restUntil - Date.now()) / 1000))) + '</span></span></span><span class="rfill" id="rfill" aria-hidden="true" style="clip-path:inset(0 ' + (100 - rfp(a)) + '% 0 0)"><span class="rl">' + lbl + '</span><span class="rs"><span class="rtx">' + (gone ? '+' + mmss(Math.ceil((Date.now() - a.restUntil) / 1000)) : mmss(Math.ceil((a.restUntil - Date.now()) / 1000))) + '</span></span></span></button><button class="btn sec" data-act="radd">+15s</button></div></div>';
     return h;
   }
-  h += '<div class="mut small">Exercise ' + exNo + " of " + keys.length + "</div>";
   if (st.len > 1) h += '<div class="tag">Superset ' + (st.pos + 1) + "/" + st.len + "</div>";
-  h += '<h2 data-act="exDetail" data-id="' + esc(ex.id) + '" style="cursor:pointer">' + esc(ex.name) + ' <span class="mut">›</span></h2><div class="mut">Set ' + (st.setIdx + 1) + " of " + ex.sets + "</div>";
-  h += setsBar(ex, st, a);
+  h += '<h2 data-act="exDetail" data-id="' + esc(ex.id) + '" style="cursor:pointer;margin-bottom:12px">' + esc(ex.name) + ' <span class="mut">›</span></h2>';
   var inf = (window.EXINFO || {})[ex.id], pics = inf && inf.imgs && inf.imgs.length ? inf.imgs : (imgSrc(ex) ? [imgSrc(ex)] : []), two = pics.length > 1;
   if (pics.length) h += '<div class="gal">' + pics.map(function (p, i) { return '<div class="slide" data-act="zoom" data-src="' + esc(p) + '"><img onload="this.classList.add(\'in\');this.parentNode.classList.add(\'ld\')" onerror="this.parentNode.classList.add(\'ld\')" alt="' + esc(ex.name) + (two ? (i ? ' end position' : ' start position') : '') + '" src="' + esc(p) + '">' + (two ? '<span class="cap">' + (i ? 'End' : 'Start') + '</span>' : '') + '</div>'; }).join('') + '</div>';
   if (last && last.sets.some(function (q) { return q && q.e; })) h += lastStrip(last, st.setIdx);
   if (ex.note) h += '<div class="info"><div><span class="k">Setup</span><span class="note">' + esc(ex.note) + "</span></div></div>";
   h += '<div class="inputs"><div class="field"><label>Weight (' + esc(ex.label || "lb") + ')</label><div class="stepper"><button data-act="wm" aria-label="Less weight">−</button><input id="w" inputmode="decimal" value="' + num(cur.w) + '"><button data-act="wp" aria-label="More weight">+</button></div></div>' +
     '<div class="field"><label>Reps</label><div class="stepper"><button data-act="rm" aria-label="Fewer reps">−</button><input id="r" inputmode="numeric" value="' + cur.r + '"><button data-act="rp" aria-label="More reps">+</button></div></div></div>';
-  h += '<button class="btn primary big" data-act="log">Log set ' + (st.setIdx + 1) + "</button>";
+  h += '<button class="btn primary big" data-act="log">Log set ' + (st.setIdx + 1) + " of " + ex.sets + "</button>";
   if (nex) {
     var same = nxt.key === st.key;
     h += '<div class="mut small" style="margin-top:12px">' + (st.len > 1 && st.pos < st.len - 1 ? "Then, no rest: " : "Next: ") + esc(nex.name) + (same && st.len === 1 ? " · set " + (nxt.setIdx + 1) : " · set " + (nxt.setIdx + 1) + " of " + nex.sets) + "</div>";
   } else h += '<div class="mut small" style="margin-top:12px">Last set of the session</div>';
-  h += '<div class="row" style="margin-top:8px;flex-wrap:wrap"><button class="link" data-act="undo">Undo last set</button><button class="link" data-act="skip">Skip exercise</button><button class="link" data-act="liveAdd">+ Add exercise</button></div>';
   return h;
 }
 function summaryV() {
@@ -761,6 +786,8 @@ function render() {
   var v = view.name, h = v === "home" ? homeV() : v === "routine" ? routineV() : v === "live" ? liveV() : v === "summary" ? summaryV() : v === "exercise" ? exerciseV() : v === "session" ? sessionV() : historyV();
   v = view.name;
   $("#app").innerHTML = '<div class="wrap">' + h + "</div>" + (v === "live" || v === "summary" || v === "exercise" ? "" : nav());
+  var sc_ = $("#stories"), cu_ = sc_ && sc_.querySelector(".cur"); if (sc_ && cu_) sc_.scrollLeft = Math.max(0, cu_.offsetLeft - (sc_.clientWidth - cu_.offsetWidth) / 2);
+  [].forEach.call(document.querySelectorAll("[data-field=scmt]"), function (t) { if (t.value) cmtFit(t, 44); });
   updateChip();
 }
 
@@ -807,6 +834,10 @@ document.addEventListener("change", function (e) {
   if (f === "trest") { var n = parseInt(e.target.value, 10); if (!isNaN(n) && n >= 0) { S.settings.transitionRest = n; save(); } }
   if (f === "snote" && S.active) { S.active.note = e.target.value; save(); }
 });
+function cmtFit(t, min) { t.style.height = "0"; t.style.height = Math.max(min, t.scrollHeight) + "px"; }
+document.addEventListener("focusin", function (e) { var t = e.target; if (t.matches && t.matches("[data-field=scmt]")) cmtFit(t, 88); });
+document.addEventListener("focusout", function (e) { var t = e.target; if (t.matches && t.matches("[data-field=scmt]")) cmtFit(t, 44); });
+document.addEventListener("input", function (e) { var t = e.target; if (t.matches && t.matches("[data-field=scmt]")) cmtFit(t, 88); });
 function stepVal(id, dir, step, min) {
   var el = $(id), v = parseFloat(String(el.value).replace(",", ".")); if (isNaN(v)) v = 0;
   v = Math.max(min, Math.round((v + dir * step) * 100) / 100); el.value = num(v); el.classList.remove("err");
@@ -882,8 +913,13 @@ function act(a, d) {
     case "log": logSet(); break;
     case "zoom": openZoom(d.src); break;
     case "closeZoom": closeZoom(); break;
-    case "undo": undoSet(); break;
-    case "skip": skipEx(); break;
+    case "menu":
+      if (!S.active) break;
+      var mc = stepCtx();
+      openSheet('<h3>Session</h3><button class="btn act" data-act="undo"' + (S.active.idx <= 0 ? ' disabled' : '') + '>Undo last set</button><button class="btn act" data-act="skip"' + (mc.st ? '' : ' disabled') + '>Skip exercise</button><button class="btn act" data-act="liveAdd"' + (mc.st ? '' : ' disabled') + '>+ Add exercise</button><button class="btn act danger" data-act="end">End session</button><button class="btn" data-act="closeSheet">Close</button>');
+      break;
+    case "undo": closeSheet(); undoSet(); break;
+    case "skip": closeSheet(); skipEx(); break;
     case "radd": if (S.active.restUntil) { S.active.restUntil += 15000; S.active.restTotal = (S.active.restTotal || 0) + 15; S.active.beeped = false; save(); var bx = $("#rest"); if (bx) bx.classList.remove("go"); } break;
     case "rskip": S.active.restUntil = null; save(); render(); break;
     case "end": openSheet("<h3>End session?</h3><div class=\"mut\" style=\"margin:6px 0\">Sets you've logged so far can be saved.</div><button class=\"btn primary\" data-act=\"finish\">Finish and review</button><button class=\"btn danger\" data-act=\"discard\">Discard session</button><button class=\"btn\" data-act=\"closeSheet\">Keep training</button>"); break;
