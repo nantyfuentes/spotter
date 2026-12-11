@@ -7,6 +7,12 @@
 <meta name="theme-color" content="#0d0e11">
 <title>Spotter</title>
 <meta name="apple-mobile-web-app-title" content="Spotter">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{--bg:#0d0e11;--card:#16181d;--card2:#1e2128;--line:#2a2e37;--text:#f2f3f5;--mut:#9aa1ad;--acc:#c8f23d;--acct:#12150a;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -18,6 +24,8 @@ html,body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-sys
 h1{font-size:24px;margin:0;font-weight:700}h2{font-size:20px;margin:0 0 4px;font-weight:700}h3{font-size:18px;margin:0;font-weight:600}
 .mut{color:var(--mut)}.small{font-size:13px}.k{color:var(--mut);display:inline-block;min-width:74px;font-size:13px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.logo{display:block;width:168px;max-width:none;height:auto;aspect-ratio:640/120}
+.top h1{flex:none}
 .chip{font-size:12px;padding:4px 10px;border-radius:99px;background:var(--card2);color:var(--mut);white-space:nowrap}
 .chip.ok{color:var(--ok)}.chip.err{color:var(--warn)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
@@ -29,6 +37,7 @@ h1{font-size:24px;margin:0;font-weight:700}h2{font-size:20px;margin:0 0 4px;font
 .btn.primary{background:var(--acc);color:var(--acct);border-color:var(--acc)}
 .btn.big{min-height:64px;font-size:20px;border-radius:16px}
 .btn.danger{color:var(--bad)}
+.btn.endb{background:transparent;border-color:rgba(248,113,113,.45);color:var(--bad);font-weight:500}
 .btn.sm{width:auto;min-height:40px;margin:0;padding:0 14px;font-size:14px}
 .link{background:none;border:0;color:var(--mut);font:inherit;padding:10px 0;text-decoration:underline}
 .nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:rgba(13,14,17,.96);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
@@ -46,11 +55,11 @@ h1{font-size:24px;margin:0;font-weight:700}h2{font-size:20px;margin:0 0 4px;font
 .stories{position:relative;display:flex;gap:14px;overflow-x:auto;margin:0 -16px 18px;padding:2px 16px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .stories::-webkit-scrollbar{display:none}
 .st{position:relative;flex:none;display:flex;gap:4px}
-.stc{width:68px;text-align:center}
+.stc{width:68px;text-align:center;cursor:pointer}
 .ring{position:relative;width:68px;height:68px}
 .ring svg{position:absolute;inset:0}
 .ring img,.ring .ph{position:absolute;left:8px;top:8px;width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:12% center;background:var(--card2);display:flex;align-items:center;justify-content:center;color:var(--mut);font-weight:700;font-size:18px}
-.ssb{position:absolute;left:50%;top:52px;transform:translateX(-50%);font-size:10px;font-weight:700;background:var(--acc);color:var(--acct);padding:1px 6px;border-radius:99px;border:2px solid var(--bg)}
+.ssb{pointer-events:none;position:absolute;left:50%;top:52px;transform:translateX(-50%);font-size:10px;font-weight:700;background:var(--acc);color:var(--acct);padding:1px 6px;border-radius:99px;border:2px solid var(--bg)}
 .stc .nm{margin-top:3px;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .st.fin .nm{color:var(--ok)}.stc.on .nm{color:var(--acc);font-weight:700}
 .prog{display:flex;gap:8px;margin:6px 0 14px}.prog>span{display:flex;gap:2px;min-width:0}.prog i{flex:1;height:8px;border-radius:3px;background:var(--line)}.prog i.d{background:var(--ok)}.prog i.c{background:var(--acc);box-shadow:0 0 0 2px rgba(200,242,61,.25)}
@@ -130,7 +139,9 @@ button.mchip{font:inherit;font-size:14px;min-height:40px;padding:0 14px;cursor:p
 .restin{max-width:480px;margin:0 auto;display:flex;gap:10px}
 .restin .btn{margin-top:0;white-space:nowrap}
 .restin .btn.big{flex:1;min-width:0;font-size:19px}
-.restin .btn.sec{flex:none;width:84px;min-height:64px}
+.restin .btn.sec{flex:none;width:64px;min-height:64px;padding:0;font-size:15px}
+.logrow{display:flex;gap:10px;margin-top:12px}.logrow .btn{margin-top:0}.logrow .btn.big{flex:1;min-width:0}.logrow .btn.undo{flex:none;width:84px;padding:0;font-size:16px}
+.btn:disabled{opacity:.35}
 #rt{font-variant-numeric:tabular-nums}
 .effs{margin-top:2px}
 .eff{-webkit-appearance:none;appearance:none;display:block;width:100%;height:36px;margin:0;background:transparent;outline:none}
@@ -150,6 +161,21 @@ button.mchip{font:inherit;font-size:14px;min-height:40px;padding:0 14px;cursor:p
 .zoom{position:fixed;inset:0;background:#000;z-index:40;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none}
 .zoom img{width:100%;height:auto;max-height:100%;object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 .zx{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:2;width:48px;height:48px;border-radius:50%;border:0;background:rgba(30,33,40,.9);color:#fff;font-size:20px}
+
+.ring.s{width:52px;height:52px;flex:none}
+.ring.s img,.ring.s .ph{left:6px;top:6px;width:40px;height:40px;font-size:15px}
+.card.sb{padding:0}
+.sbh{display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:76px;cursor:pointer}
+.sbh h3{font-size:17px;flex:1;min-width:0}
+.sbh .chev{color:var(--mut);font-size:22px;flex:none;transition:transform .15s}
+.sb:not(.col) .chev{transform:rotate(90deg)}
+.sbb{padding:0 14px 14px}
+.sb.col .sbb{display:none}
+.sumin{max-width:480px;margin:0 auto}
+.sumin .btn{margin-top:0}
+.sumrow{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.sumrow .btn{flex:1}
+.sumdone{color:var(--mut);font-size:16px;padding:6px 0}
 </style>
 </head>
 <body>
@@ -237,7 +263,7 @@ function withTimeout(p, ms) { return Promise.race([p, new Promise(function (r) {
 var FB_CONFIG = { apiKey: "AIzaSyCORjRHFnBg5x2sc-M5cFu71MtZUPjRC1o", authDomain: "spotter-a4d06.firebaseapp.com", projectId: "spotter-a4d06", storageBucket: "spotter-a4d06.firebasestorage.app", messagingSenderId: "184504021532", appId: "1:184504021532:web:de74c65a480abdefa625d9" };
 var auth = null, authReady = false, userMail = "", loginErr = "";
 function loginV() {
-  return '<div class="top"><h1>Spotter</h1></div><div class="card" style="margin-top:30px"><h3>Sign in</h3><div class="mut small" style="margin:6px 0 4px">Your routines and history are saved to your own account and sync across devices.</div>' +
+  return '<div class="card" style="margin-top:30px"><h3>Sign in</h3><div class="mut small" style="margin:6px 0 4px">Your routines and history are saved to your own account and sync across devices.</div>' +
     (authReady ? '<button class="btn primary big" data-act="signin">Continue with Google</button>' : '<div class="mut" style="margin-top:12px">Loading…</div>') +
     (loginErr ? '<div class="note" style="margin-top:10px">' + esc(loginErr) + '</div>' : '') + '</div>';
 }
@@ -502,8 +528,7 @@ function buildSteps(exs) {
   }
   return steps;
 }
-function restAfter(steps, k, snap) {
-  var cur_ = steps[k], next = steps[k + 1];
+function restAfter(cur_, next, snap) {
   if (!next) return 0;
   var ex = snap.find(function (e) { return e.id === cur_.exId; });
   if (next.key !== cur_.key) return ex.restAfter != null ? ex.restAfter : S.settings.transitionRest;
@@ -538,8 +563,9 @@ function logSet() {
   var c = stepCtx(), a = c.a;
   a.logs[c.ex.id] = a.logs[c.ex.id] || [];
   a.logs[c.ex.id][c.st.setIdx] = { w: w, r: r };
-  var rest = restAfter(c.steps, a.idx, a.snap), nxt = c.steps[a.idx + 1];
-  a.idx++;
+  a.last = { exId: c.ex.id, setIdx: c.st.setIdx };
+  var ni = nextOpen(c.steps, a, a.idx), nxt = ni >= 0 ? c.steps[ni] : null, rest = restAfter(c.st, nxt, a.snap);
+  a.idx = ni >= 0 ? ni : c.steps.length;
   if (!nxt) { a.restUntil = null; save(); view = { name: "summary" }; render(); return; }
   if (rest > 0) {
     var nex = a.snap.find(function (e) { return e.id === nxt.exId; });
@@ -549,10 +575,20 @@ function logSet() {
   } else a.restUntil = null;
   setCur(); save(); render();
 }
+function isLogged(a, s) { return !!((a.logs[s.exId] || [])[s.setIdx]); }
+function nextOpen(steps, a, from) { for (var k = from + 1; k < steps.length; k++) if (!isLogged(a, steps[k])) return k; return -1; }
+function lastIdx(a, steps) {
+  var L = a.last, i = -1, k;
+  if (L) steps.forEach(function (s, q) { if (s.exId === L.exId && s.setIdx === L.setIdx) i = q; });
+  if (i >= 0 && isLogged(a, steps[i])) return i;
+  for (k = steps.length - 1; k >= 0; k--) if (isLogged(a, steps[k])) return k;
+  return -1;
+}
 function undoSet() {
-  var a = S.active; if (!a || a.idx <= 0) return;
-  var steps = buildSteps(a.snap); a.idx--;
-  var st = steps[a.idx], arr = a.logs[st.exId] || [], old = arr[st.setIdx];
+  var a = S.active; if (!a) return;
+  var steps = buildSteps(a.snap), k = lastIdx(a, steps); if (k < 0) return;
+  var st = steps[k], arr = a.logs[st.exId] || [], old = arr[st.setIdx];
+  a.idx = k; a.last = null;
   if (old) { cur = { w: old.w, r: old.r }; arr[st.setIdx] = undefined; } else setCur();
   a.restUntil = null; save(); render();
 }
@@ -581,8 +617,9 @@ async function requestWake() { try { if (navigator.wakeLock && !wakeLock) { wake
 document.addEventListener("visibilitychange", function () { if (!document.hidden && view.name === "live") requestWake(); });
 setInterval(function () {
   if (S.active && S.active.restUntil && !S.active.beeped && view.name !== "live" && Date.now() >= S.active.restUntil) { S.active.beeped = true; beep(); }
-  if (view.name !== "live" || !S.active) return;
+  if (!S.active || (view.name !== "live" && view.name !== "perf")) return;
   var a = S.active, el = $("#elapsed"); if (el) el.textContent = mmss((Date.now() - a.startedAt) / 1000);
+  if (view.name !== "live") return;
   var rt = $("#rt"), box = $("#rest");
   if (a.restUntil && rt && box) {
     var rem = (a.restUntil - Date.now()) / 1000;
@@ -601,7 +638,7 @@ function nav() {
   return '<div class="nav"><button data-act="nav" data-t="train" class="' + (t === "train" ? "on" : "") + '">Train</button><button data-act="nav" data-t="history" class="' + (t === "history" ? "on" : "") + '">History</button></div>';
 }
 function homeV() {
-  var sg = suggested(), h = '<div class="top"><h1>Spotter</h1><span id="chip" class="chip"></span></div>';
+  var sg = suggested(), h = '';
   if (S.active) {
     h += '<div class="card sugg"><h3>Session in progress</h3><div class="mut small">' + esc(S.active.routineName) + " · started " + new Date(S.active.startedAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) + '</div><button class="btn primary" data-act="resume">Resume</button></div>';
   }
@@ -635,23 +672,27 @@ function routineV() {
   return h;
 }
 function storiesH(keys, steps, a) {
-  var h = '<div class="stories" id="stories">', pend = a.restUntil && a.idx > 0 ? steps[a.idx - 1] : null, ps = pend ? a.idx - 1 - pend.pos : (steps[a.idx] ? a.idx - steps[a.idx].pos : a.idx);
+  var h = '<div class="stories" id="stories">', li = a.restUntil ? lastIdx(a, steps) : -1, pend = li >= 0 ? steps[li] : null, focus = pend || steps[a.idx];
+  var stt = steps.map(function (s, q) {
+    var lg = isLogged(a, s), fo = !!focus && s.key === focus.key && s.setIdx === focus.setIdx;
+    return fo && (lg || (q === a.idx && !pend)) ? 2 : lg ? 1 : 0;
+  });
   keys.forEach(function (k) {
     var idxs = [], ids = [];
     steps.forEach(function (s, i) { if (s.key === k) { idxs.push(i); if (ids.indexOf(s.exId) < 0) ids.push(s.exId); } });
-    var fin = idxs[idxs.length - 1] < ps, cur = idxs.some(function (q) { return q >= ps && (q < a.idx || (q === a.idx && !pend)); }), items = "";
+    var cur = idxs.some(function (q) { return stt[q] === 2; }), fin = idxs.every(function (q) { return stt[q] >= 1; }), items = "";
     ids.forEach(function (id) {
-      var e = a.snap.find(function (x) { return x.id === id; }), mine = idxs.filter(function (i) { return steps[i].exId === id; }), n = mine.length, rd = mine.filter(function (q) { return q < ps; }).length;
-      var on = mine.some(function (q) { return q >= ps && (q < a.idx || (q === a.idx && !pend)); }), C = 2 * Math.PI * 32, g = n > 1 ? 7 : 0, L = (C - n * g) / n, arcs = "", w = e.name.split(" "), src = imgSrc(e);
+      var e = a.snap.find(function (x) { return x.id === id; }), mine = idxs.filter(function (i) { return steps[i].exId === id; }), n = mine.length;
+      var on = mine.some(function (q) { return stt[q] === 2; }), C = 2 * Math.PI * 32, g = n > 1 ? 7 : 0, L = (C - n * g) / n, arcs = "", w = e.name.split(" "), src = imgSrc(e);
       for (var i = 0; i < n; i++) {
-        var q = mine[i], col = q < ps ? "var(--ok)" : q < a.idx || (q === a.idx && !pend) ? "var(--acc)" : "#363b46";
+        var q = mine[i], col = stt[q] === 2 ? "var(--acc)" : stt[q] === 1 ? "var(--ok)" : "#363b46";
         arcs += '<circle cx="34" cy="34" r="32" fill="none" stroke="' + col + '" stroke-width="4" stroke-dasharray="' + L + ' ' + (C - L) + '" stroke-dashoffset="' + (-(i * (L + g) + g / 2)) + '" transform="rotate(-90 34 34)"/>';
       }
-      items += '<div class="stc' + (on ? ' on' : '') + '"><div class="ring"><svg viewBox="0 0 68 68" width="68" height="68">' + arcs + '</svg>' + (src ? '<img alt="" src="' + esc(src) + '">' : '<div class="ph">' + esc(e.name.charAt(0).toUpperCase()) + '</div>') + '</div><div class="nm">' + esc(w[w.length - 1]) + '</div></div>';
+      items += '<div class="stc' + (on ? ' on' : '') + '" data-act="stTap" data-k="' + esc(k) + '" data-id="' + esc(id) + '"><div class="ring"><svg viewBox="0 0 68 68" width="68" height="68">' + arcs + '</svg>' + (src ? '<img alt="" src="' + esc(src) + '">' : '<div class="ph">' + esc(e.name.charAt(0).toUpperCase()) + '</div>') + '</div><div class="nm">' + esc(w[w.length - 1]) + '</div></div>';
     });
     h += '<div class="st' + (cur ? ' cur' : fin ? ' fin' : '') + '">' + items + (ids.length > 1 ? '<span class="ssb">SS</span>' : '') + '</div>';
   });
-  return h + '</div>';
+  return h + '<div class="stc" data-act="liveAdd" role="button" aria-label="Add exercise"><div class="ring"><svg viewBox="0 0 68 68" width="68" height="68"><circle cx="34" cy="34" r="32" fill="none" stroke="#363b46" stroke-width="4" stroke-dasharray="5 6"/></svg><div class="ph" style="font-size:32px;font-weight:500;line-height:1;color:var(--acc)">+</div></div><div class="nm">Add</div></div></div>';
 }
 function liveV() {
   var a = S.active; if (!a) { view = { name: "home" }; return homeV(); }
@@ -664,25 +705,26 @@ function liveV() {
     return '<span style="flex:' + idxs.length + '">' + (idxs.indexOf(a.idx) >= 0 ? idxs.map(function (n) { return '<i class="' + (n < a.idx ? "d" : n === a.idx ? "c" : "") + '"></i>'; }).join("") : '<i class="' + (idxs[idxs.length - 1] < a.idx ? "d" : "") + '"></i>') + "</span>";
   }).join("");
   var exNo = keys.indexOf(st.key) + 1;
-  var nxt = steps[a.idx + 1], nex = nxt ? a.snap.find(function (e) { return e.id === nxt.exId; }) : null;
-  var h = '<div class="top"><div><span class="mut small">' + esc(a.routineName) + ' · <span id="elapsed">' + mmss((Date.now() - a.startedAt) / 1000) + '</span></span></div><button class="btn sm" data-act="menu">Session ⋯</button></div>';
+  var ni_ = nextOpen(steps, a, a.idx), nxt = ni_ >= 0 ? steps[ni_] : null, nex = nxt ? a.snap.find(function (e) { return e.id === nxt.exId; }) : null;
+  var h = liveTop(a);
   h += storiesH(keys, steps, a);
   var h0 = h;
   if (a.restUntil) h += '<div class="rest" id="rest"><div><div class="mut small">' + esc(a.restLbl) + '</div><div class="rtime" id="rt">' + mmss(Math.max(0, Math.ceil((a.restUntil - Date.now()) / 1000))) + '</div></div><div class="rbtns"><button class="btn sm" data-act="radd">+15s</button><button class="btn sm" data-act="rskip" id="rskipb">' + (Date.now() >= a.restUntil ? "Next set" : "Skip") + '</button></div></div>';
-  var pst = steps[a.idx - 1], pex = pst && a.snap.find(function (e) { return e.id === pst.exId; }), pl = pex && (a.logs[pex.id] || [])[pst.setIdx];
+  var pi_ = a.restUntil ? lastIdx(a, steps) : -1, pst = pi_ >= 0 ? steps[pi_] : null, pex = pst && a.snap.find(function (e) { return e.id === pst.exId; }), pl = pex && (a.logs[pex.id] || [])[pst.setIdx];
   if (a.restUntil && pl) {
     h = h0;
-    for (var kk = pst.pos; kk >= 0; kk--) {
-      var rs = steps[a.idx - 1 - kk], rx = rs && a.snap.find(function (e) { return e.id === rs.exId; }), rl = rx && (a.logs[rx.id] || [])[rs.setIdx];
+    var rnd = steps.filter(function (s_) { return s_.key === pst.key && s_.setIdx === pst.setIdx; });
+    for (var kk = 0; kk < rnd.length; kk++) {
+      var rs = rnd[kk], rx = rs && a.snap.find(function (e) { return e.id === rs.exId; }), rl = rx && (a.logs[rx.id] || [])[rs.setIdx];
       if (!rl) continue;
       var rk = rx.id + "|" + rs.setIdx;
-      h += '<div class="card" style="margin-top:' + (kk === pst.pos ? 0 : 12) + 'px"><div class="mut small">Set ' + (rs.setIdx + 1) + ' of ' + rx.sets + ' logged' + (pst.len > 1 ? ' · superset' : '') + '</div><h3>' + esc(rx.name) + '</h3><div class="hl" style="font-size:22px;margin:4px 0 10px">' + num(rl.w) + ' ' + esc(rx.label || 'lb') + ' × ' + rl.r + '</div>' + effRow(rl.e, rk) + '<div class="fl" style="margin:0"><textarea data-field="scmt" data-k="' + esc(rk) + '" rows="1" placeholder="Add a comment (optional)" style="min-height:44px;height:44px;resize:none">' + esc(rl.c || '') + '</textarea></div></div>';
+      h += '<div class="card" style="margin-top:' + (kk === 0 ? 0 : 12) + 'px"><div class="mut small">Set ' + (rs.setIdx + 1) + ' of ' + rx.sets + ' logged' + (pst.len > 1 ? ' · superset' : '') + '</div><h3>' + esc(rx.name) + '</h3><div class="hl" style="font-size:22px;margin:4px 0 10px">' + num(rl.w) + ' ' + esc(rx.label || 'lb') + ' × ' + rl.r + '</div>' + effRow(rl.e, rk) + '<div class="fl" style="margin:0"><textarea data-field="scmt" data-k="' + esc(rk) + '" rows="1" placeholder="Add a comment (optional)" style="min-height:44px;height:44px;resize:none">' + esc(rl.c || '') + '</textarea></div></div>';
     }
     var cst = steps[a.idx], cex = cst && a.snap.find(function (e) { return e.id === cst.exId; });
     if (cex && cst.key !== pst.key) h += nextCard(cst, a.snap);
     else if (cex) h += '<div class="mut small" style="margin-top:12px">Next: ' + esc(cex.name) + ' · set ' + (cst.setIdx + 1) + ' of ' + cex.sets + '</div>';
     var gone = Date.now() >= a.restUntil, lbl = cst ? (pst.key === cst.key ? 'Start set ' + (cst.setIdx + 1) : 'Next exercise') : 'Next';
-    h += '<div style="height:120px"></div><div class="restbar' + (gone ? ' go' : '') + '" id="rest"><div class="restin"><button class="btn big fillbtn" data-act="rskip"><span>' + '<span class="rl">' + lbl + '</span><span class="rs"><span id="rt" class="rtx">' + (gone ? '+' + mmss(Math.ceil((Date.now() - a.restUntil) / 1000)) : mmss(Math.ceil((a.restUntil - Date.now()) / 1000))) + '</span></span></span><span class="rfill" id="rfill" aria-hidden="true" style="clip-path:inset(0 ' + (100 - rfp(a)) + '% 0 0)"><span class="rl">' + lbl + '</span><span class="rs"><span class="rtx">' + (gone ? '+' + mmss(Math.ceil((Date.now() - a.restUntil) / 1000)) : mmss(Math.ceil((a.restUntil - Date.now()) / 1000))) + '</span></span></span></button><button class="btn sec" data-act="radd">+15s</button></div></div>';
+    h += '<div style="height:120px"></div><div class="restbar' + (gone ? ' go' : '') + '" id="rest"><div class="restin"><button class="btn sec" data-act="undo" aria-label="Undo last set">Undo</button><button class="btn sec" data-act="radd">+15s</button><button class="btn big fillbtn" data-act="rskip"><span>' + '<span class="rl">' + lbl + '</span><span class="rs"><span id="rt" class="rtx">' + (gone ? '+' + mmss(Math.ceil((Date.now() - a.restUntil) / 1000)) : mmss(Math.ceil((a.restUntil - Date.now()) / 1000))) + '</span></span></span><span class="rfill" id="rfill" aria-hidden="true" style="clip-path:inset(0 ' + (100 - rfp(a)) + '% 0 0)"><span class="rl">' + lbl + '</span><span class="rs"><span class="rtx">' + (gone ? '+' + mmss(Math.ceil((Date.now() - a.restUntil) / 1000)) : mmss(Math.ceil((a.restUntil - Date.now()) / 1000))) + '</span></span></span></button></div></div>';
     return h;
   }
   if (st.len > 1) h += '<div class="tag">Superset ' + (st.pos + 1) + "/" + st.len + "</div>";
@@ -693,23 +735,23 @@ function liveV() {
   if (ex.note) h += '<div class="info"><div><span class="k">Setup</span><span class="note">' + esc(ex.note) + "</span></div></div>";
   h += '<div class="inputs"><div class="field"><label>Weight (' + esc(ex.label || "lb") + ')</label><div class="stepper"><button data-act="wm" aria-label="Less weight">−</button><input id="w" inputmode="decimal" value="' + num(cur.w) + '"><button data-act="wp" aria-label="More weight">+</button></div></div>' +
     '<div class="field"><label>Reps</label><div class="stepper"><button data-act="rm" aria-label="Fewer reps">−</button><input id="r" inputmode="numeric" value="' + cur.r + '"><button data-act="rp" aria-label="More reps">+</button></div></div></div>';
-  h += '<button class="btn primary big" data-act="log">Log set ' + (st.setIdx + 1) + " of " + ex.sets + "</button>";
   if (nex) {
     var same = nxt.key === st.key;
     h += '<div class="mut small" style="margin-top:12px">' + (st.len > 1 && st.pos < st.len - 1 ? "Then, no rest: " : "Next: ") + esc(nex.name) + (same && st.len === 1 ? " · set " + (nxt.setIdx + 1) : " · set " + (nxt.setIdx + 1) + " of " + nex.sets) + "</div>";
   } else h += '<div class="mut small" style="margin-top:12px">Last set of the session</div>';
+  h += '<div style="height:120px"></div><div class="restbar"><div class="restin"><button class="btn sec" data-act="undo"' + (lastIdx(a, steps) >= 0 ? "" : " disabled") + ' aria-label="Undo last set">Undo</button><button class="btn primary big" data-act="log">Log set ' + (st.setIdx + 1) + " of " + ex.sets + '</button></div></div>';
   return h;
 }
 function summaryV() {
   var a = S.active; if (!a) { view = { name: "home" }; return homeV(); }
-  var sess = buildSession();
+  var sess = buildSession(true);
   var h = "<h2>" + esc(a.routineName) + ' · ' + mmss(sess.durationSec) + ' min</h2><div class="mut small" style="margin-bottom:12px">' + dstr(a.startedAt) + "</div>";
-  if (!sess.exercises.length) {
+  if (!sess.exercises.some(function (e) { return e.sets.length; })) {
     h += '<div class="card mut">No sets were logged.</div><button class="btn danger" data-act="discard">Discard session</button><button class="btn" data-act="keep">Back to session</button>';
     return h;
   }
-  h += '<div class="card">';
   sess.exercises.forEach(function (e) {
+    if (!e.sets.length) { h += sumBlockH(e, ""); return; }
     var last = lastFor(e.exId), top = Math.max.apply(null, e.sets.map(function (s) { return s.w; })), reps = e.sets.reduce(function (t, s) { return t + s.r; }, 0);
     var d = '<span class="delta eq">first time</span>';
     if (last) {
@@ -720,11 +762,69 @@ function summaryV() {
     }
     var best = 0; sessions.forEach(function (s) { (s.exercises || []).forEach(function (x) { if (x.exId === e.exId) x.sets.forEach(function (q) { if (q.w > best) best = q.w; }); }); });
     var pr = best > 0 && top > best ? ' <span class="badge">PR</span>' : "";
-    h += '<div class="ex"><div style="flex:1"><div class="row"><b>' + esc(e.name) + "</b><span>" + d + pr + '</span></div><div class="last">' + fmtSets(e.sets, -1) + "</div></div></div>";
+    h += sumBlockH(e, d + pr);
   });
-  h += '</div><div class="fl"><label>Note for next time (optional)</label><textarea data-field="snote">' + esc(a.note || "") + '</textarea></div>';
-  h += '<button class="btn primary big" data-act="saveSession">Save session</button><button class="btn" data-act="keep">Back to session</button><button class="link" data-act="discard">Discard</button>';
+  h += '<div class="fl"><label>Note for next time (optional)</label><textarea data-field="snote">' + esc(a.note || "") + '</textarea></div>';
+  h += '<div style="height:96px"></div><div class="restbar"><div class="sumin"><div class="sumrow"><span class="sumdone">Session Completed</span></div><div class="restin"><button class="btn sec" data-act="keep" aria-label="Back to session">Back</button><button class="btn sec danger" data-act="discardAsk" style="width:auto;padding:0 14px">Discard</button><button class="btn primary big" data-act="saveSession">Save</button></div></div></div>';
   return h;
+}
+function liveTop(a) { return '<div class="top"><div><span class="mut small">' + esc(a.routineName) + ' · <span id="elapsed">' + mmss((Date.now() - a.startedAt) / 1000) + '</span></span></div><button class="btn sm endb" data-act="end">End</button></div>'; }
+function stKeys(steps) { var keys = [], seen = {}; steps.forEach(function (s) { if (!seen[s.key]) { seen[s.key] = 1; keys.push(s.key); } }); return keys; }
+function stTap(key, exId) {
+  var a = S.active; if (!a || (view.name !== "live" && view.name !== "perf")) return;
+  var fromPerf = view.name === "perf", sc = $("#stories"), sl = sc ? sc.scrollLeft : 0;
+  var leave = function () { if (fromPerf) { view = view.back || { name: "live" }; render(); } };
+  var steps = buildSteps(a.snap), mine = [];
+  steps.forEach(function (s, i) { if (s.key === key) mine.push(i); });
+  var open = mine.filter(function (i) { return !isLogged(a, steps[i]); });
+  if (!open.length) {
+    view = { name: "perf", exId: exId, back: fromPerf ? view.back : view }; $("#app").scrollTo(0, 0); render();
+    if (fromPerf) { var s2 = $("#stories"); if (s2) s2.scrollLeft = sl; }
+    return;
+  }
+  var t = open[0], li = a.restUntil ? lastIdx(a, steps) : -1;
+  if (li >= 0 && steps[li].key === key) { leave(); return; }
+  if (!a.restUntil && t === a.idx) { leave(); return; }
+  if (fromPerf) view = view.back || { name: "live" };
+  a.idx = t; a.restUntil = null; setCur(); save(); render();
+}
+function perfBlockH(e) {
+  var inf = (window.EXINFO || {})[e.exId], fx = findEx(e.exId) || { id: e.exId, name: e.name }, src = inf && inf.imgs && inf.imgs[0] || imgSrc(fx);
+  var h = '<div class="card"><h3>' + esc(e.name) + '</h3>';
+  if (!e.sets || !e.sets.length) return h + '<div class="last">skipped</div></div>';
+  if (src) h += '<div class="nximg" style="margin-top:10px"><img alt="" src="' + esc(src) + '"></div>';
+  h += setRowsH(e);
+  var last = lastFor(e.exId);
+  h += '<div style="margin-top:14px">' + (last ? lastStrip(last, -1) : '<div class="mut small">First time doing this one</div>') + '</div>';
+  if (inf) h += '<button class="back" data-act="exDetail" data-id="' + esc(e.exId) + '">How to do this exercise ›</button>';
+  return h + '</div>';
+}
+function setRowsH(e) {
+  var h = '';
+  e.sets.forEach(function (q, i) { h += '<div class="mut small" style="margin-top:4px">Set ' + (i + 1) + ' · <span style="color:var(--text)">' + num(q.w) + ' ' + esc(e.label || 'lb') + ' × ' + q.r + '</span>' + effTag(q.e) + '</div>' + (q.c ? '<div class="small note" style="margin-top:2px">' + esc(q.c) + '</div>' : ''); });
+  return h;
+}
+function ringH(src, name, n, done) {
+  n = Math.max(1, n);
+  var C = 2 * Math.PI * 32, g = n > 1 ? 7 : 0, L = (C - n * g) / n, arcs = "";
+  for (var i = 0; i < n; i++) arcs += '<circle cx="34" cy="34" r="32" fill="none" stroke="' + (i < done ? "var(--ok)" : "#363b46") + '" stroke-width="4" stroke-dasharray="' + L + ' ' + (C - L) + '" stroke-dashoffset="' + (-(i * (L + g) + g / 2)) + '" transform="rotate(-90 34 34)"/>';
+  return '<div class="ring s"><svg viewBox="0 0 68 68" width="52" height="52">' + arcs + '</svg>' + (src ? '<img alt="" src="' + esc(src) + '">' : '<div class="ph">' + esc(String(name || "?").charAt(0).toUpperCase()) + '</div>') + '</div>';
+}
+function sumBlockH(e, tag) {
+  var a = S.active, pl = a && a.snap.find(function (x) { return x.id === e.exId; }), sk = !e.sets.length;
+  var inf = (window.EXINFO || {})[e.exId], fx = findEx(e.exId) || { id: e.exId, name: e.name }, src = inf && inf.imgs && inf.imgs[0] || imgSrc(fx);
+  var open = !sk && !!(view.open && view.open[e.exId]);
+  var h = '<div class="card sb' + (open ? '' : ' col') + '" data-id="' + esc(e.exId) + '"><div class="sbh"' + (sk ? '' : ' role="button" aria-expanded="' + open + '" data-act="sumTog" data-id="' + esc(e.exId) + '"') + '>' + ringH(src, e.name, Math.max(e.sets.length, pl ? pl.sets : 0), e.sets.length) + '<h3>' + esc(e.name) + '</h3><span style="white-space:nowrap">' + (sk ? '<span class="mut small">skipped</span>' : tag) + '</span>' + (sk ? '' : '<span class="chev">›</span>') + '</div>';
+  if (sk) return h + '</div>';
+  var last = lastFor(e.exId);
+  return h + '<div class="sbb">' + setRowsH(e) + '<div style="margin-top:14px">' + (last ? lastStrip(last, -1) : '<div class="mut small">First time doing this one</div>') + '</div></div></div>';
+}
+function perfV() {
+  var a = S.active; if (!a) { view = { name: "home" }; return homeV(); }
+  var ex = a.snap.find(function (x) { return x.id === view.exId; }), h = liveTop(a);
+  if (!ex) return h + '<div class="card mut">Exercise not found.</div>';
+  var steps = buildSteps(a.snap);
+  return h + storiesH(stKeys(steps), steps, a) + perfBlockH({ exId: ex.id, name: ex.name, label: ex.label, sets: (a.logs[ex.id] || []).filter(Boolean) });
 }
 function findEx(id) {
   var f = null;
@@ -768,7 +868,7 @@ function sessionV() {
   return h;
 }
 function historyV() {
-  var h = '<div class="top"><h1>History</h1><span id="chip" class="chip"></span></div>';
+  var h = '<h1 style="margin:0 0 14px">History</h1>';
   var list = sessions.slice().sort(function (a, b) { return b.ts - a.ts; });
   if (!list.length) h += '<div class="card mut">No sessions yet. Finish your first workout and it will show up here.</div>';
   else {
@@ -781,11 +881,12 @@ function historyV() {
   h += '<button class="btn" data-act="backup">Copy backup (JSON)</button><button class="btn" data-act="impOpen">Import backup</button><div id="bk" class="mut small" style="margin-top:8px"></div><div class="mut small" style="margin-top:18px">Signed in as ' + esc(userMail) + '</div><button class="link" data-act="signout">Sign out</button>';
   return h;
 }
+function brandH() { return '<div class="top" style="justify-content:center"><img class="logo" src="img/spotter-wordmark.png" alt="Spotter"></div>'; }
 function render() {
-  if (!uid) { $("#app").innerHTML = '<div class="wrap">' + loginV() + "</div>"; return; }
-  var v = view.name, h = v === "home" ? homeV() : v === "routine" ? routineV() : v === "live" ? liveV() : v === "summary" ? summaryV() : v === "exercise" ? exerciseV() : v === "session" ? sessionV() : historyV();
+  if (!uid) { $("#app").innerHTML = '<div class="wrap">' + brandH() + loginV() + "</div>"; return; }
+  var v = view.name, h = v === "home" ? homeV() : v === "routine" ? routineV() : v === "live" ? liveV() : v === "summary" ? summaryV() : v === "exercise" ? exerciseV() : v === "perf" ? perfV() : v === "session" ? sessionV() : historyV();
   v = view.name;
-  $("#app").innerHTML = '<div class="wrap">' + h + "</div>" + (v === "live" || v === "summary" || v === "exercise" ? "" : nav());
+  $("#app").innerHTML = '<div class="wrap">' + brandH() + h + "</div>" + (v === "live" || v === "summary" || v === "exercise" || v === "perf" ? "" : nav());
   var sc_ = $("#stories"), cu_ = sc_ && sc_.querySelector(".cur"); if (sc_ && cu_) sc_.scrollLeft = Math.max(0, cu_.offsetLeft - (sc_.clientWidth - cu_.offsetWidth) / 2);
   [].forEach.call(document.querySelectorAll("[data-field=scmt]"), function (t) { if (t.value) cmtFit(t, 44); });
   updateChip();
@@ -856,6 +957,7 @@ function act(a, d) {
     case "startNew": closeSheet(); S.active = null; unlockAudio(); startSession(d.id); break;
     case "resume": closeSheet(); unlockAudio(); setCur(); view = { name: "live" }; requestWake(); render(); break;
     case "closeSheet": closeSheet(); break;
+    case "discardAsk": confirmSheet("Discard this session?", "The sets you logged will be lost.", "discard", "Discard session", ' style="background:var(--card2);color:var(--bad);border-color:var(--line)"'); break;
     case "editToggle": view.edit = !view.edit; render(); break;
     case "addRoutine": var nr = { id: "r" + rid(), name: "New routine", exercises: [] }; S.routines.push(nr); save(); view = { name: "routine", id: nr.id, edit: true }; render(); break;
     case "delRoutine": confirmSheet("Delete this routine?", "Past sessions stay in History.", "doDelRoutine", "Delete routine"); break;
@@ -890,6 +992,13 @@ function act(a, d) {
       var wasPick = view.pick; view = view.back || { name: "home" }; render();
       if (wasPick) openSheet(br.ctx === "live" ? liveAddSheet(true) : routineAddSheet());
       break;
+    case "stTap": stTap(d.k, d.id); break;
+    case "sumTog":
+      view.open = view.open || {}; view.open[d.id] = !view.open[d.id];
+      var sbx = document.querySelector('.sb[data-id="' + d.id + '"]');
+      if (sbx) { sbx.classList.toggle("col", !view.open[d.id]); sbx.querySelector(".sbh").setAttribute("aria-expanded", view.open[d.id] ? "true" : "false"); }
+      break;
+    case "perfBack": view = view.back || { name: "live" }; render(); break;
     case "exInfo": closeSheet(); view = { name: "exercise", id: d.id, back: view, pick: true }; $("#app").scrollTo(0, 0); render(); break;
     case "openSess": view = { name: "session", id: d.id }; $("#app").scrollTo(0, 0); render(); break;
     case "histBack": view = { name: "history" }; render(); break;
@@ -913,18 +1022,13 @@ function act(a, d) {
     case "log": logSet(); break;
     case "zoom": openZoom(d.src); break;
     case "closeZoom": closeZoom(); break;
-    case "menu":
-      if (!S.active) break;
-      var mc = stepCtx();
-      openSheet('<h3>Session</h3><button class="btn act" data-act="undo"' + (S.active.idx <= 0 ? ' disabled' : '') + '>Undo last set</button><button class="btn act" data-act="skip"' + (mc.st ? '' : ' disabled') + '>Skip exercise</button><button class="btn act" data-act="liveAdd"' + (mc.st ? '' : ' disabled') + '>+ Add exercise</button><button class="btn act danger" data-act="end">End session</button><button class="btn" data-act="closeSheet">Close</button>');
-      break;
     case "undo": closeSheet(); undoSet(); break;
     case "skip": closeSheet(); skipEx(); break;
     case "radd": if (S.active.restUntil) { S.active.restUntil += 15000; S.active.restTotal = (S.active.restTotal || 0) + 15; S.active.beeped = false; save(); var bx = $("#rest"); if (bx) bx.classList.remove("go"); } break;
     case "rskip": S.active.restUntil = null; save(); render(); break;
     case "end": openSheet("<h3>End session?</h3><div class=\"mut\" style=\"margin:6px 0\">Sets you've logged so far can be saved.</div><button class=\"btn primary\" data-act=\"finish\">Finish and review</button><button class=\"btn danger\" data-act=\"discard\">Discard session</button><button class=\"btn\" data-act=\"closeSheet\">Keep training</button>"); break;
     case "finish": closeSheet(); S.active.restUntil = null; view = { name: "summary" }; render(); break;
-    case "keep": view = { name: "live" }; var c = stepCtx(); if (!c.st) { S.active.idx = Math.max(0, c.steps.length - 1); } setCur(); render(); break;
+    case "keep": view = { name: "live" }; var c = stepCtx(); if (!c.st) { var fo_ = nextOpen(c.steps, S.active, -1); S.active.idx = fo_ >= 0 ? fo_ : Math.max(0, c.steps.length - 1); } setCur(); render(); break;
     case "discard": closeSheet(); S.active = null; save(); releaseWake(); view = { name: "home" }; render(); break;
     case "saveSession":
       var sess = buildSession(true); sessions.unshift(sess); S.active = null; localSave(); save(); releaseWake();
