@@ -14,11 +14,11 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
-:root{--bg:#0d0e11;--card:#16181d;--card2:#1e2128;--line:#2a2e37;--text:#f2f3f5;--mut:#9aa1ad;--acc:#c8f23d;--acct:#12150a;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171}
+:root{--gap:0px;--bg:#0d0e11;--card:#16181d;--card2:#1e2128;--line:#2a2e37;--text:#f2f3f5;--mut:#9aa1ad;--acc:#c8f23d;--acct:#12150a;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:#0d0e11}
 html,body{height:100%;overflow:hidden}
-#app{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;background:var(--bg)}
+#app{position:fixed;inset:0;bottom:calc(-1 * var(--gap));overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;background:var(--bg)}
 html,body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;font-size:16px;line-height:1.4}
 .wrap{max-width:480px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom))}
 h1{font-size:24px;margin:0;font-weight:700}h2{font-size:20px;margin:0 0 4px;font-weight:700}h3{font-size:18px;margin:0;font-weight:600}
@@ -40,7 +40,7 @@ h1{font-size:24px;margin:0;font-weight:700}h2{font-size:20px;margin:0 0 4px;font
 .btn.endb{background:transparent;border-color:rgba(248,113,113,.45);color:var(--bad);font-weight:500}
 .btn.sm{width:auto;min-height:40px;margin:0;padding:0 14px;font-size:14px}
 .link{background:none;border:0;color:var(--mut);font:inherit;padding:10px 0;text-decoration:underline}
-.nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:rgba(13,14,17,.96);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.nav{position:fixed;left:0;right:0;bottom:calc(-1 * var(--gap));display:flex;background:rgba(13,14,17,.96);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .nav button{flex:1;background:none;border:0;color:var(--mut);font:inherit;font-weight:600;padding:14px 0}
 .nav button.on{color:var(--acc)}
 .ex{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
@@ -78,7 +78,7 @@ h1{font-size:24px;margin:0;font-weight:700}h2{font-size:20px;margin:0 0 4px;font
 .tag{display:inline-block;font-size:12px;font-weight:600;color:var(--acc);border:1px solid var(--acc);padding:2px 8px;border-radius:99px;margin-bottom:4px}
 input[type=text],input[type=number],textarea,.txt{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:10px;color:var(--text);font:inherit;font-size:16px;padding:10px 12px}
 textarea{min-height:70px;resize:vertical}
-.sheetwrap{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sheetwrap{position:fixed;inset:0;bottom:calc(-1 * var(--gap));background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;z-index:20}
 .sheetwrap.hidden{display:none}
 .sheet{background:var(--card);border-radius:20px 20px 0 0;border:1px solid var(--line);width:100%;max-width:480px;max-height:88vh;overflow:auto;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
 .sheet.tall{height:88vh;height:88dvh}
@@ -104,7 +104,7 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 .seg button.on{background:var(--acc);color:var(--acct);border-color:var(--acc)}
 .seg button:disabled{opacity:.35}
 .pick{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card2);border:1px solid var(--line);border-radius:12px;color:var(--text);font:inherit;padding:8px 10px;margin-top:8px;min-height:64px}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom));background:var(--acc);color:var(--acct);font-weight:600;padding:10px 16px;border-radius:99px;z-index:30;max-width:90%}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom) - var(--gap));background:var(--acc);color:var(--acct);font-weight:600;padding:10px 16px;border-radius:99px;z-index:30;max-width:90%}
 .gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:16px;margin:0 -16px 12px;padding:0 16px;-webkit-overflow-scrolling:touch}
 .gal::-webkit-scrollbar{display:none}
 .slide{flex:0 0 92%;scroll-snap-align:start;position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card2)}
@@ -125,7 +125,7 @@ button.mchip{font:inherit;font-size:14px;min-height:40px;padding:0 14px;cursor:p
 .gh{margin:14px 0 2px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
 .srow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-top:1px solid var(--line);cursor:pointer;min-height:60px}
 .srow:first-child{border-top:0}
-.restbar{position:fixed;left:0;right:0;bottom:0;z-index:15;background:rgba(13,14,17,.97);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.restbar{position:fixed;left:0;right:0;bottom:calc(-1 * var(--gap));z-index:15;background:rgba(13,14,17,.97);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
 .fillbtn{position:relative;overflow:hidden;border-color:var(--acc);display:flex;align-items:center;justify-content:center;white-space:nowrap;min-height:64px}
 .fillbtn>span:first-child,.fillbtn .rfill{flex-direction:column;gap:2px}
 .fillbtn>span:first-child{display:flex;align-items:center}
@@ -1120,6 +1120,10 @@ function openZoom(src) {
   z.addEventListener("gesturestart", function (e) { e.preventDefault(); });
 }
 function releaseWake() { try { if (wakeLock) { wakeLock.release(); wakeLock = null; } } catch (e) {} }
+
+/* iOS home-screen bug: with viewport-fit=cover the window is shorter than the screen, so fixed bottom bars float above the edge. Measure the gap and push the bars down by it (home-screen mode only). */
+function fixGap() { var g = 0; try { if (navigator.standalone) g = Math.max(0, Math.round(screen.height - window.innerHeight)); } catch (e) {} if (g > 120) g = 0; document.documentElement.style.setProperty('--gap', g + 'px'); }
+fixGap(); window.addEventListener('resize', fixGap); window.addEventListener('orientationchange', fixGap); window.addEventListener('pageshow', fixGap);
 
 boot();
 </script>
