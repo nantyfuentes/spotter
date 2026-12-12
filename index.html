@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0d0e11">
+<meta name="theme-color" content="#07080d">
 <title>Spotter</title>
 <meta name="apple-mobile-web-app-title" content="Spotter">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,9 +14,9 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
-:root{--gap:0px;--bg:#0d0e11;--card:#16181d;--card2:#1e2128;--line:#2a2e37;--text:#f2f3f5;--mut:#9aa1ad;--acc:#c8f23d;--acct:#12150a;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171}
+:root{--gap:0px;--bg:#07080d;--card:#10121a;--card2:#191c28;--line:#262a3a;--text:#eef3ff;--mut:#8c97b0;--acc:#ff3b1f;--accl:#ffb8a3;--acct:#ffffff;--ok:#4ade80;--warn:#ffe27a;--bad:#f87171}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{background:#0d0e11}
+html{background:#07080d}
 html,body{height:100%;overflow:hidden}
 #app{position:fixed;inset:0;bottom:calc(-1 * var(--gap));overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;background:var(--bg)}
 html,body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;font-size:16px;line-height:1.4}
@@ -61,8 +61,8 @@ h1{font-size:24px;margin:0;font-weight:700}h2{font-size:20px;margin:0 0 4px;font
 .ring img,.ring .ph{position:absolute;left:8px;top:8px;width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:12% center;background:var(--card2);display:flex;align-items:center;justify-content:center;color:var(--mut);font-weight:700;font-size:18px}
 .ssb{pointer-events:none;position:absolute;left:50%;top:52px;transform:translateX(-50%);font-size:10px;font-weight:700;background:var(--acc);color:var(--acct);padding:1px 6px;border-radius:99px;border:2px solid var(--bg)}
 .stc .nm{margin-top:3px;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.st.fin .nm{color:var(--ok)}.stc.on .nm{color:var(--acc);font-weight:700}
-.prog{display:flex;gap:8px;margin:6px 0 14px}.prog>span{display:flex;gap:2px;min-width:0}.prog i{flex:1;height:8px;border-radius:3px;background:var(--line)}.prog i.d{background:var(--ok)}.prog i.c{background:var(--acc);box-shadow:0 0 0 2px rgba(200,242,61,.25)}
+.st.fin .nm{color:var(--acc)}.stc.on .nm{color:var(--accl);font-weight:700}
+.prog{display:flex;gap:8px;margin:6px 0 14px}.prog>span{display:flex;gap:2px;min-width:0}.prog i{flex:1;height:8px;border-radius:3px;background:var(--line)}.prog i.d{background:var(--ok)}.prog i.c{background:var(--acc);box-shadow:0 0 0 2px rgba(255,59,31,.3)}
 .info{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;display:grid;gap:6px;font-size:15px}
 .hl{color:var(--acc);font-weight:700}
 .inputs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
@@ -90,11 +90,11 @@ textarea{min-height:70px;resize:vertical}
 details{border-top:1px solid var(--line);padding:10px 0}details:first-of-type{border-top:0}
 summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
 .back{background:none;border:0;color:var(--acc);font:inherit;font-weight:600;padding:6px 0}
-.pin{position:sticky;bottom:calc(58px + env(safe-area-inset-bottom));background:var(--bg);padding:0 0 8px;margin-top:4px}
+.pin{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom) + var(--gap));background:var(--bg);padding:0 0 8px;margin-top:4px}
 .sets{display:flex;gap:10px;margin:12px 0 14px}
 .sets i{width:12px;height:12px;border-radius:50%;border:2px solid var(--line);flex:none}
 .sets i.d{background:var(--ok);border-color:var(--ok)}
-.sets i.c{background:var(--acc);border-color:var(--acc);box-shadow:0 0 0 4px rgba(200,242,61,.22)}
+.sets i.c{background:var(--acc);border-color:var(--acc);box-shadow:0 0 0 4px rgba(255,59,31,.28)}
 .hero{margin:10px 0 4px;border-radius:14px;overflow:hidden;background:var(--card2);border:1px solid var(--line)}
 .hero img{display:block;width:100%;height:auto}
 .thumb{width:52px;height:52px;border-radius:10px;object-fit:cover;object-position:12% center;background:var(--card2);flex:none;border:1px solid var(--line)}
@@ -125,7 +125,7 @@ button.mchip{font:inherit;font-size:14px;min-height:40px;padding:0 14px;cursor:p
 .gh{margin:14px 0 2px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
 .srow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-top:1px solid var(--line);cursor:pointer;min-height:60px}
 .srow:first-child{border-top:0}
-.restbar{position:fixed;left:0;right:0;bottom:calc(-1 * var(--gap));z-index:15;background:rgba(13,14,17,.97);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.restbar{position:fixed;left:0;right:0;bottom:calc(-1 * var(--gap));z-index:15;background:rgba(7,8,13,.97);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
 .fillbtn{position:relative;overflow:hidden;border-color:var(--acc);display:flex;align-items:center;justify-content:center;white-space:nowrap;min-height:64px}
 .fillbtn>span:first-child,.fillbtn .rfill{flex-direction:column;gap:2px}
 .fillbtn>span:first-child{display:flex;align-items:center}
@@ -133,7 +133,7 @@ button.mchip{font:inherit;font-size:14px;min-height:40px;padding:0 14px;cursor:p
 .fillbtn .rs{font-size:13px;font-weight:600;opacity:.75;font-variant-numeric:tabular-nums;line-height:1.1}
 .fillbtn .rfill{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--acc);color:var(--acct);pointer-events:none;clip-path:inset(0 100% 0 0);transition:clip-path .35s ease-out}
 .nx{margin-top:0;margin-bottom:10px}
-.nximg{border-radius:10px;overflow:hidden;background:#0d0e11;margin-bottom:10px}
+.nximg{border-radius:10px;overflow:hidden;background:#07080d;margin-bottom:10px}
 .nximg img{display:block;width:100%;height:auto;max-height:180px;object-fit:contain}
 .restbar.go{background:#13281a;border-top-color:var(--ok)}
 .restin{max-width:480px;margin:0 auto;display:flex;gap:10px}
@@ -176,6 +176,31 @@ button.mchip{font:inherit;font-size:14px;min-height:40px;padding:0 14px;cursor:p
 .sumrow{display:flex;gap:10px;align-items:center;margin-bottom:6px}
 .sumrow .btn{flex:1}
 .sumdone{color:var(--mut);font-size:16px;padding:6px 0}
+.wrap.hmw{padding-bottom:calc(24px + env(safe-area-inset-bottom) + var(--gap))}
+.hm{display:flex;flex-direction:column;margin-top:28px;min-height:calc(100dvh - 190px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+.hcar{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.hcar::-webkit-scrollbar{display:none}
+.hc{flex:0 0 86%;min-width:0;scroll-snap-align:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;display:flex;align-items:center;gap:12px;min-height:88px;cursor:pointer}
+.hc.sg{border-color:var(--acc)}
+.hc .hp{width:56px;height:56px;border-radius:12px;object-fit:cover;object-position:12% center;background:var(--card2);border:1px solid var(--line);flex:none;display:flex;align-items:center;justify-content:center;color:var(--text);font-size:22px;font-weight:700}
+.hc .hs{font-size:13px;color:var(--mut)}
+.hc .hn{font-size:18px;font-weight:700;margin:1px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdots{display:flex;justify-content:center;gap:6px;margin:14px 0 0}
+.hdots i{width:22px;height:3px;border-radius:2px;background:var(--line)}
+.hdots i.on{background:var(--text)}
+.hstage{position:relative;flex:1;display:flex;align-items:center;justify-content:center;gap:26px;min-height:240px}
+.hstage::before,.hstage::after{content:"";position:absolute;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.hstage::before{width:250px;height:250px;border:1.5px solid var(--card)}
+.hstage::after{width:184px;height:184px;border:1.5px solid var(--card2)}
+.hround{position:relative;z-index:1;flex:none;width:56px;height:56px;border-radius:50%;background:var(--card2);border:1px solid var(--line);color:var(--text);display:flex;align-items:center;justify-content:center;padding:0;appearance:none}
+.hgo{position:relative;z-index:1;flex:none;width:140px;height:140px;border-radius:50%;background:var(--acc);color:var(--acct);border:0;font:inherit;font-size:26px;font-weight:800;font-style:italic;letter-spacing:.02em;appearance:none}
+.hgo:active,.hround:active{transform:scale(.96)}
+.hres{width:86%;margin:0 auto;min-height:88px;box-sizing:border-box;background:var(--card);border:1px solid var(--acc);border-radius:18px;padding:12px;display:flex;align-items:center;gap:12px;cursor:pointer}
+.hres .rp{width:56px;height:56px;border-radius:12px;background:var(--card2);color:var(--acc);display:flex;align-items:center;justify-content:center;flex:none}
+.hres .hs{font-size:13px;color:var(--mut)}
+.hres .hn{font-size:18px;font-weight:700;margin:1px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm.hmr{min-height:calc(100dvh - 306px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+.hnew{appearance:none;background:var(--card2);border:1px solid var(--line);color:var(--text);font:inherit;font-weight:600;border-radius:99px;min-height:48px;padding:0 26px}
 </style>
 </head>
 <body>
@@ -638,17 +663,39 @@ function nav() {
   return '<div class="nav"><button data-act="nav" data-t="train" class="' + (t === "train" ? "on" : "") + '">Train</button><button data-act="nav" data-t="history" class="' + (t === "history" ? "on" : "") + '">History</button></div>';
 }
 function homeV() {
-  var sg = suggested(), h = '';
+  var sg = suggested(), h = ''; if (!S.active) homeTouched = false;
   if (S.active) {
-    h += '<div class="card sugg"><h3>Session in progress</h3><div class="mut small">' + esc(S.active.routineName) + " · started " + new Date(S.active.startedAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) + '</div><button class="btn primary" data-act="resume">Resume</button></div>';
+    h += '<div class="hres" data-act="resume" role="button"><div class="rp"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3v7h6L11 21v-7H5z"/></svg></div><div style="min-width:0"><div class="hs">In progress</div><div class="hn">' + esc(S.active.routineName) + '</div><div class="hs">Started ' + new Date(S.active.startedAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) + ' · tap to resume</div></div></div>';
   }
-  h += '<div class="mut small" style="margin:6px 2px 8px">Pick a routine</div>';
+  if (!S.routines.length) return h + '<div class="card mut">No routines yet.</div><button class="btn" data-act="addRoutine">+ New routine</button>';
+  var ci = Math.max(0, S.routines.findIndex(function (r) { return r.id === homeRid(); }));
+  h += '<div class="hm' + (S.active ? " hmr" : "") + '"><div class="hcar" id="hcar">';
   S.routines.forEach(function (r) {
-    var lt = routineLast(r.id), isS = r.id === sg;
-    h += '<div class="card ' + (isS ? "sugg" : "") + '" data-act="open" data-id="' + r.id + '" style="cursor:pointer"><div class="row"><div style="flex:1"><h3>' + esc(r.name) + '</h3><div class="mut small">' + r.exercises.length + " exercises · " + (lt ? "last " + ago(lt) : "not done yet") + "</div></div>" + (isS ? '<span class="badge">Suggested</span>' : "") + '</div><button class="btn ' + (isS ? "primary" : "") + '" data-act="open" data-id="' + r.id + '">Start ' + esc(r.name) + "</button></div>";
+    var lt = routineLast(r.id), f = r.exercises[0], src = f ? imgSrc(f) : "";
+    h += '<div class="hc' + (hlOn(r) ? " sg" : "") + '" data-act="open" data-id="' + esc(r.id) + '">' + (src ? '<img class="hp" alt="" src="' + esc(src) + '">' : '<div class="hp">' + esc(r.name.charAt(0).toUpperCase()) + '</div>') + '<div style="min-width:0"><div class="hs">' + (!S.active && r.id === sg ? "Up next" : "Routine") + '</div><div class="hn">' + esc(r.name) + '</div><div class="hs">' + r.exercises.length + " exercises · " + (lt ? ago(lt) : "not done yet") + '</div></div></div>';
   });
-  h += '<button class="btn" data-act="addRoutine">+ New routine</button>';
+  h += '</div><div class="hdots" id="hdots">' + S.routines.map(function (r, i) { return '<i class="' + (i === ci ? "on" : "") + '"></i>'; }).join("") + '</div>';
+  h += '<div class="hstage"><button class="hround" data-act="hedit" aria-label="Edit routine"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L18.5 9.5a2.83 2.83 0 0 0-4-4L4 16v4M13.5 6.5l4 4"/></svg></button><button class="hgo" data-act="hstart">START</button><button class="hround" data-act="hhist" aria-label="History"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l2 2M3.05 11a9 9 0 1 1 .5 4M3 4v5h5"/></svg></button></div>';
+  h += '<div style="text-align:center"><button class="hnew" data-act="addRoutine">New routine</button></div></div>';
   return h;
+}
+var homeId = null, homeTouched = false;
+function hlOn(r) { return S.active ? (homeTouched && r.id === homeRid()) : r.id === suggested(); }
+function homeRid() { return homeId && getRoutine(homeId) ? homeId : suggested(); }
+function homeSel() {
+  var c = $("#hcar"); if (!c) return;
+  var cr = c.getBoundingClientRect(), mid = cr.left + cr.width / 2, best = 0, bd = 1e9, cs = c.children;
+  for (var i = 0; i < cs.length; i++) { var q = cs[i].getBoundingClientRect(), d = Math.abs(q.left + q.width / 2 - mid); if (d < bd) { bd = d; best = i; } }
+  homeId = S.routines[best] ? S.routines[best].id : null;
+  if (S.active && homeTouched) for (var j = 0; j < cs.length; j++) cs[j].classList.toggle("sg", j === best);
+  var ds = document.querySelectorAll("#hdots i"); for (var k = 0; k < ds.length; k++) ds[k].classList.toggle("on", k === best);
+}
+function homeInit() {
+  var c = $("#hcar"); if (!c) return;
+  var ci = S.routines.findIndex(function (r) { return r.id === homeRid(); }), el = c.children[ci];
+  if (el) { var cr = c.getBoundingClientRect(), er = el.getBoundingClientRect(); c.scrollLeft += (er.left + er.width / 2) - (cr.left + cr.width / 2); }
+  c.addEventListener("scroll", homeSel, { passive: true });
+  c.addEventListener("pointerdown", function () { homeTouched = true; }, { passive: true });
 }
 function routineV() {
   var r = getRoutine(view.id); if (!r) { view = { name: "home" }; return homeV(); }
@@ -685,7 +732,7 @@ function storiesH(keys, steps, a) {
       var e = a.snap.find(function (x) { return x.id === id; }), mine = idxs.filter(function (i) { return steps[i].exId === id; }), n = mine.length;
       var on = mine.some(function (q) { return stt[q] === 2; }), C = 2 * Math.PI * 32, g = n > 1 ? 7 : 0, L = (C - n * g) / n, arcs = "", w = e.name.split(" "), src = imgSrc(e);
       for (var i = 0; i < n; i++) {
-        var q = mine[i], col = stt[q] === 2 ? "var(--acc)" : stt[q] === 1 ? "var(--ok)" : "#363b46";
+        var q = mine[i], col = stt[q] === 2 ? "var(--accl)" : stt[q] === 1 ? "var(--acc)" : "#363b46";
         arcs += '<circle cx="34" cy="34" r="32" fill="none" stroke="' + col + '" stroke-width="4" stroke-dasharray="' + L + ' ' + (C - L) + '" stroke-dashoffset="' + (-(i * (L + g) + g / 2)) + '" transform="rotate(-90 34 34)"/>';
       }
       items += '<div class="stc' + (on ? ' on' : '') + '" data-act="stTap" data-k="' + esc(k) + '" data-id="' + esc(id) + '"><div class="ring"><svg viewBox="0 0 68 68" width="68" height="68">' + arcs + '</svg>' + (src ? '<img alt="" src="' + esc(src) + '">' : '<div class="ph">' + esc(e.name.charAt(0).toUpperCase()) + '</div>') + '</div><div class="nm">' + esc(w[w.length - 1]) + '</div></div>';
@@ -807,7 +854,7 @@ function setRowsH(e) {
 function ringH(src, name, n, done) {
   n = Math.max(1, n);
   var C = 2 * Math.PI * 32, g = n > 1 ? 7 : 0, L = (C - n * g) / n, arcs = "";
-  for (var i = 0; i < n; i++) arcs += '<circle cx="34" cy="34" r="32" fill="none" stroke="' + (i < done ? "var(--ok)" : "#363b46") + '" stroke-width="4" stroke-dasharray="' + L + ' ' + (C - L) + '" stroke-dashoffset="' + (-(i * (L + g) + g / 2)) + '" transform="rotate(-90 34 34)"/>';
+  for (var i = 0; i < n; i++) arcs += '<circle cx="34" cy="34" r="32" fill="none" stroke="' + (i < done ? "var(--acc)" : "#363b46") + '" stroke-width="4" stroke-dasharray="' + L + ' ' + (C - L) + '" stroke-dashoffset="' + (-(i * (L + g) + g / 2)) + '" transform="rotate(-90 34 34)"/>';
   return '<div class="ring s"><svg viewBox="0 0 68 68" width="52" height="52">' + arcs + '</svg>' + (src ? '<img alt="" src="' + esc(src) + '">' : '<div class="ph">' + esc(String(name || "?").charAt(0).toUpperCase()) + '</div>') + '</div>';
 }
 function sumBlockH(e, tag) {
@@ -868,7 +915,7 @@ function sessionV() {
   return h;
 }
 function historyV() {
-  var h = '<h1 style="margin:0 0 14px">History</h1>';
+  var h = '<div class="top"><button class="back" data-act="back">‹ Back</button></div><h1 style="margin:0 0 14px">History</h1>';
   var list = sessions.slice().sort(function (a, b) { return b.ts - a.ts; });
   if (!list.length) h += '<div class="card mut">No sessions yet. Finish your first workout and it will show up here.</div>';
   else {
@@ -881,14 +928,15 @@ function historyV() {
   h += '<button class="btn" data-act="backup">Copy backup (JSON)</button><button class="btn" data-act="impOpen">Import backup</button><div id="bk" class="mut small" style="margin-top:8px"></div><div class="mut small" style="margin-top:18px">Signed in as ' + esc(userMail) + '</div><button class="link" data-act="signout">Sign out</button>';
   return h;
 }
-function brandH() { return '<div class="top" style="justify-content:center"><img class="logo" src="img/spotter-wordmark.png" alt="Spotter"></div>'; }
+function brandH() { return '<div class="top" style="justify-content:center"><img class="logo" data-act="home" role="button" style="cursor:pointer" src="img/spotter-wordmark.png" alt="Spotter, go to home"></div>'; }
 function render() {
   if (!uid) { $("#app").innerHTML = '<div class="wrap">' + brandH() + loginV() + "</div>"; return; }
   var v = view.name, h = v === "home" ? homeV() : v === "routine" ? routineV() : v === "live" ? liveV() : v === "summary" ? summaryV() : v === "exercise" ? exerciseV() : v === "perf" ? perfV() : v === "session" ? sessionV() : historyV();
   v = view.name;
-  $("#app").innerHTML = '<div class="wrap">' + brandH() + h + "</div>" + (v === "live" || v === "summary" || v === "exercise" || v === "perf" ? "" : nav());
+  $("#app").innerHTML = '<div class="wrap' + (v === "home" ? " hmw" : "") + '">' + brandH() + h + "</div>" + (v === "live" || v === "summary" || v === "exercise" || v === "perf" || v === "home" ? "" : "");
   var sc_ = $("#stories"), cu_ = sc_ && sc_.querySelector(".cur"); if (sc_ && cu_) sc_.scrollLeft = Math.max(0, cu_.offsetLeft - (sc_.clientWidth - cu_.offsetWidth) / 2);
   [].forEach.call(document.querySelectorAll("[data-field=scmt]"), function (t) { if (t.value) cmtFit(t, 44); });
+  homeInit();
   updateChip();
 }
 
@@ -947,8 +995,12 @@ function stepVal(id, dir, step, min) {
 function act(a, d) {
   var r, ex;
   switch (a) {
+    case "home": leaveRoutine(); closeSheet(); closeZoom(); view = { name: "home" }; $("#app").scrollTo(0, 0); render(); break;
+    case "hedit": var hr = homeRid(); if (hr) { view = { name: "routine", id: hr, edit: true }; render(); } break;
+    case "hhist": view = { name: "history" }; render(); break;
+    case "hstart": var hs = homeRid(); if (hs) act("start", { id: hs }); break;
     case "nav": leaveRoutine(); view = d.t === "history" ? { name: "history" } : { name: "home" }; render(); break;
-    case "open": view = { name: "routine", id: d.id, edit: false }; render(); break;
+    case "open": homeId = d.id; homeTouched = true; view = { name: "routine", id: d.id, edit: false }; render(); break;
     case "back": leaveRoutine(); view = { name: "home" }; render(); break;
     case "start":
       if (S.active) { openSheet("<h3>Session in progress</h3><div class=\"mut\" style=\"margin:6px 0\">Resume " + esc(S.active.routineName) + " or discard it and start " + esc((getRoutine(d.id) || {}).name || "") + ".</div><button class=\"btn primary\" data-act=\"resume\">Resume</button><button class=\"btn danger\" data-act=\"startNew\" data-id=\"" + d.id + "\">Discard and start new</button><button class=\"btn\" data-act=\"closeSheet\">Cancel</button>"); }
@@ -1031,7 +1083,7 @@ function act(a, d) {
     case "keep": view = { name: "live" }; var c = stepCtx(); if (!c.st) { var fo_ = nextOpen(c.steps, S.active, -1); S.active.idx = fo_ >= 0 ? fo_ : Math.max(0, c.steps.length - 1); } setCur(); render(); break;
     case "discard": closeSheet(); S.active = null; save(); releaseWake(); view = { name: "home" }; render(); break;
     case "saveSession":
-      var sess = buildSession(true); sessions.unshift(sess); S.active = null; localSave(); save(); releaseWake();
+      homeId = null; var sess = buildSession(true); sessions.unshift(sess); S.active = null; localSave(); save(); releaseWake();
       if (appRef) appRef.collection("sessions").doc(sess.id).set(sess).then(function () { sync = "ok"; updateChip(); }).catch(function () { sync = "err"; updateChip(); });
       view = { name: "home" }; render(); break;
     case "signin": signIn(); break;
