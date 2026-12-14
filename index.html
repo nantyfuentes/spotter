@@ -176,31 +176,37 @@ button.mchip{font:inherit;font-size:14px;min-height:40px;padding:0 14px;cursor:p
 .sumrow{display:flex;gap:10px;align-items:center;margin-bottom:6px}
 .sumrow .btn{flex:1}
 .sumdone{color:var(--mut);font-size:16px;padding:6px 0}
-.wrap.hmw{padding-bottom:calc(24px + env(safe-area-inset-bottom) + var(--gap))}
-.hm{display:flex;flex-direction:column;margin-top:28px;min-height:calc(100dvh - 190px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+.wrap.hmw{padding-bottom:calc(96px + env(safe-area-inset-bottom) + var(--gap))}
+.hm{display:flex;flex-direction:column}
 .hcar{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .hcar::-webkit-scrollbar{display:none}
-.hc{flex:0 0 86%;min-width:0;scroll-snap-align:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;display:flex;align-items:center;gap:12px;min-height:88px;cursor:pointer}
+.hc{flex:0 0 86%;min-width:0;scroll-snap-align:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:10px;cursor:pointer;overflow:hidden;position:relative}
 .hc.sg{border-color:var(--acc)}
-.hc .hp{width:56px;height:56px;border-radius:12px;object-fit:cover;object-position:12% center;background:var(--card2);border:1px solid var(--line);flex:none;display:flex;align-items:center;justify-content:center;color:var(--text);font-size:22px;font-weight:700}
+.pm{display:flex;justify-content:space-between;align-items:flex-start;margin:0 -14px;pointer-events:none}
+.pf{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px}
+.pf svg{display:block;width:100%;height:auto}
+.pl{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.pchip{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:4px 10px;border-radius:99px;background:var(--card2);color:var(--mut)}
+.pchip i{width:8px;height:8px;border-radius:50%;background:var(--acc)}
 .hc .hs{font-size:13px;color:var(--mut)}
 .hc .hn{font-size:18px;font-weight:700;margin:1px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hdots{display:flex;justify-content:center;gap:6px;margin:14px 0 0}
 .hdots i{width:22px;height:3px;border-radius:2px;background:var(--line)}
 .hdots i.on{background:var(--text)}
-.hstage{position:relative;flex:1;display:flex;align-items:center;justify-content:center;gap:26px;min-height:240px}
-.hstage::before,.hstage::after{content:"";position:absolute;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
-.hstage::before{width:250px;height:250px;border:1.5px solid var(--card)}
-.hstage::after{width:184px;height:184px;border:1.5px solid var(--card2)}
-.hround{position:relative;z-index:1;flex:none;width:56px;height:56px;border-radius:50%;background:var(--card2);border:1px solid var(--line);color:var(--text);display:flex;align-items:center;justify-content:center;padding:0;appearance:none}
-.hgo{position:relative;z-index:1;flex:none;width:140px;height:140px;border-radius:50%;background:var(--acc);color:var(--acct);border:0;font:inherit;font-size:26px;font-weight:800;font-style:italic;letter-spacing:.02em;appearance:none}
-.hgo:active,.hround:active{transform:scale(.96)}
-.hres{width:86%;margin:0 auto;min-height:88px;box-sizing:border-box;background:var(--card);border:1px solid var(--acc);border-radius:18px;padding:12px;display:flex;align-items:center;gap:12px;cursor:pointer}
-.hres .rp{width:56px;height:56px;border-radius:12px;background:var(--card2);color:var(--acc);display:flex;align-items:center;justify-content:center;flex:none}
-.hres .hs{font-size:13px;color:var(--mut)}
-.hres .hn{font-size:18px;font-weight:700;margin:1px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hm.hmr{min-height:calc(100dvh - 306px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
-.hnew{appearance:none;background:var(--card2);border:1px solid var(--line);color:var(--text);font:inherit;font-weight:600;border-radius:99px;min-height:48px;padding:0 26px}
+.hed{position:absolute;top:8px;right:8px;z-index:1;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.07);border:0;color:var(--text);display:flex;align-items:center;justify-content:center;padding:0;appearance:none}
+.hed:active{transform:scale(.94)}
+.isl{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom) - var(--gap));z-index:12;display:flex;gap:4px;padding:6px;border-radius:99px;background:rgba(25,28,40,.85);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.55)}
+.isl button{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border:0;border-radius:99px;background:transparent;color:var(--mut);font:inherit;font-size:15px;font-weight:600;white-space:nowrap;appearance:none}
+.isl button.on{background:var(--acc);color:var(--acct)}
+.hc.hx{background:linear-gradient(165deg,#3b130c 0%,#1d1015 55%,var(--card) 100%);border:1.5px solid var(--acc);box-shadow:0 8px 28px rgba(255,59,31,.2)}
+.hxt{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accl)}
+.hx .hs{color:#d9a99c}
+.hx .pl{color:#d9a99c}
+.hx .pchip{background:rgba(255,255,255,.08);color:#e6c2b8}
+.hxb{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;border:0;border-radius:12px;background:var(--acc);color:var(--acct);font:inherit;font-weight:700;font-size:16px;appearance:none}
+.hc.hadd{align-items:center;justify-content:center;gap:14px;background:transparent;border:1.5px dashed var(--line);color:var(--mut)}
+.hplus{width:64px;height:64px;border-radius:50%;background:var(--card2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:300;line-height:1;color:var(--acc)}
 </style>
 </head>
 <body>
@@ -212,6 +218,7 @@ button.mchip{font:inherit;font-size:14px;min-height:40px;padding:0 14px;cursor:p
 <script src="exinfo.js"></script>
 <script src="exlibinfo.js"></script>
 <script src="exlib.js"></script>
+<script src="musclemap.js"></script>
 <script>
 "use strict";
 var LS = "gymcompanion.v1";
@@ -563,6 +570,7 @@ function restAfter(cur_, next, snap) {
 function startSession(rid_) {
   var r = getRoutine(rid_); if (!r || !r.exercises.length) return;
   S.active = { id: rid_ + "-" + Date.now(), routineId: rid_, routineName: r.name, startedAt: Date.now(), snap: clone(r.exercises), idx: 0, logs: {}, restUntil: null, restTotal: 0, restLbl: "" };
+  homeId = "@a"; homeTouched = false;
   save(); setCur(); view = { name: "live" }; requestWake(); render();
 }
 function stepCtx() {
@@ -662,37 +670,84 @@ function nav() {
   var t = (view.name === "history" || view.name === "session") ? "history" : "train";
   return '<div class="nav"><button data-act="nav" data-t="train" class="' + (t === "train" ? "on" : "") + '">Train</button><button data-act="nav" data-t="history" class="' + (t === "history" ? "on" : "") + '">History</button></div>';
 }
-function homeV() {
-  var sg = suggested(), h = ''; if (!S.active) homeTouched = false;
-  if (S.active) {
-    h += '<div class="hres" data-act="resume" role="button"><div class="rp"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3v7h6L11 21v-7H5z"/></svg></div><div style="min-width:0"><div class="hs">In progress</div><div class="hn">' + esc(S.active.routineName) + '</div><div class="hs">Started ' + new Date(S.active.startedAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) + ' · tap to resume</div></div></div>';
-  }
-  if (!S.routines.length) return h + '<div class="card mut">No routines yet.</div><button class="btn" data-act="addRoutine">+ New routine</button>';
-  var ci = Math.max(0, S.routines.findIndex(function (r) { return r.id === homeRid(); }));
-  h += '<div class="hm' + (S.active ? " hmr" : "") + '"><div class="hcar" id="hcar">';
-  S.routines.forEach(function (r) {
-    var lt = routineLast(r.id), f = r.exercises[0], src = f ? imgSrc(f) : "";
-    h += '<div class="hc' + (hlOn(r) ? " sg" : "") + '" data-act="open" data-id="' + esc(r.id) + '">' + (src ? '<img class="hp" alt="" src="' + esc(src) + '">' : '<div class="hp">' + esc(r.name.charAt(0).toUpperCase()) + '</div>') + '<div style="min-width:0"><div class="hs">' + (!S.active && r.id === sg ? "Up next" : "Routine") + '</div><div class="hn">' + esc(r.name) + '</div><div class="hs">' + r.exercises.length + " exercises · " + (lt ? ago(lt) : "not done yet") + '</div></div></div>';
+/* Poster muscle map. Heat = sets per muscle (primary 1, secondary 0.5) from EXINFO; top third heavy, middle third medium, rest light. */
+var PMAP = { chest: { f: ['chest'] }, shoulders: { f: ['front_deltoids'], b: ['back_deltoids'] }, biceps: { f: ['biceps'] }, triceps: { f: ['triceps'], b: ['triceps'] }, forearms: { f: ['forearm'], b: ['forearm'] }, lats: { b: ['upper_back'] }, 'middle back': { b: ['upper_back'] }, 'lower back': { b: ['lower_back'] }, traps: { b: ['trapezius'] }, abdominals: { f: ['abs', 'obliques'] }, quadriceps: { f: ['quadriceps'] }, hamstrings: { b: ['hamstring'] }, glutes: { b: ['gluteal'] }, calves: { f: ['calves'], b: ['calves', 'left_soleus'] }, adductors: { f: ['abductors'], b: ['abductor'] }, abductors: { b: ['gluteal'] }, neck: { f: ['neck'] } };
+var PLOW = { quadriceps: 1, hamstrings: 1, glutes: 1, calves: 1, adductors: 1, abductors: 1 };
+function posterHeat(r) {
+  var sc = {};
+  r.exercises.forEach(function (ex) {
+    var i = (window.EXINFO || {})[ex.id], l = LIBMAP[ex.id], n = +ex.sets || 0;
+    var p = i && i.p && i.p.length ? i.p : (l && l.p ? [l.p] : []), s = (i && i.s) || [];
+    p.forEach(function (m) { sc[m] = (sc[m] || 0) + n; });
+    s.forEach(function (m) { sc[m] = (sc[m] || 0) + n / 2; });
   });
-  h += '</div><div class="hdots" id="hdots">' + S.routines.map(function (r, i) { return '<i class="' + (i === ci ? "on" : "") + '"></i>'; }).join("") + '</div>';
-  h += '<div class="hstage"><button class="hround" data-act="hedit" aria-label="Edit routine"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L18.5 9.5a2.83 2.83 0 0 0-4-4L4 16v4M13.5 6.5l4 4"/></svg></button><button class="hgo" data-act="hstart">START</button><button class="hround" data-act="hhist" aria-label="History"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l2 2M3.05 11a9 9 0 1 1 .5 4M3 4v5h5"/></svg></button></div>';
-  h += '<div style="text-align:center"><button class="hnew" data-act="addRoutine">New routine</button></div></div>';
+  var ms = Object.keys(sc).filter(function (m) { return PMAP[m] && sc[m] > 0; }).sort(function (a, b) { return sc[b] - sc[a]; });
+  var n = ms.length, op = {}, prev = null, pl = 0;
+  ms.forEach(function (m, i) {
+    var lv = i < Math.ceil(n / 3) ? 1 : i < Math.ceil(2 * n / 3) ? 0.58 : 0.26;
+    if (prev !== null && sc[m] === sc[prev]) lv = pl;
+    op[m] = lv; prev = m; pl = lv;
+  });
+  return { ms: ms, op: op };
+}
+function posterH(r) {
+  if (!window.MUSCLEMAP) return '';
+  var ht = posterHeat(r), lo = false, up = false, lb = false, ko = {};
+  ht.ms.forEach(function (m) {
+    if (PLOW[m]) lo = true; else if (m === 'lower back') lb = true; else up = true;
+    ['f', 'b'].forEach(function (sd) { (PMAP[m][sd] || []).forEach(function (k) { ko[sd + k] = Math.max(ko[sd + k] || 0, ht.op[m]); }); });
+  });
+  var y = (lo && up) || (!lo && !up && !lb) ? [0, 220, 24] : lo ? (lb ? [68, 152, 33] : [92, 128, 36]) : [18, 92, 42]; /* [top y, height, figure width % of card]; each view shows 60 units: the drawn left side plus 10 units of its mirror across the center line */
+  var h = '<div class="pm">';
+  ['f', 'b'].forEach(function (sd) {
+    var M = window.MUSCLEMAP[sd === 'f' ? 'front' : 'back'], x = sd === 'f' ? 40 : 0, idle = '', hot = '';
+    Object.keys(M).forEach(function (k) {
+      M[k].forEach(function (d) {
+        idle += '<path d="' + d + '" fill="#343a52" stroke="#59617f" stroke-width=".5" stroke-linejoin="round"/>';
+        if (ko[sd + k]) hot += '<path d="' + d + '" fill="#ff3b1f" fill-opacity="' + ko[sd + k] + '" stroke="#ff3b1f" stroke-opacity=".8" stroke-width=".5" stroke-linejoin="round"/>';
+      });
+    });
+    var mir = '<g transform="translate(100 0) scale(-1 1)">';
+    h += '<div class="pf" style="width:' + y[2] + '%"><svg viewBox="' + x + ' ' + y[0] + ' 60 ' + y[1] + '" aria-hidden="true"><g>' + idle + '</g>' + mir + idle + '</g><g>' + hot + '</g>' + mir + hot + '</g></svg><span class="pl">' + (sd === 'f' ? 'Front' : 'Back') + '</span></div>';
+  });
+  h += '</div>';
+  if (ht.ms.length) h += '<div class="pchips">' + ht.ms.map(function (m) { return '<span class="pchip"><i style="opacity:' + ht.op[m] + '"></i>' + esc(lab(MUS, m)) + '</span>'; }).join('') + '</div>';
+  return h;
+}
+function homeV() {
+  var sg = suggested(), h = '<h1 style="margin:0 0 14px">My Routines</h1>'; if (!S.active) homeTouched = false;
+  if (!S.routines.length && !S.active) return h + '<div class="card mut">No routines yet.</div><button class="btn" data-act="addRoutine">+ New routine</button>';
+  var ci = spSel() ? 0 : Math.max(0, S.routines.findIndex(function (r) { return r.id === homeRid(); })) + (S.active ? 1 : 0);
+  h += '<div class="hm"><div class="hcar" id="hcar">' + (S.active ? spCard() : '');
+  S.routines.forEach(function (r) {
+    var lt = routineLast(r.id);
+    h += '<div class="hc' + (hlOn(r) ? " sg" : "") + '" data-act="open" data-id="' + esc(r.id) + '"><button class="hed" data-act="hedit" data-id="' + esc(r.id) + '" aria-label="Edit ' + esc(r.name) + '"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L18.5 9.5a2.83 2.83 0 0 0-4-4L4 16v4M13.5 6.5l4 4"/></svg></button>' + '<div style="min-width:0;padding-right:44px"><div class="hs">' + (!S.active && r.id === sg ? "Up next" : "Routine") + '</div><div class="hn">' + esc(r.name) + '</div><div class="hs">' + r.exercises.length + " exercises · " + (lt ? ago(lt) : "not done yet") + '</div></div>' + posterH(r) + (r.exercises.length ? '<button class="hxb" data-act="start" data-id="' + esc(r.id) + '">Start routine</button>' : '') + '</div>';
+  });
+  h += '<div class="hc hadd" data-act="addRoutine" role="button"><div class="hplus">+</div><div class="hn">Add routine</div></div>';
+  h += '</div><div class="hdots" id="hdots">' + (S.active ? [null] : []).concat(S.routines, [null]).map(function (r, i) { return '<i class="' + (i === ci ? "on" : "") + '"></i>'; }).join("") + '</div>';
+  h += '</div>';
   return h;
 }
 var homeId = null, homeTouched = false;
-function hlOn(r) { return S.active ? (homeTouched && r.id === homeRid()) : r.id === suggested(); }
-function homeRid() { return homeId && getRoutine(homeId) ? homeId : suggested(); }
+function hlOn(r) { return S.active ? (homeTouched && !spSel() && r.id === homeRid()) : r.id === suggested(); }
+function spSel() { return !!S.active && (homeId === "@a" || !(homeId && getRoutine(homeId))); }
+function homeRid() { var i = homeId === "@a" && S.active ? S.active.routineId : homeId; return i && getRoutine(i) ? i : suggested(); }
+function spCard() {
+  var a = S.active;
+  return '<div class="hc hx" data-act="resume" role="button">' + (getRoutine(a.routineId) ? '<button class="hed" data-act="hedit" data-id="' + esc(a.routineId) + '" aria-label="Edit routine"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L18.5 9.5a2.83 2.83 0 0 0-4-4L4 16v4M13.5 6.5l4 4"/></svg></button>' : '') + '<div style="min-width:0;padding-right:44px"><div class="hxt"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3v7h6L11 21v-7H5z"/></svg>In progress</div><div class="hn">' + esc(a.routineName) + '</div><div class="hs">Started ' + new Date(a.startedAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) + '</div></div>' + posterH({ exercises: a.snap }) + '<div class="hxb">Resume</div></div>';
+}
 function homeSel() {
   var c = $("#hcar"); if (!c) return;
   var cr = c.getBoundingClientRect(), mid = cr.left + cr.width / 2, best = 0, bd = 1e9, cs = c.children;
   for (var i = 0; i < cs.length; i++) { var q = cs[i].getBoundingClientRect(), d = Math.abs(q.left + q.width / 2 - mid); if (d < bd) { bd = d; best = i; } }
-  homeId = S.routines[best] ? S.routines[best].id : null;
-  if (S.active && homeTouched) for (var j = 0; j < cs.length; j++) cs[j].classList.toggle("sg", j === best);
+  var off = S.active ? 1 : 0;
+  if (off && best === 0) homeId = "@a"; else if (S.routines[best - off]) homeId = S.routines[best - off].id;
+  if (S.active && homeTouched) for (var j = 0; j < cs.length; j++) cs[j].classList.toggle("sg", j >= off && j < off + S.routines.length && j === best);
   var ds = document.querySelectorAll("#hdots i"); for (var k = 0; k < ds.length; k++) ds[k].classList.toggle("on", k === best);
 }
 function homeInit() {
   var c = $("#hcar"); if (!c) return;
-  var ci = S.routines.findIndex(function (r) { return r.id === homeRid(); }), el = c.children[ci];
+  var ci = spSel() ? 0 : S.routines.findIndex(function (r) { return r.id === homeRid(); }) + (S.active ? 1 : 0), el = c.children[ci];
   if (el) { var cr = c.getBoundingClientRect(), er = el.getBoundingClientRect(); c.scrollLeft += (er.left + er.width / 2) - (cr.left + cr.width / 2); }
   c.addEventListener("scroll", homeSel, { passive: true });
   c.addEventListener("pointerdown", function () { homeTouched = true; }, { passive: true });
@@ -915,7 +970,7 @@ function sessionV() {
   return h;
 }
 function historyV() {
-  var h = '<div class="top"><button class="back" data-act="back">‹ Back</button></div><h1 style="margin:0 0 14px">History</h1>';
+  var h = '<h1 style="margin:0 0 14px">History</h1>';
   var list = sessions.slice().sort(function (a, b) { return b.ts - a.ts; });
   if (!list.length) h += '<div class="card mut">No sessions yet. Finish your first workout and it will show up here.</div>';
   else {
@@ -928,12 +983,15 @@ function historyV() {
   h += '<button class="btn" data-act="backup">Copy backup (JSON)</button><button class="btn" data-act="impOpen">Import backup</button><div id="bk" class="mut small" style="margin-top:8px"></div><div class="mut small" style="margin-top:18px">Signed in as ' + esc(userMail) + '</div><button class="link" data-act="signout">Sign out</button>';
   return h;
 }
+function islandH(v) {
+  return '<div class="isl"><button data-act="nav" data-t="train" class="' + (v === "home" ? "on" : "") + '"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>My routines</button><button data-act="nav" data-t="history" class="' + (v === "history" ? "on" : "") + '"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l2 2M3.05 11a9 9 0 1 1 .5 4M3 4v5h5"/></svg>History</button></div>';
+}
 function brandH() { return '<div class="top" style="justify-content:center"><img class="logo" data-act="home" role="button" style="cursor:pointer" src="img/spotter-wordmark.png" alt="Spotter, go to home"></div>'; }
 function render() {
   if (!uid) { $("#app").innerHTML = '<div class="wrap">' + brandH() + loginV() + "</div>"; return; }
   var v = view.name, h = v === "home" ? homeV() : v === "routine" ? routineV() : v === "live" ? liveV() : v === "summary" ? summaryV() : v === "exercise" ? exerciseV() : v === "perf" ? perfV() : v === "session" ? sessionV() : historyV();
   v = view.name;
-  $("#app").innerHTML = '<div class="wrap' + (v === "home" ? " hmw" : "") + '">' + brandH() + h + "</div>" + (v === "live" || v === "summary" || v === "exercise" || v === "perf" || v === "home" ? "" : "");
+  $("#app").innerHTML = '<div class="wrap' + (v === "home" ? " hmw" : "") + '">' + brandH() + h + "</div>" + (v === "home" || v === "history" ? islandH(v) : "");
   var sc_ = $("#stories"), cu_ = sc_ && sc_.querySelector(".cur"); if (sc_ && cu_) sc_.scrollLeft = Math.max(0, cu_.offsetLeft - (sc_.clientWidth - cu_.offsetWidth) / 2);
   [].forEach.call(document.querySelectorAll("[data-field=scmt]"), function (t) { if (t.value) cmtFit(t, 44); });
   homeInit();
@@ -996,9 +1054,8 @@ function act(a, d) {
   var r, ex;
   switch (a) {
     case "home": leaveRoutine(); closeSheet(); closeZoom(); view = { name: "home" }; $("#app").scrollTo(0, 0); render(); break;
-    case "hedit": var hr = homeRid(); if (hr) { view = { name: "routine", id: hr, edit: true }; render(); } break;
+    case "hedit": var hr = d.id || homeRid(); if (hr) { view = { name: "routine", id: hr, edit: true }; render(); } break;
     case "hhist": view = { name: "history" }; render(); break;
-    case "hstart": var hs = homeRid(); if (hs) act("start", { id: hs }); break;
     case "nav": leaveRoutine(); view = d.t === "history" ? { name: "history" } : { name: "home" }; render(); break;
     case "open": homeId = d.id; homeTouched = true; view = { name: "routine", id: d.id, edit: false }; render(); break;
     case "back": leaveRoutine(); view = { name: "home" }; render(); break;
