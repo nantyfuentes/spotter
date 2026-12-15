@@ -25,7 +25,7 @@ h1{font-size:24px;margin:0;font-weight:700}h2{font-size:20px;margin:0 0 4px;font
 .mut{color:var(--mut)}.small{font-size:13px}.k{color:var(--mut);display:inline-block;min-width:74px;font-size:13px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
 .logo{display:block;width:168px;max-width:none;height:auto;aspect-ratio:640/120}
-.top h1{flex:none}
+.top h1{flex:none}.top *{touch-action:manipulation}
 .chip{font-size:12px;padding:4px 10px;border-radius:99px;background:var(--card2);color:var(--mut);white-space:nowrap}
 .chip.ok{color:var(--ok)}.chip.err{color:var(--warn)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
@@ -90,7 +90,7 @@ textarea{min-height:70px;resize:vertical}
 details{border-top:1px solid var(--line);padding:10px 0}details:first-of-type{border-top:0}
 summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
 .back{background:none;border:0;color:var(--acc);font:inherit;font-weight:600;padding:6px 0}
-.pin{position:sticky;bottom:max(8px, calc(8px + env(safe-area-inset-bottom) - var(--gap)));background:var(--bg);padding:0 0 8px;margin-top:4px}
+.pin{position:sticky;bottom:0;z-index:5;background:var(--bg);margin:4px -16px calc(-96px - env(safe-area-inset-bottom));padding:8px 16px max(16px, calc(16px + env(safe-area-inset-bottom) - var(--gap)))}
 .sets{display:flex;gap:10px;margin:12px 0 14px}
 .sets i{width:12px;height:12px;border-radius:50%;border:2px solid var(--line);flex:none}
 .sets i.d{background:var(--ok);border-color:var(--ok)}
@@ -196,7 +196,7 @@ button.mchip{font:inherit;font-size:14px;min-height:40px;padding:0 14px;cursor:p
 .hdots i.on{background:var(--text)}
 .hed{position:absolute;top:8px;right:8px;z-index:1;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.07);border:0;color:var(--text);display:flex;align-items:center;justify-content:center;padding:0;appearance:none}
 .hed:active{transform:scale(.94)}
-.isl{position:fixed;left:50%;transform:translateX(-50%);bottom:max(8px, calc(10px + env(safe-area-inset-bottom) - var(--gap)));z-index:12;display:flex;gap:2px;padding:4px;border-radius:99px;background:rgba(25,28,40,.85);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.isl{position:fixed;left:50%;transform:translateX(-50%);bottom:max(4px, calc(10px + env(safe-area-inset-bottom) - var(--gap)));z-index:12;display:flex;gap:2px;padding:4px;border-radius:99px;background:rgba(25,28,40,.85);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.5)}
 .isl button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;min-width:104px;padding:6px 12px;border:0;border-radius:99px;background:transparent;color:var(--mut);font:inherit;font-size:12px;font-weight:600;white-space:nowrap;appearance:none}
 .isl svg{width:22px;height:22px}
 .isl button.on{background:#343a52;color:var(--text)}
@@ -953,7 +953,7 @@ function exerciseV() {
     if (inf.steps && inf.steps.length) h += '<h3 style="margin:18px 0 8px">How to do it</h3><div class="card">' + inf.steps.map(function (t, i) { return '<div class="ex"><div class="exn">' + (i + 1) + '</div><div style="flex:1">' + esc(t) + '</div></div>'; }).join('') + '</div>';
   } else h += '<div class="card mut" style="margin-top:12px">No details for this exercise yet.</div>';
   if (ex.note) h += '<h3 style="margin:18px 0 8px">Your setup notes</h3><div class="card note" style="font-size:15px">' + esc(ex.note) + '</div>';
-  if (view.pick) h += '<div class="pin" style="bottom:env(safe-area-inset-bottom)"><button class="btn primary big" data-act="pickEx" data-id="' + esc(ex.id) + '">' + (br.ctx === "live" ? "Add to this session" : "Add to routine") + '</button></div>';
+  if (view.pick) h += '<div class="pin"><button class="btn primary big" data-act="pickEx" data-id="' + esc(ex.id) + '">' + (br.ctx === "live" ? "Add to this session" : "Add to routine") + '</button></div>';
   return h;
 }
 function sessionV() {
@@ -1020,7 +1020,19 @@ function confirmSheet(title, body, yesAct, yesLbl, extra) {
 
 /* ---------- events ---------- */
 var editing = null;
+/* iOS home-screen apps can drop or mis-route taps in the header band. Backstop: treat a quick, still touch in the top band as a tap on whichever header control sits under the finger. */
+var hdrT = null, hdrAt = 0;
+document.addEventListener("touchstart", function (e) { var t = e.touches[0]; hdrT = e.touches.length === 1 ? { x: t.clientX, y: t.clientY, ts: Date.now() } : null; }, { passive: true });
+document.addEventListener("touchend", function (e) {
+  var s0 = hdrT; hdrT = null; if (!s0 || s0.y > 180) return;
+  var t = e.changedTouches[0]; if (!t || Math.abs(t.clientX - s0.x) > 10 || Math.abs(t.clientY - s0.y) > 10 || Date.now() - s0.ts > 700) return;
+  var hit = null, els = document.querySelectorAll(".top [data-act]");
+  for (var i = 0; i < els.length; i++) { var r = els[i].getBoundingClientRect(); if (t.clientX >= r.left - 8 && t.clientX <= r.right + 8 && t.clientY >= r.top - 8 && t.clientY <= r.bottom + 8) { hit = els[i]; break; } }
+  if (!hit) return;
+  hdrAt = Date.now(); e.preventDefault(); act(hit.dataset.act, hit.dataset);
+}, { passive: false });
 document.addEventListener("click", function (e) {
+  if (Date.now() - hdrAt < 700) { var ct = e.target.closest && e.target.closest(".top"); if (ct) return; }
   if (e.target.id === "sheet") { closeSheet(); return; }
   var t = e.target.closest("[data-act]"); if (!t) return;
   act(t.dataset.act, t.dataset);
@@ -1233,8 +1245,24 @@ function openZoom(src) {
 function releaseWake() { try { if (wakeLock) { wakeLock.release(); wakeLock = null; } } catch (e) {} }
 
 /* iOS home-screen bug: with viewport-fit=cover the window is shorter than the screen, so fixed bottom bars float above the edge. Measure the gap; fixed bars cannot paint below the window, so they stay above it and the gap is only subtracted from the bottom safe-area padding (home-screen mode only). */
-function fixGap() { var g = 0; try { if (navigator.standalone) g = Math.max(0, Math.round(screen.height - window.innerHeight)); } catch (e) {} if (g > 120) g = 0; document.documentElement.style.setProperty('--gap', g + 'px'); }
-fixGap(); window.addEventListener('resize', fixGap); window.addEventListener('orientationchange', fixGap); window.addEventListener('pageshow', fixGap);
+function fixGap() {
+  var g = 0;
+  try { g = Math.max(0, Math.round(screen.height - window.innerHeight)); } catch (e) {}
+  if (g > 120) g = 0;
+  document.documentElement.style.setProperty('--gap', g + 'px');
+}
+/* iOS reopen quirk: the window can come back a few dozen px shorter than the screen (and shifted) until something nudges it. Reset the scroll offset and re-measure on every resume signal, then again a few times while iOS settles, so the bars always land in the same place. */
+var gapTimers = [];
+function settle() {
+  try { window.scrollTo(0, 0); } catch (e) {}
+  fixGap();
+  gapTimers.forEach(clearTimeout);
+  gapTimers = [60, 200, 500, 1000, 2000].map(function (ms) { return setTimeout(function () { try { window.scrollTo(0, 0); } catch (e) {} fixGap(); }, ms); });
+}
+settle();
+['resize', 'orientationchange', 'pageshow', 'focus'].forEach(function (ev) { window.addEventListener(ev, settle); });
+document.addEventListener('visibilitychange', function () { if (!document.hidden) settle(); });
+if (window.visualViewport) { window.visualViewport.addEventListener('resize', fixGap); window.visualViewport.addEventListener('scroll', function () { if (window.visualViewport.offsetTop) settle(); }); }
 
 boot();
 </script>
