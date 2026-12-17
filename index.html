@@ -209,6 +209,18 @@ button.mchip{font:inherit;font-size:14px;min-height:40px;padding:0 14px;cursor:p
 .hxb{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;border:0;border-radius:12px;background:var(--acc);color:var(--acct);font:inherit;font-weight:700;font-size:16px;appearance:none}
 .hc.hadd{align-items:center;justify-content:center;gap:14px;background:transparent;border:1.5px dashed var(--line);color:var(--mut)}
 .hplus{width:64px;height:64px;border-radius:50%;background:var(--card2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:300;line-height:1;color:var(--acc)}
+#bseg button.on{background:#343a52;border-color:#4a5273;color:var(--text)}
+#brw .mchip.p{background:#343a52;border-color:#4a5273;color:var(--text);font-weight:600}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.bgrid .gh{grid-column:1/-1;margin:8px 0 0}
+.gcard{position:relative;display:flex;flex-direction:column;min-width:0;background:var(--card2);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer}
+.gimg{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:12% center;background:#0c0e15}
+.gimg.ph{display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:700;color:var(--mut)}
+.gtx{padding:10px 12px 12px;min-width:0}
+.gtx b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;line-height:1.25;min-height:2.5em}
+.gtx .mut{margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gadd{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(238,243,255,.94);color:#07080d;font:inherit;font-size:26px;font-weight:500;line-height:1;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.4);appearance:none}
+.gadd:active{transform:scale(.94)}
 </style>
 </head>
 <body>
@@ -380,6 +392,7 @@ function num(n) { return String(Math.round(n * 100) / 100); }
 function lastNum(s) { var m = String(s).match(/(\d+)(?!.*\d)/); return m ? parseInt(m[1], 10) : 10; }
 function planW(ex, i) { var w = ex.wts || []; return w.length ? (w[i] != null ? w[i] : w[w.length - 1]) : 0; }
 function planText(ex) {
+  if (ex.cx) return cxText(ex);
   var w = ex.wts || [], wt;
   if (w.length) {
     var same = w.every(function (x) { return x === w[0]; });
@@ -395,8 +408,10 @@ function lastFor(exId) {
   return null;
 }
 function fmtSets(sets, hi) {
-  return sets.map(function (s, i) { return '<span class="' + (i === hi ? "hl" : "") + '">' + num(s.w) + "×" + s.r + "</span>"; }).join(" · ");
+  return sets.map(function (s, i) { return '<span class="' + (i === hi ? "hl" : "") + '">' + (s.m ? mTxt(s.m) : num(s.w) + "×" + s.r) + "</span>"; }).join(" · ");
 }
+function mTxt(m) { var o = []; Object.keys(CXT).forEach(function (k) { if (m[k]) o.push(CXT[k](m[k])); }); return o.join(' · '); }
+function setTxt(q, label) { return q.m ? esc(mTxt(q.m)) : num(q.w) + ' ' + esc(label || 'lb') + ' × ' + q.r; }
 function routineLast(id) { var s = sessions.find(function (x) { return x.routineId === id; }); return s ? s.ts : 0; }
 function suggested() {
   var best = null, bt = Infinity;
@@ -443,7 +458,7 @@ function lastStrip(last, hi) {
   var cs = last.sets[hi], h = '<div class="lt"><span class="mut small">Last time · ' + ago(last.ts) + '</span><div class="ltr">';
   last.sets.forEach(function (q, i) {
     var c = q.e ? effC(q.e) : "";
-    h += '<span class="ltc' + (i === hi ? ' cur' : '') + '"><i' + (c ? ' style="background:' + c + ';border-color:' + c + '"' : '') + '></i>' + num(q.w) + '×' + q.r + '</span>';
+    h += '<span class="ltc' + (i === hi ? ' cur' : '') + '"><i' + (c ? ' style="background:' + c + ';border-color:' + c + '"' : '') + '></i>' + (q.m ? esc(mTxt(q.m)) : num(q.w) + '×' + q.r) + '</span>';
   });
   return h + '</div>' + (cs && cs.e ? '<div class="small" style="margin-top:6px">Set ' + (hi + 1) + ': ' + effLabel(cs.e) + '</div>' : '') + '</div>';
 }
@@ -466,8 +481,29 @@ function isBlank(r) { return !r.exercises.length && r.name === 'New routine' && 
 function cleanBlank() { var n = S.routines.length; S.routines = S.routines.filter(function (r) { return !isBlank(r) || (view.name === 'routine' && view.id === r.id); }); if (S.routines.length !== n) save(); }
 function leaveRoutine() { if (view.name !== 'routine') return; var r = getRoutine(view.id); if (r && isBlank(r)) { S.routines = S.routines.filter(function (x) { return x !== r; }); save(); } }
 var addPos = 'next';
-var MUS = [['chest', 'Chest'], ['shoulders', 'Shoulders'], ['biceps', 'Biceps'], ['triceps', 'Triceps'], ['forearms', 'Forearms'], ['lats', 'Lats'], ['middle back', 'Mid back'], ['lower back', 'Lower back'], ['traps', 'Traps'], ['abdominals', 'Abs'], ['quadriceps', 'Quads'], ['hamstrings', 'Hamstrings'], ['glutes', 'Glutes'], ['calves', 'Calves'], ['adductors', 'Adductors'], ['abductors', 'Abductors']];
-var EQP = [['machine', 'Machine'], ['cable', 'Cable'], ['dumbbell', 'Dumbbell'], ['barbell', 'Barbell'], ['bodyweight', 'Bodyweight']];
+var MUS = [['chest', 'Chest'], ['shoulders', 'Shoulders'], ['biceps', 'Biceps'], ['triceps', 'Triceps'], ['forearms', 'Forearms'], ['lats', 'Lats'], ['middle back', 'Mid back'], ['lower back', 'Lower back'], ['traps', 'Traps'], ['abdominals', 'Abs'], ['quadriceps', 'Quads'], ['hamstrings', 'Hamstrings'], ['glutes', 'Glutes'], ['calves', 'Calves'], ['adductors', 'Adductors'], ['abductors', 'Abductors'], ['cardio', 'Cardio']];
+var EQP = [['machine', 'Machine'], ['cable', 'Cable'], ['dumbbell', 'Dumbbell'], ['barbell', 'Barbell'], ['bodyweight', 'Bodyweight'], ['cardio', 'Cardio']];
+var CF = {
+  'lib-Treadmill_Run': [['min', 'Time (min)'], ['mi', 'Distance (mi)'], ['mph', 'Speed (mph)'], ['incp', 'Incline (%)']],
+  'lib-Incline_Treadmill_Walk': [['min', 'Time (min)'], ['mph', 'Speed (mph)'], ['incp', 'Incline (%)']],
+  'lib-Stationary_Bike': [['min', 'Time (min)'], ['res', 'Resistance level'], ['mi', 'Distance (mi)']],
+  'lib-Elliptical': [['min', 'Time (min)'], ['res', 'Resistance level'], ['incl', 'Incline / ramp level']],
+  'lib-Rowing_Machine': [['min', 'Time (min)'], ['m', 'Distance (m)'], ['res', 'Resistance (damper)']],
+  'lib-Stair_Climber': [['min', 'Time (min)'], ['lvl', 'Level']],
+  'lib-Jump_Rope': [['min', 'Time (min)'], ['jumps', 'Jumps (total)']]
+};
+var CXT = { min: function (v) { return v + ' min'; }, mi: function (v) { return v + ' mi'; }, m: function (v) { return v + ' m'; }, mph: function (v) { return v + ' mph'; }, incp: function (v) { return v + '% incline'; }, res: function (v) { return 'resistance ' + v; }, incl: function (v) { return 'incline ' + v; }, lvl: function (v) { return 'level ' + v; }, jumps: function (v) { return v + ' jumps'; } };
+function cxText(ex) { var c = ex.cx || {}, o = []; Object.keys(CXT).forEach(function (k) { if (c[k]) o.push(CXT[k](c[k])); }); return o.join(' · ') || 'cardio'; }
+var CX_LIVE = { 'lib-Treadmill_Run': 1, 'lib-Incline_Treadmill_Walk': 1, 'lib-Stationary_Bike': 1, 'lib-Elliptical': 1, 'lib-Rowing_Machine': 1, 'lib-Stair_Climber': 1, 'lib-Jump_Rope': 1 };
+var CXS = { min: 1, mi: 0.1, m: 100, mph: 0.1, incp: 0.5, res: 1, incl: 1, lvl: 1, jumps: 50 };
+function cxLive(ex) { return !!(ex && ex.cx && CX_LIVE[ex.id]); }
+function cxInputsH(ex) {
+  var cm = cur.m || ex.cx || {}, h = '<div class="inputs">';
+  (CF[ex.id] || [['min', 'Time (min)']]).forEach(function (f) {
+    h += '<div class="field"><label>' + f[1] + '</label><div class="stepper"><button data-act="cxm" data-k="' + f[0] + '" aria-label="Less">−</button><input id="cx-' + f[0] + '" data-cxl="' + f[0] + '" inputmode="decimal" value="' + (cm[f[0]] ? num(cm[f[0]]) : '') + '"><button data-act="cxp" data-k="' + f[0] + '" aria-label="More">+</button></div></div>';
+  });
+  return h + '</div>';
+}
 var br = { mode: 'muscle', key: '', ctx: 'live' }, LIBMAP = {};
 (window.EXLIB || []).forEach(function (l) { LIBMAP[l.id] = l; });
 function lab(list, k) { var o = list.find(function (x) { return x[0] === k; }); return o ? o[1] : cap(k); }
@@ -488,7 +524,7 @@ function pickPool() {
   (window.EXLIB || []).forEach(function (l) {
     var k = l.n.toLowerCase(); if (excl[l.id] || seen[l.id] || nm[k]) return;
     seen[l.id] = 1; nm[k] = 1;
-    out.push({ id: l.id, ex: { id: l.id, name: l.n, sets: 3, reps: '10–12', wts: [], label: 'lb', rest: 90, restAfter: null, step: 5, note: '', ss: '' }, name: l.n, p: l.p, e: l.e, from: '', own: false });
+    out.push({ id: l.id, ex: { id: l.id, name: l.n, cx: CF[l.id] ? { min: 20 } : undefined, sets: (l.d && l.d.sets) || 3, reps: (l.d && l.d.reps) || '10–12', wts: [], label: (l.d && l.d.label) || 'lb', rest: l.d ? l.d.rest : 90, restAfter: null, step: 5, note: '', ss: '' }, name: l.n, p: l.p, e: l.e, from: '', own: false });
   });
   return out;
 }
@@ -504,12 +540,14 @@ function browseInner() {
     ? pool.filter(function (x) { return (mu ? x.p : x.e) === br.key; }).sort(function (a, b) { return gi(a) - gi(b) || (b.own - a.own) || a.name.localeCompare(b.name); })
     : pool.filter(function (x) { return x.own; });
   if (!br.key) h += list.length ? '<div class="mut small" style="margin-top:8px">From your routines</div>' : '<div class="mut small" style="margin-top:8px">Tap a muscle or equipment to see exercises.</div>';
-  var g = null;
+  var g = null, ng = {}; list.forEach(function (x) { ng[gk(x)] = 1; }); var showGh = Object.keys(ng).length > 1;
+  if (list.length) h += '<div class="bgrid">';
   list.forEach(function (x) {
-    if (br.key && gk(x) !== g) { g = gk(x); h += '<div class="gh">' + esc(lab(oth, g) || 'Other') + '</div>'; }
-    var sub = x.own ? x.from + ' · ' + planText(x.ex) : lab(MUS, x.p) + ' · ' + lab(EQP, x.e);
-    h += '<div class="prow"><button class="pick" data-act="exInfo" data-id="' + esc(x.id) + '">' + thumbH(x.ex) + '<div style="flex:1;min-width:0"><b>' + esc(x.name) + '</b><div class="mut small">' + esc(sub) + '</div></div><span class="mut">›</span></button><button class="padd" data-act="pickEx" data-id="' + esc(x.id) + '" aria-label="Add ' + esc(x.name) + '">+</button></div>';
+    if (br.key && showGh && gk(x) !== g) { g = gk(x); h += '<div class="gh">' + esc(lab(oth, g) || 'Other') + '</div>'; }
+    var mp = lab(MUS, x.p), ep = lab(EQP, x.e), sub = x.own ? x.from + ' · ' + planText(x.ex).replace(/ · rest \d+s$/, '') : (mp === ep ? mp : mp + ' · ' + ep), src = imgSrc(x.ex);
+    h += '<div class="gcard" role="button" data-act="exInfo" data-id="' + esc(x.id) + '">' + (src ? '<img class="gimg" alt="" loading="lazy" src="' + esc(src) + '">' : '<div class="gimg ph">' + esc(String(x.name || '?').trim().charAt(0).toUpperCase()) + '</div>') + '<button class="gadd" data-act="pickEx" data-id="' + esc(x.id) + '" aria-label="Add ' + esc(x.name) + '">+</button><div class="gtx"><b>' + esc(x.name) + '</b><div class="mut small">' + esc(sub) + '</div></div></div>';
   });
+  if (list.length) h += '</div>';
   return h;
 }
 function refreshBrowse(keep) {
@@ -586,18 +624,25 @@ function setCur() {
   w = prev && prev.w !== planW(c.ex, si - 1) ? prev.w : planW(c.ex, si);
   r = lastNum(c.ex.reps);
   cur = { w: w, r: r };
+  if (cxLive(c.ex)) cur.m = clone(c.ex.cx);
 }
 function logSet() {
   unlockAudio();
-  var wi = $("#w"), ri = $("#r");
-  var w = parseFloat(String(wi.value).replace(",", ".")), r = parseInt(ri.value, 10);
-  var bad = false;
-  if (isNaN(w) || w < 0) { wi.classList.add("err"); bad = true; }
-  if (isNaN(r) || r <= 0) { ri.classList.add("err"); bad = true; }
+  var c = stepCtx(), a = c.a, bad = false, w, r, m = null;
+  if (cxLive(c.ex)) {
+    m = {};
+    document.querySelectorAll("[data-cxl]").forEach(function (el) { var v = parseFloat(String(el.value).replace(",", ".")); if (!isNaN(v) && v > 0) m[el.dataset.cxl] = v; });
+    if (!m.min) { $("#cx-min").classList.add("err"); bad = true; }
+    w = 0; r = Math.max(1, Math.round(m.min || 1));
+  } else {
+    var wi = $("#w"), ri = $("#r");
+    w = parseFloat(String(wi.value).replace(",", ".")); r = parseInt(ri.value, 10);
+    if (isNaN(w) || w < 0) { wi.classList.add("err"); bad = true; }
+    if (isNaN(r) || r <= 0) { ri.classList.add("err"); bad = true; }
+  }
   if (bad) return;
-  var c = stepCtx(), a = c.a;
   a.logs[c.ex.id] = a.logs[c.ex.id] || [];
-  a.logs[c.ex.id][c.st.setIdx] = { w: w, r: r };
+  a.logs[c.ex.id][c.st.setIdx] = m ? { w: w, r: r, m: m } : { w: w, r: r };
   a.last = { exId: c.ex.id, setIdx: c.st.setIdx };
   var ni = nextOpen(c.steps, a, a.idx), nxt = ni >= 0 ? c.steps[ni] : null, rest = restAfter(c.st, nxt, a.snap);
   a.idx = ni >= 0 ? ni : c.steps.length;
@@ -624,7 +669,7 @@ function undoSet() {
   var steps = buildSteps(a.snap), k = lastIdx(a, steps); if (k < 0) return;
   var st = steps[k], arr = a.logs[st.exId] || [], old = arr[st.setIdx];
   a.idx = k; a.last = null;
-  if (old) { cur = { w: old.w, r: old.r }; arr[st.setIdx] = undefined; } else setCur();
+  if (old) { cur = { w: old.w, r: old.r, m: old.m ? clone(old.m) : undefined }; arr[st.setIdx] = undefined; } else setCur();
   a.restUntil = null; save(); render();
 }
 function skipEx() {
@@ -822,7 +867,7 @@ function liveV() {
       var rs = rnd[kk], rx = rs && a.snap.find(function (e) { return e.id === rs.exId; }), rl = rx && (a.logs[rx.id] || [])[rs.setIdx];
       if (!rl) continue;
       var rk = rx.id + "|" + rs.setIdx;
-      h += '<div class="card" style="margin-top:' + (kk === 0 ? 0 : 12) + 'px"><div class="mut small">Set ' + (rs.setIdx + 1) + ' of ' + rx.sets + ' logged' + (pst.len > 1 ? ' · superset' : '') + '</div><h3>' + esc(rx.name) + '</h3><div class="hl" style="font-size:22px;margin:4px 0 10px">' + num(rl.w) + ' ' + esc(rx.label || 'lb') + ' × ' + rl.r + '</div>' + effRow(rl.e, rk) + '<div class="fl" style="margin:0"><textarea data-field="scmt" data-k="' + esc(rk) + '" rows="1" placeholder="Add a comment (optional)" style="min-height:44px;height:44px;resize:none">' + esc(rl.c || '') + '</textarea></div></div>';
+      h += '<div class="card" style="margin-top:' + (kk === 0 ? 0 : 12) + 'px"><div class="mut small">Set ' + (rs.setIdx + 1) + ' of ' + rx.sets + ' logged' + (pst.len > 1 ? ' · superset' : '') + '</div><h3>' + esc(rx.name) + '</h3><div class="hl" style="font-size:22px;margin:4px 0 10px">' + setTxt(rl, rx.label) + '</div>' + effRow(rl.e, rk) + '<div class="fl" style="margin:0"><textarea data-field="scmt" data-k="' + esc(rk) + '" rows="1" placeholder="Add a comment (optional)" style="min-height:44px;height:44px;resize:none">' + esc(rl.c || '') + '</textarea></div></div>';
     }
     var cst = steps[a.idx], cex = cst && a.snap.find(function (e) { return e.id === cst.exId; });
     if (cex && cst.key !== pst.key) h += nextCard(cst, a.snap);
@@ -837,13 +882,13 @@ function liveV() {
   if (pics.length) h += '<div class="gal">' + pics.map(function (p, i) { return '<div class="slide" data-act="zoom" data-src="' + esc(p) + '"><img onload="this.classList.add(\'in\');this.parentNode.classList.add(\'ld\')" onerror="this.parentNode.classList.add(\'ld\')" alt="' + esc(ex.name) + (two ? (i ? ' end position' : ' start position') : '') + '" src="' + esc(p) + '">' + (two ? '<span class="cap">' + (i ? 'End' : 'Start') + '</span>' : '') + '</div>'; }).join('') + '</div>';
   if (last && last.sets.some(function (q) { return q && q.e; })) h += lastStrip(last, st.setIdx);
   if (ex.note) h += '<div class="info"><div><span class="k">Setup</span><span class="note">' + esc(ex.note) + "</span></div></div>";
-  h += '<div class="inputs"><div class="field"><label>Weight (' + esc(ex.label || "lb") + ')</label><div class="stepper"><button data-act="wm" aria-label="Less weight">−</button><input id="w" inputmode="decimal" value="' + num(cur.w) + '"><button data-act="wp" aria-label="More weight">+</button></div></div>' +
+  h += cxLive(ex) ? cxInputsH(ex) : '<div class="inputs"><div class="field"><label>Weight (' + esc(ex.label || "lb") + ')</label><div class="stepper"><button data-act="wm" aria-label="Less weight">−</button><input id="w" inputmode="decimal" value="' + num(cur.w) + '"><button data-act="wp" aria-label="More weight">+</button></div></div>' +
     '<div class="field"><label>Reps</label><div class="stepper"><button data-act="rm" aria-label="Fewer reps">−</button><input id="r" inputmode="numeric" value="' + cur.r + '"><button data-act="rp" aria-label="More reps">+</button></div></div></div>';
   if (nex) {
     var same = nxt.key === st.key;
     h += '<div class="mut small" style="margin-top:12px">' + (st.len > 1 && st.pos < st.len - 1 ? "Then, no rest: " : "Next: ") + esc(nex.name) + (same && st.len === 1 ? " · set " + (nxt.setIdx + 1) : " · set " + (nxt.setIdx + 1) + " of " + nex.sets) + "</div>";
   } else h += '<div class="mut small" style="margin-top:12px">Last set of the session</div>';
-  h += '<div style="height:120px"></div><div class="restbar"><div class="restin"><button class="btn sec" data-act="undo"' + (lastIdx(a, steps) >= 0 ? "" : " disabled") + ' aria-label="Undo last set">Undo</button><button class="btn primary big" data-act="log">Log set ' + (st.setIdx + 1) + " of " + ex.sets + '</button></div></div>';
+  h += '<div style="height:120px"></div><div class="restbar"><div class="restin"><button class="btn sec" data-act="undo"' + (lastIdx(a, steps) >= 0 ? "" : " disabled") + ' aria-label="Undo last set">Undo</button><button class="btn primary big" data-act="log">' + (cxLive(ex) ? "Log cardio" : "Log set " + (st.setIdx + 1) + " of " + ex.sets) + '</button></div></div>';
   return h;
 }
 function summaryV() {
@@ -861,7 +906,7 @@ function summaryV() {
     if (last) {
       var lt = Math.max.apply(null, last.sets.map(function (s) { return s.w; })), lr = last.sets.reduce(function (t, s) { return t + s.r; }, 0);
       if (top !== lt) d = '<span class="delta ' + (top > lt ? "up" : "dn") + '">' + (top > lt ? "+" : "−") + num(Math.abs(top - lt)) + " " + esc(e.label || "lb") + "</span>";
-      else if (reps !== lr) d = '<span class="delta ' + (reps > lr ? "up" : "dn") + '">' + (reps > lr ? "+" : "−") + Math.abs(reps - lr) + " reps</span>";
+      else if (reps !== lr) d = '<span class="delta ' + (reps > lr ? "up" : "dn") + '">' + (reps > lr ? "+" : "−") + Math.abs(reps - lr) + (e.sets[0].m ? " min" : " reps") + "</span>";
       else d = '<span class="delta eq">same</span>';
     }
     var best = 0; sessions.forEach(function (s) { (s.exercises || []).forEach(function (x) { if (x.exId === e.exId) x.sets.forEach(function (q) { if (q.w > best) best = q.w; }); }); });
@@ -905,7 +950,7 @@ function perfBlockH(e) {
 }
 function setRowsH(e) {
   var h = '';
-  e.sets.forEach(function (q, i) { h += '<div class="mut small" style="margin-top:4px">Set ' + (i + 1) + ' · <span style="color:var(--text)">' + num(q.w) + ' ' + esc(e.label || 'lb') + ' × ' + q.r + '</span>' + effTag(q.e) + '</div>' + (q.c ? '<div class="small note" style="margin-top:2px">' + esc(q.c) + '</div>' : ''); });
+  e.sets.forEach(function (q, i) { h += '<div class="mut small" style="margin-top:4px">Set ' + (i + 1) + ' · <span style="color:var(--text)">' + setTxt(q, e.label) + '</span>' + effTag(q.e) + '</div>' + (q.c ? '<div class="small note" style="margin-top:2px">' + esc(q.c) + '</div>' : ''); });
   return h;
 }
 function ringH(src, name, n, done) {
@@ -963,7 +1008,7 @@ function sessionV() {
   if (!(s.exercises || []).length) h += '<div class="mut">No exercises recorded.</div>';
   (s.exercises || []).forEach(function (e) {
     h += '<div class="ex"><div style="flex:1"><b>' + esc(e.name) + '</b>';
-    if (e.sets && e.sets.length) e.sets.forEach(function (q, i) { h += '<div class="mut small" style="margin-top:4px">Set ' + (i + 1) + ' · <span style="color:var(--text)">' + num(q.w) + ' ' + esc(e.label || 'lb') + ' × ' + q.r + '</span>' + effTag(q.e) + '</div>' + (q.c ? '<div class="small note" style="margin-top:2px">' + esc(q.c) + '</div>' : ''); });
+    if (e.sets && e.sets.length) e.sets.forEach(function (q, i) { h += '<div class="mut small" style="margin-top:4px">Set ' + (i + 1) + ' · <span style="color:var(--text)">' + setTxt(q, e.label) + '</span>' + effTag(q.e) + '</div>' + (q.c ? '<div class="small note" style="margin-top:2px">' + esc(q.c) + '</div>' : ''); });
     else h += '<div class="last">skipped</div>';
     h += '</div></div>';
   });
@@ -1005,6 +1050,14 @@ function openSheet(h) { $("#sheetBody").innerHTML = h; $("#sheetBody").classList
 function closeSheet() { $("#sheet").classList.add("hidden"); }
 function exForm(ex) {
   var f = function (id, lbl, val, type) { return '<div class="fl"><label>' + lbl + '</label><input id="' + id + '" class="txt" type="' + (type || "text") + '" ' + (type === "number" ? 'inputmode="decimal" ' : "") + 'value="' + esc(val) + '"></div>'; };
+  if (ex.cx) {
+    var cf = CF[ex.id] || [['min', 'Time (min)']], cg = '';
+    cf.forEach(function (m) { cg += '<div class="fl"><label>' + m[1] + '</label><input id="f-cx-' + m[0] + '" data-cx="' + m[0] + '" class="txt" type="number" inputmode="decimal" value="' + esc(ex.cx[m[0]] == null ? "" : ex.cx[m[0]]) + '"></div>'; });
+    return "<h3>" + (ex.isNew ? "Add exercise" : "Edit exercise") + "</h3><div style=\"height:10px\"></div>" + f("f-name", "Name", ex.name) + '<div class="grid2">' + cg + "</div>" +
+      f("f-after", "Rest after exercise (s, blank = default)", ex.restAfter == null ? "" : ex.restAfter, "number") +
+      '<div class="fl"><label>Setup notes (machine settings, etc.)</label><textarea id="f-note">' + esc(ex.note) + "</textarea></div>" +
+      '<button class="btn primary" data-act="saveEx">Save</button><button class="btn" data-act="closeSheet">Cancel</button>';
+  }
   return "<h3>" + (ex.isNew ? "Add exercise" : "Edit exercise") + "</h3><div style=\"height:10px\"></div>" +
     f("f-name", "Name", ex.name) +
     '<div class="grid2">' + f("f-sets", "Sets", ex.sets, "number") + f("f-reps", "Reps (e.g. 10–12)", ex.reps) + "</div>" +
@@ -1095,6 +1148,18 @@ function act(a, d) {
       if (j >= 0 && j < r.exercises.length) { var tmp = r.exercises[i]; r.exercises[i] = r.exercises[j]; r.exercises[j] = tmp; save(); render(); }
       break;
     case "saveEx":
+      if (document.querySelector("[data-cx]")) {
+        var cn = $("#f-name").value.trim(), cxo = {}, cra = parseInt($("#f-after").value, 10);
+        document.querySelectorAll("[data-cx]").forEach(function (el) { var v = parseFloat(String(el.value).replace(",", ".")); if (!isNaN(v) && v > 0) cxo[el.dataset.cx] = v; });
+        if (!cn || !cxo.min) { $("#f-name").style.borderColor = cn ? "" : "#f87171"; $("#f-cx-min").style.borderColor = cxo.min ? "" : "#f87171"; return; }
+        r = getRoutine(view.id);
+        ex = editing.i >= 0 ? r.exercises[editing.i] : { id: editing.pid || "e" + rid() };
+        ex.name = cn; ex.cx = cxo; ex.sets = 1; ex.reps = Math.max(1, Math.round(cxo.min)) + " min"; ex.wts = []; ex.label = "cardio"; ex.rest = 0;
+        ex.restAfter = isNaN(cra) ? null : cra; ex.step = ex.step || 5; ex.ss = ""; ex.note = $("#f-note").value.trim();
+        if (editing.i < 0) r.exercises.push(ex);
+        save(); closeSheet(); render();
+        break;
+      }
       var name = $("#f-name").value.trim(), sets = parseInt($("#f-sets").value, 10);
       if (!name || isNaN(sets) || sets < 1) { $("#f-name").style.borderColor = name ? "" : "#f87171"; $("#f-sets").style.borderColor = (isNaN(sets) || sets < 1) ? "#f87171" : ""; return; }
       var wts = $("#f-wts").value.split(/[,\s]+/).map(parseFloat).filter(function (x) { return !isNaN(x); });
@@ -1106,6 +1171,10 @@ function act(a, d) {
       ex.ss = $("#f-ss").value.trim(); ex.note = $("#f-note").value.trim();
       if (editing.i < 0) r.exercises.push(ex);
       save(); closeSheet(); render();
+      break;
+    case "cxm": case "cxp":
+      var ck = d.k, cel = $("#cx-" + ck), cv = parseFloat(String(cel.value).replace(",", ".")); if (isNaN(cv)) cv = 0;
+      cv = Math.max(0, Math.round((cv + (a === "cxp" ? 1 : -1) * CXS[ck]) * 100) / 100); cel.value = cv ? num(cv) : ""; cel.classList.remove("err"); (cur.m = cur.m || {})[ck] = cv;
       break;
     case "wm": case "wp":
       var e2 = stepCtx().ex; stepVal("#w", a === "wp" ? 1 : -1, e2.step || 5, 0); break;
