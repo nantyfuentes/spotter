@@ -1048,6 +1048,7 @@ function islandH(v) {
 }
 function brandH() { return '<div class="top" style="justify-content:center"><img class="logo" data-act="home" role="button" style="cursor:pointer" src="img/spotter-wordmark.png" alt="Spotter, go to home"></div>'; }
 function render() {
+  kbEnd(false);
   if (!uid) { $("#app").innerHTML = '<div class="wrap">' + brandH() + loginV() + "</div>"; return; }
   var v = view.name, h = v === "home" ? homeV() : v === "routine" ? routineV() : v === "live" ? liveV() : v === "summary" ? summaryV() : v === "exercise" ? exerciseV() : v === "perf" ? perfV() : v === "session" ? sessionV() : historyV();
   v = view.name;
@@ -1059,8 +1060,8 @@ function render() {
 }
 
 /* ---------- sheets ---------- */
-function openSheet(h) { $("#sheetBody").innerHTML = h; $("#sheetBody").classList.toggle("tall", h.indexOf('id="brw"') >= 0); $("#sheet").classList.remove("hidden"); }
-function closeSheet() { $("#sheet").classList.add("hidden"); }
+function openSheet(h) { kbEnd(false); $("#sheetBody").innerHTML = h; $("#sheetBody").classList.toggle("tall", h.indexOf('id="brw"') >= 0); $("#sheet").classList.remove("hidden"); }
+function closeSheet() { kbEnd(false); $("#sheet").classList.add("hidden"); }
 function exForm(ex) {
   var f = function (id, lbl, val, type) { return '<div class="fl"><label>' + lbl + '</label><input id="' + id + '" class="txt" type="' + (type || "text") + '" ' + (type === "number" ? 'inputmode="decimal" ' : "") + 'value="' + esc(val) + '"></div>'; };
   if (ex.cx) {
@@ -1121,23 +1122,35 @@ document.addEventListener("change", function (e) {
   if (f === "trest") { var n = parseInt(e.target.value, 10); if (!isNaN(n) && n >= 0) { S.settings.transitionRest = n; save(); } }
   if (f === "snote" && S.active) { S.active.note = e.target.value; save(); }
 });
-/* Keyboard: while typing a comment, add room below and lift the field above the keyboard. */
-var kbBack = null, kbTimer = 0, kbOut = 0;
-document.addEventListener("focusin", function (e) {
-  var t = e.target; if (!t.matches || !t.matches("[data-field=scmt]")) return;
-  var app = $("#app"), w = t.closest(".wrap"); if (!w) return;
+/* Keyboard: while typing in any field, add room below and lift the field above the keyboard. */
+var kb = null, kbTimer = 0, kbOut = 0;
+function kbField(t) { return t.matches && t.matches("textarea, input:not([type=range]):not([type=file]):not([type=checkbox])"); }
+function kbEnd(back) {
   clearTimeout(kbOut); clearTimeout(kbTimer);
-  if (kbBack === null) kbBack = app.scrollTop;
-  w.style.paddingBottom = "100vh";
-  kbTimer = setTimeout(function () { if (document.activeElement === t) app.scrollTo({ top: app.scrollTop + t.getBoundingClientRect().top - 180, behavior: "smooth" }); }, 300);
+  if (!kb) return;
+  if (kb.spacer) { kb.spacer.remove(); kb.sc.style.height = ""; } else kb.pad.style.paddingBottom = "";
+  if (back) kb.sc.scrollTo({ top: kb.top, behavior: "smooth" });
+  kb = null;
+}
+document.addEventListener("focusin", function (e) {
+  var t = e.target; if (!kbField(t)) return;
+  var sheet = t.closest(".sheet"), sc = sheet || $("#app"), pad = sheet || t.closest(".wrap"); if (!pad) return;
+  clearTimeout(kbOut); clearTimeout(kbTimer);
+  if (kb && kb.sc !== sc) kbEnd(false);
+  if (!kb) {
+    kb = { sc: sc, pad: pad, top: sc.scrollTop, spacer: null };
+    if (sheet) { kb.spacer = document.createElement("div"); kb.spacer.style.height = "60vh"; sheet.appendChild(kb.spacer); sheet.style.height = "88vh"; }
+    else pad.style.paddingBottom = "100vh";
+  }
+  kbTimer = setTimeout(function () {
+    if (document.activeElement !== t) return;
+    var want = sheet ? sheet.getBoundingClientRect().top + 90 : 180;
+    sc.scrollTo({ top: sc.scrollTop + t.getBoundingClientRect().top - want, behavior: "smooth" });
+  }, 300);
 });
 document.addEventListener("focusout", function (e) {
-  var t = e.target; if (!t.matches || !t.matches("[data-field=scmt]")) return;
-  kbOut = setTimeout(function () {
-    var w = $("#app .wrap"); if (w) w.style.paddingBottom = "";
-    if (kbBack !== null) $("#app").scrollTo({ top: kbBack, behavior: "smooth" });
-    kbBack = null;
-  }, 200);
+  if (!kbField(e.target)) return;
+  clearTimeout(kbOut); kbOut = setTimeout(function () { kbEnd(true); }, 200);
 });
 function cmtFit(t, min) { t.style.height = "0"; t.style.height = Math.max(min, t.scrollHeight) + "px"; }
 document.addEventListener("focusin", function (e) { var t = e.target; if (t.matches && t.matches("[data-field=scmt]")) cmtFit(t, 88); });
@@ -1363,7 +1376,7 @@ function settle() {
 settle();
 ['resize', 'orientationchange', 'pageshow', 'focus'].forEach(function (ev) { window.addEventListener(ev, settle); });
 document.addEventListener('visibilitychange', function () { if (!document.hidden) settle(); });
-if (window.visualViewport) { window.visualViewport.addEventListener('resize', fixGap); window.visualViewport.addEventListener('scroll', function () { if (window.visualViewport.offsetTop && kbBack === null) settle(); }); }
+if (window.visualViewport) { window.visualViewport.addEventListener('resize', fixGap); window.visualViewport.addEventListener('scroll', function () { if (window.visualViewport.offsetTop && !kb) settle(); }); }
 
 boot();
 </script>
