@@ -1121,6 +1121,24 @@ document.addEventListener("change", function (e) {
   if (f === "trest") { var n = parseInt(e.target.value, 10); if (!isNaN(n) && n >= 0) { S.settings.transitionRest = n; save(); } }
   if (f === "snote" && S.active) { S.active.note = e.target.value; save(); }
 });
+/* Keyboard: while typing a comment, add room below and lift the field above the keyboard. */
+var kbBack = null, kbTimer = 0, kbOut = 0;
+document.addEventListener("focusin", function (e) {
+  var t = e.target; if (!t.matches || !t.matches("[data-field=scmt]")) return;
+  var app = $("#app"), w = t.closest(".wrap"); if (!w) return;
+  clearTimeout(kbOut); clearTimeout(kbTimer);
+  if (kbBack === null) kbBack = app.scrollTop;
+  w.style.paddingBottom = "100vh";
+  kbTimer = setTimeout(function () { if (document.activeElement === t) app.scrollTo({ top: app.scrollTop + t.getBoundingClientRect().top - 180, behavior: "smooth" }); }, 300);
+});
+document.addEventListener("focusout", function (e) {
+  var t = e.target; if (!t.matches || !t.matches("[data-field=scmt]")) return;
+  kbOut = setTimeout(function () {
+    var w = $("#app .wrap"); if (w) w.style.paddingBottom = "";
+    if (kbBack !== null) $("#app").scrollTo({ top: kbBack, behavior: "smooth" });
+    kbBack = null;
+  }, 200);
+});
 function cmtFit(t, min) { t.style.height = "0"; t.style.height = Math.max(min, t.scrollHeight) + "px"; }
 document.addEventListener("focusin", function (e) { var t = e.target; if (t.matches && t.matches("[data-field=scmt]")) cmtFit(t, 88); });
 document.addEventListener("focusout", function (e) { var t = e.target; if (t.matches && t.matches("[data-field=scmt]")) cmtFit(t, 44); });
@@ -1345,7 +1363,7 @@ function settle() {
 settle();
 ['resize', 'orientationchange', 'pageshow', 'focus'].forEach(function (ev) { window.addEventListener(ev, settle); });
 document.addEventListener('visibilitychange', function () { if (!document.hidden) settle(); });
-if (window.visualViewport) { window.visualViewport.addEventListener('resize', fixGap); window.visualViewport.addEventListener('scroll', function () { if (window.visualViewport.offsetTop) settle(); }); }
+if (window.visualViewport) { window.visualViewport.addEventListener('resize', fixGap); window.visualViewport.addEventListener('scroll', function () { if (window.visualViewport.offsetTop && kbBack === null) settle(); }); }
 
 boot();
 </script>
