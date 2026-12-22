@@ -1125,6 +1125,18 @@ document.addEventListener("change", function (e) {
 /* Keyboard: while typing in any field, add room below and lift the field above the keyboard. */
 var kb = null, kbTimer = 0, kbOut = 0;
 function kbField(t) { return t.matches && t.matches("textarea, input:not([type=range]):not([type=file]):not([type=checkbox])"); }
+/* Keyboard top: what iOS reports, capped by an estimate in case it reports the full screen or leaves out the arrows bar. */
+function kbEdge() { var vv = window.visualViewport; return Math.min(vv ? vv.offsetTop + vv.height : window.innerHeight, (screen.height || window.innerHeight) * 0.54); }
+function kbSeen(t) { var r = (t.closest(".stepper") || t).getBoundingClientRect(); return r.top >= 0 && r.bottom <= kbEdge() - 12; }
+/* Switching fields with the keyboard open: focus it ourselves so iOS does not scroll the page again. */
+var kbTap = null;
+document.addEventListener("touchstart", function (e) { var p = e.touches[0]; kbTap = { x: p.clientX, y: p.clientY }; }, { passive: true });
+document.addEventListener("touchend", function (e) {
+  var t = e.target, p = e.changedTouches[0];
+  if (!kb || !kbTap || t === document.activeElement || !kbField(t) || t.tagName === "TEXTAREA") return;
+  if (Math.abs(p.clientX - kbTap.x) > 10 || Math.abs(p.clientY - kbTap.y) > 10 || !kbSeen(t)) return;
+  e.preventDefault(); t.focus({ preventScroll: true });
+}, { passive: false });
 function kbEnd(back) {
   clearTimeout(kbOut); clearTimeout(kbTimer);
   if (!kb) return;
@@ -1137,6 +1149,7 @@ document.addEventListener("focusin", function (e) {
   var sheet = t.closest(".sheet"), sc = sheet || $("#app"), pad = sheet || t.closest(".wrap"); if (!pad) return;
   clearTimeout(kbOut); clearTimeout(kbTimer);
   if (kb && kb.sc !== sc) kbEnd(false);
+  if (kb && kbSeen(t)) return;
   if (!kb) {
     kb = { sc: sc, pad: pad, top: sc.scrollTop, spacer: null };
     if (sheet) { kb.spacer = document.createElement("div"); kb.spacer.style.height = "60vh"; sheet.appendChild(kb.spacer); sheet.style.height = "88vh"; }
@@ -1144,9 +1157,7 @@ document.addEventListener("focusin", function (e) {
   }
   kbTimer = setTimeout(function () {
     if (document.activeElement !== t) return;
-    /* Keyboard top: what iOS reports, capped by an estimate in case it reports the full screen or leaves out the arrows bar. */
-    var vv = window.visualViewport, edge = Math.min(vv ? vv.offsetTop + vv.height : window.innerHeight, (screen.height || window.innerHeight) * 0.54);
-    var over = (t.closest(".stepper") || t).getBoundingClientRect().bottom - (edge - 24);
+    var over = (t.closest(".stepper") || t).getBoundingClientRect().bottom - (kbEdge() - 24);
     sc.scrollTo({ top: Math.max(kb.top, sc.scrollTop + over), behavior: "smooth" });
   }, 400);
 });
