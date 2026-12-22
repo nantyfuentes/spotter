@@ -1144,9 +1144,11 @@ document.addEventListener("focusin", function (e) {
   }
   kbTimer = setTimeout(function () {
     if (document.activeElement !== t) return;
-    var want = sheet ? sheet.getBoundingClientRect().top + 90 : 180;
-    sc.scrollTo({ top: sc.scrollTop + t.getBoundingClientRect().top - want, behavior: "smooth" });
-  }, 300);
+    /* Keyboard top: what iOS reports, capped by an estimate in case it reports the full screen or leaves out the arrows bar. */
+    var vv = window.visualViewport, edge = Math.min(vv ? vv.offsetTop + vv.height : window.innerHeight, (screen.height || window.innerHeight) * 0.54);
+    var over = (t.closest(".stepper") || t).getBoundingClientRect().bottom - (edge - 24);
+    sc.scrollTo({ top: Math.max(kb.top, sc.scrollTop + over), behavior: "smooth" });
+  }, 400);
 });
 document.addEventListener("focusout", function (e) {
   if (!kbField(e.target)) return;
