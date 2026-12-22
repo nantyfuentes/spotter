@@ -15,7 +15,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{--gap:0px;--bg:#07080d;--card:#10121a;--card2:#191c28;--line:#262a3a;--text:#eef3ff;--mut:#8c97b0;--acc:#ff3b1f;--accl:#ffb8a3;--acct:#ffffff;--ok:#4ade80;--warn:#ffe27a;--bad:#f87171}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 html{background:#07080d}
 html,body{height:100%;overflow:hidden}
 #app{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;background:var(--bg)}
@@ -627,7 +627,7 @@ function setCur() {
   if (cxLive(c.ex)) cur.m = clone(c.ex.cx);
 }
 function logSet() {
-  unlockAudio();
+  unlockAudio(true);
   var c = stepCtx(), a = c.a, bad = false, w, r, m = null;
   if (cxLive(c.ex)) {
     m = {};
@@ -651,7 +651,7 @@ function logSet() {
     var nex = a.snap.find(function (e) { return e.id === nxt.exId; });
     a.restUntil = Date.now() + rest * 1000; a.restTotal = rest;
     a.restLbl = nxt.key !== c.st.key ? "Rest · next: " + nex.name : "Rest";
-    a.beeped = false;
+    a.beeped = false; a.peek = false;
   } else a.restUntil = null;
   setCur(); save(); render();
 }
@@ -688,7 +688,19 @@ function buildSession(all) {
 }
 
 /* ---------- sound, wake lock ---------- */
-function unlockAudio() { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === "suspended") actx.resume(); } catch (e) {} }
+/* iOS can leave the audio context interrupted, or "running" but silent, after the app has been away or a while has passed. So every Log tap (fresh) builds a new one, and any other tap during a session repairs a stale one. */
+var actStale = false;
+function unlockAudio(fresh) {
+  try {
+    if (actx && (fresh === true || actStale || actx.state === "closed" || actx.state === "interrupted")) { try { var p = actx.close(); if (p && p.catch) p.catch(function () {}); } catch (x) {} actx = null; }
+    if (!actx) { actx = new (window.AudioContext || window.webkitAudioContext)(); actStale = false; }
+    if (actx.state !== "running") actx.resume();
+    var s = actx.createBufferSource(); s.buffer = actx.createBuffer(1, 1, 22050); s.connect(actx.destination); s.start(0);
+  } catch (e) {}
+}
+function canBeep() { return !!actx && !actStale && actx.state === "running"; }
+["touchend", "click"].forEach(function (ev) { document.addEventListener(ev, function () { if (S.active && (!actx || actStale || actx.state !== "running")) unlockAudio(); }, true); });
+document.addEventListener("visibilitychange", function () { if (document.hidden) actStale = true; });
 function beep() {
   try { if (actx) [0, 0.25, 0.5].forEach(function (t) { var o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = 880; g.gain.value = 0.25; o.connect(g); g.connect(actx.destination); o.start(actx.currentTime + t); o.stop(actx.currentTime + t + 0.15); }); } catch (e) {}
   try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) {}
@@ -696,7 +708,7 @@ function beep() {
 async function requestWake() { try { if (navigator.wakeLock && !wakeLock) { wakeLock = await navigator.wakeLock.request("screen"); wakeLock.addEventListener("release", function () { wakeLock = null; }); } } catch (e) {} }
 document.addEventListener("visibilitychange", function () { if (!document.hidden && view.name === "live") requestWake(); });
 setInterval(function () {
-  if (S.active && S.active.restUntil && !S.active.beeped && view.name !== "live" && Date.now() >= S.active.restUntil) { S.active.beeped = true; beep(); }
+  if (S.active && S.active.restUntil && !S.active.beeped && view.name !== "live" && Date.now() >= S.active.restUntil && canBeep()) { S.active.beeped = true; beep(); }
   if (!S.active || (view.name !== "live" && view.name !== "perf")) return;
   var a = S.active, el = $("#elapsed"); if (el) el.textContent = mmss((Date.now() - a.startedAt) / 1000);
   if (view.name !== "live") return;
@@ -707,7 +719,7 @@ setInterval(function () {
     if (rem > 0) { rx.forEach(function (n) { n.textContent = mmss(Math.ceil(rem)); }); box.classList.remove("go"); }
     else {
       rx.forEach(function (n) { n.textContent = "+" + mmss(Math.ceil(-rem)); }); box.classList.add("go");
-      if (!a.beeped) { a.beeped = true; beep(); }
+      if (!a.beeped && canBeep()) { a.beeped = true; beep(); }
     }
   }
 }, 250);
@@ -821,7 +833,7 @@ function routineV() {
   return h;
 }
 function storiesH(keys, steps, a) {
-  var h = '<div class="stories" id="stories">', li = a.restUntil ? lastIdx(a, steps) : -1, pend = li >= 0 ? steps[li] : null, focus = pend || steps[a.idx];
+  var h = '<div class="stories" id="stories">', li = a.restUntil && !a.peek ? lastIdx(a, steps) : -1, pend = li >= 0 ? steps[li] : null, focus = pend || steps[a.idx];
   var stt = steps.map(function (s, q) {
     var lg = isLogged(a, s), fo = !!focus && s.key === focus.key && s.setIdx === focus.setIdx;
     return fo && (lg || (q === a.idx && !pend)) ? 2 : lg ? 1 : 0;
@@ -858,9 +870,9 @@ function liveV() {
   var h = liveTop(a);
   h += storiesH(keys, steps, a);
   var h0 = h;
-  if (a.restUntil) h += '<div class="rest" id="rest"><div><div class="mut small">' + esc(a.restLbl) + '</div><div class="rtime" id="rt">' + mmss(Math.max(0, Math.ceil((a.restUntil - Date.now()) / 1000))) + '</div></div><div class="rbtns"><button class="btn sm" data-act="radd">+15s</button><button class="btn sm" data-act="rskip" id="rskipb">' + (Date.now() >= a.restUntil ? "Next set" : "Skip") + '</button></div></div>';
   var pi_ = a.restUntil ? lastIdx(a, steps) : -1, pst = pi_ >= 0 ? steps[pi_] : null, pex = pst && a.snap.find(function (e) { return e.id === pst.exId; }), pl = pex && (a.logs[pex.id] || [])[pst.setIdx];
-  if (a.restUntil && pl) {
+  if (a.restUntil && (a.peek || !pl)) h += '<div class="rest' + (Date.now() >= a.restUntil ? ' go' : '') + '" id="rest"><div><div class="mut small">Rest timer</div><div class="rtime rtx" id="rt">' + (Date.now() >= a.restUntil ? '+' + mmss(Math.ceil((Date.now() - a.restUntil) / 1000)) : mmss(Math.ceil((a.restUntil - Date.now()) / 1000))) + '</div></div><div class="rbtns"><button class="btn sm" data-act="radd">+15s</button><button class="btn sm" data-act="rback">Back to rest</button></div></div>';
+  if (a.restUntil && pl && !a.peek) {
     h = h0;
     var rnd = steps.filter(function (s_) { return s_.key === pst.key && s_.setIdx === pst.setIdx; });
     for (var kk = 0; kk < rnd.length; kk++) {
@@ -932,10 +944,11 @@ function stTap(key, exId) {
     return;
   }
   var t = open[0], li = a.restUntil ? lastIdx(a, steps) : -1;
-  if (li >= 0 && steps[li].key === key) { leave(); return; }
-  if (!a.restUntil && t === a.idx) { leave(); return; }
+  if (li >= 0 && steps[li].key === key) { if (!a.peek) { leave(); return; } a.peek = false; }
+  else if (t === a.idx && (!a.restUntil || a.peek)) { leave(); return; }
+  else if (a.restUntil) a.peek = true;
   if (fromPerf) view = view.back || { name: "live" };
-  a.idx = t; a.restUntil = null; setCur(); save(); render();
+  a.idx = t; setCur(); save(); render();
 }
 function perfBlockH(e) {
   var inf = (window.EXINFO || {})[e.exId], fx = findEx(e.exId) || { id: e.exId, name: e.name }, src = inf && inf.imgs && inf.imgs[0] || imgSrc(fx);
@@ -1218,6 +1231,7 @@ function act(a, d) {
     case "skip": closeSheet(); skipEx(); break;
     case "radd": if (S.active.restUntil) { S.active.restUntil += 15000; S.active.restTotal = (S.active.restTotal || 0) + 15; S.active.beeped = false; save(); var bx = $("#rest"); if (bx) bx.classList.remove("go"); } break;
     case "rskip": S.active.restUntil = null; save(); render(); break;
+    case "rback": S.active.peek = false; save(); render(); break;
     case "end": openSheet("<h3>End session?</h3><div class=\"mut\" style=\"margin:6px 0\">Sets you've logged so far can be saved.</div><button class=\"btn primary\" data-act=\"finish\">Finish and review</button><button class=\"btn danger\" data-act=\"discard\">Discard session</button><button class=\"btn\" data-act=\"closeSheet\">Keep training</button>"); break;
     case "finish": closeSheet(); S.active.restUntil = null; view = { name: "summary" }; render(); break;
     case "keep": view = { name: "live" }; var c = stepCtx(); if (!c.st) { var fo_ = nextOpen(c.steps, S.active, -1); S.active.idx = fo_ >= 0 ? fo_ : Math.max(0, c.steps.length - 1); } setCur(); render(); break;
