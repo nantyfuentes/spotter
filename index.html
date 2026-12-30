@@ -51,6 +51,7 @@ h1{font-size:24px;margin:0;font-weight:700}h2{font-size:20px;margin:0 0 4px;font
 .note{font-size:13px;color:var(--warn);margin-top:2px}
 .last{font-size:13px;color:var(--mut);margin-top:2px}
 .ctl{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.card.edl{padding:2px 12px}.edl .ex{column-gap:10px;padding:10px 0;align-items:center}.edl .ex.ss::before{left:-12px}.tw{position:relative;flex:none}.tw .thumb{display:flex;pointer-events:none}.mn{position:absolute;left:4px;top:4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:rgba(7,8,13,.82);color:var(--text);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}.edl .ex{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.sorting .ex{transition:transform .15s}.sorting .ex.drag{transition:none;position:relative;z-index:2;background:var(--card2);border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.6)}.edl .thumb{width:92px;height:92px}.exi{flex:1;min-width:0;align-self:stretch;display:flex;flex-direction:column}.exa{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin-bottom:6px}.ib{appearance:none;border:1px solid var(--line);background:var(--card2);color:var(--text);font:inherit;border-radius:10px;width:38px;height:36px;display:flex;align-items:center;justify-content:center;padding:0;flex:none}.ib.del{color:var(--bad)}
 .pbar{display:flex;align-items:center;gap:10px;margin:6px 0 14px}.pbar .prog{flex:1;margin:0}.pbar b{flex:none;font-size:13px;font-weight:600;color:var(--mut);font-variant-numeric:tabular-nums}.setrow{display:flex;align-items:center;justify-content:space-between;gap:10px}.setrow .sets{margin:12px 0 14px}.btn.act{display:flex;align-items:center;justify-content:center;min-height:56px}.btn.act:disabled{opacity:.35}
 .stories{position:relative;display:flex;gap:14px;overflow-x:auto;margin:0 -16px 18px;padding:2px 16px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .stories::-webkit-scrollbar{display:none}
@@ -189,6 +190,14 @@ button.mchip{font:inherit;font-size:14px;min-height:40px;padding:0 14px;cursor:p
 .pchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
 .pchip{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:4px 10px;border-radius:99px;background:var(--card2);color:var(--mut)}
 .pchip i{width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.card.rmap{display:grid;grid-template-columns:auto 1fr;column-gap:16px;row-gap:8px;align-items:center;padding:12px}.rmap .pm{grid-column:1;grid-row:1/span 2;margin:0;gap:10px}.rmap .pf{width:auto!important;gap:4px}.rmap .pf svg{width:auto;height:110px}.rmap .pchips{grid-column:2;grid-row:2;align-self:start;margin:0}.rline{grid-column:2;grid-row:1;align-self:end;font-size:13px;color:var(--mut)}.rmap>.pm+.rline{grid-row:1/span 2;align-self:center}.edl>.mut{padding:14px 4px}
+.htabs{display:flex;overflow-x:auto;margin:0 -16px 14px;padding:0 8px;border-bottom:1px solid var(--line);scrollbar-width:none}.htabs::-webkit-scrollbar{display:none}
+.htabs button{flex:none;height:46px;padding:0 14px;background:none;border:0;border-bottom:3px solid transparent;color:var(--mut);font:inherit;font-weight:600;font-size:15px;white-space:nowrap;appearance:none}.htabs button.on{color:var(--text);border-bottom-color:var(--acc)}
+.hm .hcar{gap:32px}.hm .hc{flex:0 0 100%}
+.sheet.rs{display:flex;flex-direction:column;overflow:hidden}.rsh{display:flex;align-items:center;gap:10px;margin-bottom:12px}.rsh h3{flex:1;text-align:center}.rsh .x{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:var(--card2);color:var(--text);font-size:18px}
+.rsl{overflow-y:auto;min-height:0;flex:0 1 auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.rsl+.btn{flex:none}.rsl{scrollbar-width:none}.rsl::-webkit-scrollbar{display:none;width:0;height:0}.rsl .gal{margin:0 0 12px;padding:0;scroll-padding-left:0;overscroll-behavior-x:contain}
+.rsr{display:flex;align-items:center;gap:12px;width:100%;padding:10px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--text);font:inherit;text-align:left;appearance:none}.rsr:last-child{border-bottom:0}.rsr .i{width:16px;flex:none;font-size:13px;color:var(--mut)}.rsr .b{flex:1;min-width:0}.rsr .b>span{display:block}.rsr .tag{margin:0 0 0 8px;padding:0 7px;font-size:11px}
+.hc{height:486px}.hc .pf svg{height:245px}.hc .pchips{height:56px;overflow:hidden;align-content:flex-start}
 .hc .hs{font-size:13px;color:var(--mut)}
 .hc .hn{font-size:18px;font-weight:700;margin:1px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hdots{display:flex;justify-content:center;gap:6px;margin:14px 0 0}
@@ -749,7 +758,7 @@ function posterHeat(r) {
   });
   return { ms: ms, op: op };
 }
-function posterH(r) {
+function posterH(r, full) {
   if (!window.MUSCLEMAP) return '';
   var ht = posterHeat(r), lo = false, up = false, lb = false, ko = {};
   ht.ms.forEach(function (m) {
@@ -759,7 +768,7 @@ function posterH(r) {
   var y = (lo && up) || (!lo && !up && !lb) ? [0, 220, 24] : lo ? (lb ? [68, 152, 33] : [92, 128, 36]) : [18, 92, 42]; /* [top y, height, figure width % of card]; each view shows 60 units: the drawn left side plus 10 units of its mirror across the center line */
   var h = '<div class="pm">';
   ['f', 'b'].forEach(function (sd) {
-    var M = window.MUSCLEMAP[sd === 'f' ? 'front' : 'back'], x = sd === 'f' ? 40 : 0, idle = '', hot = '';
+    var M = window.MUSCLEMAP[sd === 'f' ? 'front' : 'back'], x = full ? 0 : sd === 'f' ? 40 : 0, idle = '', hot = '';
     Object.keys(M).forEach(function (k) {
       M[k].forEach(function (d) {
         idle += '<path d="' + d + '" fill="#343a52" stroke="#59617f" stroke-width=".5" stroke-linejoin="round"/>';
@@ -767,7 +776,7 @@ function posterH(r) {
       });
     });
     var mir = '<g transform="translate(100 0) scale(-1 1)">';
-    h += '<div class="pf" style="width:' + y[2] + '%"><svg viewBox="' + x + ' ' + y[0] + ' 60 ' + y[1] + '" aria-hidden="true"><g>' + idle + '</g>' + mir + idle + '</g><g>' + hot + '</g>' + mir + hot + '</g></svg><span class="pl">' + (sd === 'f' ? 'Front' : 'Back') + '</span></div>';
+    h += '<div class="pf" style="width:' + y[2] + '%"><svg viewBox="' + x + ' ' + (full ? 0 : y[0]) + (full ? ' 100 ' : ' 60 ') + (full ? 220 : y[1]) + '" aria-hidden="true"' + (full ? '' : ' preserveAspectRatio="' + (sd === 'f' ? 'xMinYMid' : 'xMaxYMid') + ' meet"') + '><g>' + idle + '</g>' + mir + idle + '</g><g>' + hot + '</g>' + mir + hot + '</g></svg><span class="pl">' + (sd === 'f' ? 'Front' : 'Back') + '</span></div>';
   });
   h += '</div>';
   if (ht.ms.length) h += '<div class="pchips">' + ht.ms.map(function (m) { return '<span class="pchip"><i style="opacity:' + ht.op[m] + '"></i>' + esc(lab(MUS, m)) + '</span>'; }).join('') + '</div>';
@@ -777,15 +786,27 @@ function homeV() {
   var sg = suggested(), h = '<h1 style="margin:0 0 14px">My Routines</h1>'; if (!S.active) homeTouched = false;
   if (!S.routines.length && !S.active) return h + '<div class="card mut">No routines yet.</div><button class="btn" data-act="addRoutine">+ New routine</button>';
   var ci = spSel() ? 0 : Math.max(0, S.routines.findIndex(function (r) { return r.id === homeRid(); })) + (S.active ? 1 : 0);
-  h += '<div class="hm"><div class="hcar" id="hcar">' + (S.active ? spCard() : '');
+  var tn = (S.active ? ["Resume"] : []).concat(S.routines.map(function (r) { return r.name; }), ["+ Add"]);
+  h += '<div class="hm"><div class="htabs" id="htabs">' + tn.map(function (n, i) { return '<button data-act="htab" data-i="' + i + '" class="' + (i === ci ? "on" : "") + '">' + esc(n) + '</button>'; }).join("") + '</div><div class="hcar" id="hcar">' + (S.active ? spCard() : '');
   S.routines.forEach(function (r) {
     var lt = routineLast(r.id);
-    h += '<div class="hc' + (hlOn(r) ? " sg" : "") + '" data-act="open" data-id="' + esc(r.id) + '"><button class="hed" data-act="hedit" data-id="' + esc(r.id) + '" aria-label="Edit ' + esc(r.name) + '"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L18.5 9.5a2.83 2.83 0 0 0-4-4L4 16v4M13.5 6.5l4 4"/></svg></button>' + '<div style="min-width:0;padding-right:44px"><div class="hs">' + (!S.active && r.id === sg ? "Up next" : "Routine") + '</div><div class="hn">' + esc(r.name) + '</div><div class="hs">' + r.exercises.length + " exercises · " + (lt ? ago(lt) : "not done yet") + '</div></div>' + posterH(r) + (r.exercises.length ? '<button class="hxb" data-act="open" data-id="' + esc(r.id) + '">Start routine</button>' : '') + '</div>';
+    h += '<div class="hc' + (hlOn(r) ? " sg" : "") + '" data-act="open" data-id="' + esc(r.id) + '"><button class="hed" data-act="hedit" data-id="' + esc(r.id) + '" aria-label="Edit ' + esc(r.name) + '"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L18.5 9.5a2.83 2.83 0 0 0-4-4L4 16v4M13.5 6.5l4 4"/></svg></button>' + '<div style="min-width:0;padding-right:44px"><div class="hs">' + (!S.active && r.id === sg ? "Up next" : "Routine") + '</div><div class="hn">' + esc(r.name) + '</div><div class="hs">' + r.exercises.length + " exercises · " + (lt ? ago(lt) : "not done yet") + '</div></div>' + posterH(r) + (r.exercises.length ? '<button class="hxb" data-act="open" data-id="' + esc(r.id) + '">View routine</button>' : '') + '</div>';
   });
   h += '<div class="hc hadd" data-act="addRoutine" role="button"><div class="hplus">+</div><div class="hn">Add routine</div></div>';
-  h += '</div><div class="hdots" id="hdots">' + (S.active ? [null] : []).concat(S.routines, [null]).map(function (r, i) { return '<i class="' + (i === ci ? "on" : "") + '"></i>'; }).join("") + '</div>';
-  h += '</div>';
+  h += '</div></div>';
   return h;
+}
+/* Home cards have a fixed height: keep two rows of muscle pills, the rest become "+N". */
+function fitPills() {
+  [].forEach.call(document.querySelectorAll(".hc .pchips"), function (b) {
+    var p = b.children; if (!p.length) return;
+    var max = p[0].offsetTop + p[0].offsetHeight * 1.5 + 6, n = 0, m = null;
+    while (p.length > 1 && p[p.length - 1].offsetTop > max) {
+      b.removeChild(m ? p[p.length - 2] : p[p.length - 1]); n++;
+      if (!m) { m = document.createElement("span"); m.className = "pchip"; b.appendChild(m); }
+      m.textContent = "+" + n;
+    }
+  });
 }
 var homeId = null, homeTouched = false;
 function hlOn(r) { return S.active ? (homeTouched && !spSel() && r.id === homeRid()) : r.id === suggested(); }
@@ -802,29 +823,74 @@ function homeSel() {
   var off = S.active ? 1 : 0;
   if (off && best === 0) homeId = "@a"; else if (S.routines[best - off]) homeId = S.routines[best - off].id;
   if (S.active && homeTouched) for (var j = 0; j < cs.length; j++) cs[j].classList.toggle("sg", j >= off && j < off + S.routines.length && j === best);
-  var ds = document.querySelectorAll("#hdots i"); for (var k = 0; k < ds.length; k++) ds[k].classList.toggle("on", k === best);
+  tabSel(best);
 }
+function tabSel(i) {
+  var row = $("#htabs"); if (!row) return;
+  var bs = row.children; if (!bs[i] || bs[i].classList.contains("on")) return;
+  for (var k = 0; k < bs.length; k++) bs[k].classList.toggle("on", k === i);
+  tabShow(row, bs[i], "smooth");
+}
+function tabShow(row, b, how) { var rr = row.getBoundingClientRect(), br_ = b.getBoundingClientRect(); row.scrollTo({ left: row.scrollLeft + (br_.left + br_.width / 2) - (rr.left + rr.width / 2), behavior: how }); }
 function homeInit() {
   var c = $("#hcar"); if (!c) return;
   var ci = spSel() ? 0 : S.routines.findIndex(function (r) { return r.id === homeRid(); }) + (S.active ? 1 : 0), el = c.children[ci];
   if (el) { var cr = c.getBoundingClientRect(), er = el.getBoundingClientRect(); c.scrollLeft += (er.left + er.width / 2) - (cr.left + cr.width / 2); }
+  var tr = $("#htabs"), on = tr && tr.querySelector(".on"); if (on) tabShow(tr, on, "auto");
   c.addEventListener("scroll", homeSel, { passive: true });
   c.addEventListener("pointerdown", function () { homeTouched = true; }, { passive: true });
+}
+/* Routine summary sheet: the plan at a glance, one exercise's details, and Start training. */
+var rsId = null, rsTop = 0;
+function rsHead(t, back) {
+  return '<div class="rsh">' + (back ? '<button class="x" data-act="rsBack" aria-label="Back to routine">‹</button>' : '<span style="width:44px;flex:none"></span>') + '<h3>' + esc(t) + '</h3><button class="x" data-act="closeSheet" aria-label="Close">✕</button></div>';
+}
+function rsList(r) {
+  var h = rsHead(r.name) + '<div class="rsl">';
+  r.exercises.forEach(function (ex, i) {
+    var rest = ex.cx ? "" : ex.rest > 0 ? "Rest " + ex.rest + "s" : ex.ss ? "No rest, go to next" : "";
+    h += '<button class="rsr" data-act="rsEx" data-id="' + esc(ex.id) + '"><span class="i">' + (i + 1) + '</span><span class="b"><span><b>' + esc(ex.name) + '</b> <span class="mut" style="display:inline">›</span>' + (ex.ss ? '<span class="tag" style="display:inline-block">SS</span>' : '') + '</span><span class="mut small">' + esc(planText(ex).replace(/ · rest \d+s$/, "")) + '</span>' + (rest ? '<span class="mut small">' + rest + '</span>' : '') + (ex.note ? '<span class="note">' + esc(ex.note) + '</span>' : '') + '</span>' + thumbH(ex) + '</button>';
+  });
+  if (!r.exercises.length) h += '<div class="mut">No exercises yet.</div>';
+  h += '</div>';
+  return h + (r.exercises.length ? '<button class="btn primary big" data-act="start" data-id="' + esc(r.id) + '">Start training</button>' : '<button class="btn primary big" data-act="hedit" data-id="' + esc(r.id) + '">Add exercises</button>');
+}
+function openRoutine(id) { var r = getRoutine(id); if (!r) return; rsId = id; rsTop = 0; openSheet(rsList(r)); $("#sheetBody").scrollTop = 0; }
+/* The routine sheet itself must not be draggable: only its list (when it has something to scroll) and the photo strip move. */
+document.addEventListener("touchmove", function (e) {
+  var t = e.target; if (!t.closest || !t.closest("#sheet") || !$("#sheetBody").classList.contains("rs") || t.closest(".gal")) return;
+  var l = t.closest(".rsl"); if (!l || l.scrollHeight <= l.clientHeight) e.preventDefault();
+}, { passive: false });
+function rsDetail(exId) {
+  var keep = view; view = { name: "exercise", id: exId, back: keep };
+  var body = exerciseV().replace(/^<div class="top">.*?<\/div>/, ""); view = keep;
+  var r = getRoutine(rsId), ex = r && r.exercises.find(function (e) { return e.id === exId; });
+  return rsHead(r ? r.name : "", true) + '<div class="rsl">' + (ex ? '<div class="hl" style="font-size:15px;margin-bottom:10px">' + esc(ex.ss && !ex.rest ? planText(ex).replace(/ · rest 0s$/, " · no rest, go to next") : planText(ex)) + '</div>' : '') + body + '</div>';
+}
+function editRowH(ex, i) {
+  var ic = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="';
+  var b = function (act, label, inner, cls) { return '<button class="ib ' + (cls || "") + '" data-act="' + act + '" data-i="' + i + '" aria-label="' + label + " " + esc(ex.name) + '">' + inner + "</button>"; };
+  return '<div class="ex ' + (ex.ss ? "ss" : "") + '"><div class="tw">' + thumbH(ex) + '<span class="mn">' + (i + 1) + "</span></div>" +
+    '<div class="exi"><div class="exa">' + (ex.ss ? '<span class="tag" title="Superset" style="margin:0 auto 0 0">SS</span>' : "") + b("editEx", "Edit", ic + 'M4 20h4L18.5 9.5a2.83 2.83 0 0 0-4-4L4 16v4M13.5 6.5l4 4"/></svg>') + b("delEx", "Delete", ic + 'M4 7h16M10 11v6M14 11v6M5 7l1 13h12l1-13M9 7V4h6v3"/></svg>', "del") + "</div>" +
+    "<b>" + esc(ex.name) + '</b><div class="mut small">' + esc(planText(ex).replace(/ · rest \d+s$/, "")) + "</div></div></div>";
 }
 function routineV() {
   var r = getRoutine(view.id); if (!r) { view = { name: "home" }; return homeV(); }
   var ed = view.edit, h = '<div class="top"><button class="back" data-act="back">‹ Back</button><button class="btn sm" data-act="editToggle">' + (ed ? "Done" : "Edit") + "</button></div>";
   if (ed) h += '<div class="fl"><label>Routine name</label><input type="text" class="txt" data-field="rname" value="' + esc(r.name) + '"></div>';
+  if (ed) { h += '<div class="card rmap">' + posterH(r, true) + '<div class="rline">Activated muscles</div></div>'; }
   else h += "<h2>" + esc(r.name) + '</h2><div class="mut small" style="margin-bottom:12px">' + r.exercises.length + " exercises</div>";
-  h += '<div class="card">';
+  if (ed && r.exercises.length > 1) h += '<div class="mut small" style="margin:0 0 6px 2px">Hold and drag to reorder</div>';
+  h += '<div class="card' + (ed ? " edl" : "") + '">';
   r.exercises.forEach(function (ex, i) {
+    if (ed) { h += editRowH(ex, i); return; }
     var last = lastFor(ex.id);
     
-    h += '<div class="ex ' + (ex.ss ? "ss" : "") + '"' + (ed ? "" : ' data-act="exDetail" data-id="' + esc(ex.id) + '" style="cursor:pointer"') + '><div class="exn">' + (i + 1) + "</div>" + thumbH(ex) + "<div style=\"flex:1\">" + '<div class="row"><b>' + esc(ex.name) + (ed ? "" : ' <span class="mut">›</span>') + "</b>" + (ex.ss ? '<span class="tag" title="Superset" style="margin:0;flex:none">SS</span>' : "") + '</div><div class="mut small">' + esc(planText(ex)) + "</div>" +
-      (ex.note ? '<div class="note">' + esc(ex.note) + "</div>" : "") +
-      (last ? '<div class="last">Last: ' + fmtSets(last.sets, -1) + " · " + ago(last.ts) + "</div>" : "") +
-      (ed ? '<div class="ctl"><button class="btn sm" data-act="up" data-i="' + i + '">↑</button><button class="btn sm" data-act="down" data-i="' + i + '">↓</button><button class="btn sm" data-act="editEx" data-i="' + i + '">Edit</button><button class="btn sm danger" data-act="delEx" data-i="' + i + '">Delete</button></div>' : "") +
-      "</div></div>";
+    h += '<div class="ex ' + (ex.ss ? "ss" : "") + '"' + (ed ? "" : ' data-act="exDetail" data-id="' + esc(ex.id) + '" style="cursor:pointer"') + '><div class="exn">' + (i + 1) + "</div>" + thumbH(ex) + "<div style=\"flex:1\">" + '<div class="row"><b>' + esc(ex.name) + (ed ? "" : ' <span class="mut">›</span>') + "</b>" + (ex.ss ? '<span class="tag" title="Superset" style="margin:0;flex:none">SS</span>' : "") + '</div><div class="mut small">' + esc(ed ? planText(ex).replace(/ · rest \d+s$/, "") : planText(ex)) + "</div>" +
+      (ex.note && !ed ? '<div class="note">' + esc(ex.note) + "</div>" : "") +
+      (last && !ed ? '<div class="last">Last: ' + fmtSets(last.sets, -1) + " · " + ago(last.ts) + "</div>" : "") +
+      "</div>" +
+      "</div>";
   });
   if (!r.exercises.length) h += '<div class="mut">No exercises yet.</div>';
   h += "</div>";
@@ -1052,15 +1118,16 @@ function render() {
   if (!uid) { $("#app").innerHTML = '<div class="wrap">' + brandH() + loginV() + "</div>"; return; }
   var v = view.name, h = v === "home" ? homeV() : v === "routine" ? routineV() : v === "live" ? liveV() : v === "summary" ? summaryV() : v === "exercise" ? exerciseV() : v === "perf" ? perfV() : v === "session" ? sessionV() : historyV();
   v = view.name;
-  $("#app").innerHTML = '<div class="wrap' + (v === "home" ? " hmw" : "") + '">' + brandH() + h + "</div>" + (v === "home" || v === "history" ? islandH(v) : "");
+  $("#app").innerHTML = '<div class="wrap' + (v === "home" ? " hmw" : "") + '">' + (v === "routine" && view.edit ? "" : brandH()) + h + "</div>" + (v === "home" || v === "history" ? islandH(v) : "");
   var sc_ = $("#stories"), cu_ = sc_ && sc_.querySelector(".cur"); if (sc_ && cu_) sc_.scrollLeft = Math.max(0, cu_.offsetLeft - (sc_.clientWidth - cu_.offsetWidth) / 2);
   [].forEach.call(document.querySelectorAll("[data-field=scmt]"), function (t) { if (t.value) cmtFit(t, 44); });
+  fitPills();
   homeInit();
   updateChip();
 }
 
 /* ---------- sheets ---------- */
-function openSheet(h) { kbEnd(false); $("#sheetBody").innerHTML = h; $("#sheetBody").classList.toggle("tall", h.indexOf('id="brw"') >= 0); $("#sheet").classList.remove("hidden"); }
+function openSheet(h) { kbEnd(false); $("#sheetBody").classList.toggle("rs", h.indexOf('class="rsl"') >= 0); $("#sheetBody").innerHTML = h; $("#sheetBody").classList.toggle("tall", h.indexOf('id="brw"') >= 0); $("#sheet").classList.remove("hidden"); }
 function closeSheet() { kbEnd(false); $("#sheet").classList.add("hidden"); }
 function exForm(ex) {
   var f = function (id, lbl, val, type) { return '<div class="fl"><label>' + lbl + '</label><input id="' + id + '" class="txt" type="' + (type || "text") + '" ' + (type === "number" ? 'inputmode="decimal" ' : "") + 'value="' + esc(val) + '"></div>'; };
@@ -1174,18 +1241,65 @@ function stepVal(id, dir, step, min) {
   v = Math.max(min, Math.round((v + dir * step) * 100) / 100); el.value = num(v); el.classList.remove("err");
   if (id === "#w") cur.w = v; else cur.r = v;
 }
+/* Routine editor: hold an exercise, then drag it to reorder. */
+document.addEventListener("touchstart", function (e) {
+  if (e.touches.length !== 1 || !e.target.closest || e.target.closest("button")) return;
+  var row = e.target.closest(".edl .ex"); if (!row) return;
+  var sc = $("#app"), rows = [].slice.call(row.parentNode.querySelectorAll(".ex")), from = rows.indexOf(row), to = from;
+  var x0 = e.touches[0].clientX, y0 = e.touches[0].clientY, y = y0, on = false, raf = 0, top0 = 0, mids = [], h = 0;
+  var timer = setTimeout(function () {
+    if (!row.isConnected) return;
+    on = true; top0 = sc.scrollTop; h = row.offsetHeight;
+    mids = rows.map(function (r) { var b = r.getBoundingClientRect(); return b.top + b.height / 2; });
+    row.parentNode.classList.add("sorting"); row.classList.add("drag"); raf = requestAnimationFrame(tick);
+  }, 350);
+  function place() {
+    var dy = y - y0 + sc.scrollTop - top0, mid = mids[from] + dy;
+    to = from;
+    while (to < rows.length - 1 && mid > mids[to + 1] - h / 2) to++;
+    while (to > 0 && mid < mids[to - 1] + h / 2) to--;
+    rows.forEach(function (r, k) {
+      var sh = r === row ? dy : k > from && k <= to ? -h : k < from && k >= to ? h : 0;
+      r.style.transform = sh ? "translateY(" + sh + "px)" : "";
+    });
+  }
+  function tick() {
+    var d = y < 90 ? -8 : y > window.innerHeight - 90 ? 8 : 0;
+    if (d) { sc.scrollTop += d; place(); }
+    raf = requestAnimationFrame(tick);
+  }
+  function move(ev) {
+    var t = ev.touches[0];
+    if (!on) { if (Math.abs(t.clientX - x0) > 8 || Math.abs(t.clientY - y0) > 8) end(); return; }
+    ev.preventDefault(); y = t.clientY; place();
+  }
+  function end(ev) {
+    clearTimeout(timer); cancelAnimationFrame(raf);
+    row.removeEventListener("touchmove", move); row.removeEventListener("touchend", end); row.removeEventListener("touchcancel", end);
+    if (!on) return;
+    on = false;
+    var r = getRoutine(view.id);
+    if (r && row.isConnected && to !== from && !(ev && ev.type === "touchcancel")) { r.exercises.splice(to, 0, r.exercises.splice(from, 1)[0]); save(); render(); return; }
+    rows.forEach(function (q) { q.style.transform = ""; }); row.classList.remove("drag"); row.parentNode.classList.remove("sorting");
+  }
+  row.addEventListener("touchmove", move, { passive: false }); row.addEventListener("touchend", end); row.addEventListener("touchcancel", end);
+}, { passive: true });
+document.addEventListener("contextmenu", function (e) { if (e.target.closest && e.target.closest(".edl .ex")) e.preventDefault(); });
 function act(a, d) {
   var r, ex;
   switch (a) {
     case "home": leaveRoutine(); closeSheet(); closeZoom(); view = { name: "home" }; $("#app").scrollTo(0, 0); render(); break;
-    case "hedit": var hr = d.id || homeRid(); if (hr) { view = { name: "routine", id: hr, edit: true }; render(); } break;
+    case "hedit": closeSheet(); var hr = d.id || homeRid(); if (hr) { view = { name: "routine", id: hr, edit: true }; render(); } break;
     case "hhist": view = { name: "history" }; render(); break;
     case "nav": leaveRoutine(); view = d.t === "history" ? { name: "history" } : { name: "home" }; render(); break;
-    case "open": homeId = d.id; homeTouched = true; view = { name: "routine", id: d.id, edit: false }; render(); break;
+    case "open": homeId = d.id; homeTouched = true; openRoutine(d.id); break;
+    case "rsEx": var ls = $("#sheetBody .rsl"); rsTop = ls ? ls.scrollTop : 0; openSheet(rsDetail(d.id)); break;
+    case "rsBack": var rr_ = getRoutine(rsId); if (rr_) { openSheet(rsList(rr_)); $("#sheetBody .rsl").scrollTop = rsTop; } break;
+    case "htab": var hc_ = $("#hcar"), el_ = hc_ && hc_.children[+d.i]; if (el_) { homeTouched = true; var cr_ = hc_.getBoundingClientRect(), er_ = el_.getBoundingClientRect(); hc_.scrollTo({ left: hc_.scrollLeft + (er_.left + er_.width / 2) - (cr_.left + cr_.width / 2), behavior: "smooth" }); } break;
     case "back": leaveRoutine(); view = { name: "home" }; render(); break;
     case "start":
       if (S.active) { openSheet("<h3>Session in progress</h3><div class=\"mut\" style=\"margin:6px 0\">Resume " + esc(S.active.routineName) + " or discard it and start " + esc((getRoutine(d.id) || {}).name || "") + ".</div><button class=\"btn primary\" data-act=\"resume\">Resume</button><button class=\"btn danger\" data-act=\"startNew\" data-id=\"" + d.id + "\">Discard and start new</button><button class=\"btn\" data-act=\"closeSheet\">Cancel</button>"); }
-      else { unlockAudio(); startSession(d.id); }
+      else { closeSheet(); unlockAudio(); startSession(d.id); }
       break;
     case "startNew": closeSheet(); S.active = null; unlockAudio(); startSession(d.id); break;
     case "resume": closeSheet(); unlockAudio(); setCur(); view = { name: "live" }; requestWake(); render(); break;
