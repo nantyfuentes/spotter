@@ -420,7 +420,8 @@ function fmtSets(sets, hi) {
   return sets.map(function (s, i) { return '<span class="' + (i === hi ? "hl" : "") + '">' + (s.m ? mTxt(s.m) : num(s.w) + "×" + s.r) + "</span>"; }).join(" · ");
 }
 function mTxt(m) { var o = []; Object.keys(CXT).forEach(function (k) { if (m[k]) o.push(CXT[k](m[k])); }); return o.join(' · '); }
-function setTxt(q, label) { return q.m ? esc(mTxt(q.m)) : num(q.w) + ' ' + esc(label || 'lb') + ' × ' + q.r; }
+function unitL(l) { return !l || /bodyweight/i.test(l) ? 'lb' : l; }
+function setTxt(q, label) { return q.m ? esc(mTxt(q.m)) : num(q.w) + ' ' + esc(unitL(label)) + ' × ' + q.r; }
 function routineLast(id) { var s = sessions.find(function (x) { return x.routineId === id; }); return s ? s.ts : 0; }
 function suggested() {
   var best = null, bt = Infinity;
@@ -960,7 +961,7 @@ function liveV() {
   if (pics.length) h += '<div class="gal">' + pics.map(function (p, i) { return '<div class="slide" data-act="zoom" data-src="' + esc(p) + '"><img onload="this.classList.add(\'in\');this.parentNode.classList.add(\'ld\')" onerror="this.parentNode.classList.add(\'ld\')" alt="' + esc(ex.name) + (two ? (i ? ' end position' : ' start position') : '') + '" src="' + esc(p) + '">' + (two ? '<span class="cap">' + (i ? 'End' : 'Start') + '</span>' : '') + '</div>'; }).join('') + '</div>';
   if (last && last.sets.some(function (q) { return q && q.e; })) h += lastStrip(last, st.setIdx);
   if (ex.note) h += '<div class="info"><div><span class="k">Setup</span><span class="note">' + esc(ex.note) + "</span></div></div>";
-  h += cxLive(ex) ? cxInputsH(ex) : '<div class="inputs"><div class="field"><label>Weight (' + esc(ex.label || "lb") + ')</label><div class="stepper"><button data-act="wm" aria-label="Less weight">−</button><input id="w" inputmode="decimal" value="' + num(cur.w) + '"><button data-act="wp" aria-label="More weight">+</button></div></div>' +
+  h += cxLive(ex) ? cxInputsH(ex) : '<div class="inputs"><div class="field"><label>Weight (' + esc(unitL(ex.label)) + ')</label><div class="stepper"><button data-act="wm" aria-label="Less weight">−</button><input id="w" inputmode="decimal" value="' + num(cur.w) + '"><button data-act="wp" aria-label="More weight">+</button></div></div>' +
     '<div class="field"><label>Reps</label><div class="stepper"><button data-act="rm" aria-label="Fewer reps">−</button><input id="r" inputmode="numeric" value="' + cur.r + '"><button data-act="rp" aria-label="More reps">+</button></div></div></div>';
   if (nex) {
     var same = nxt.key === st.key;
@@ -983,7 +984,7 @@ function summaryV() {
     var d = '<span class="delta eq">first time</span>';
     if (last) {
       var lt = Math.max.apply(null, last.sets.map(function (s) { return s.w; })), lr = last.sets.reduce(function (t, s) { return t + s.r; }, 0);
-      if (top !== lt) d = '<span class="delta ' + (top > lt ? "up" : "dn") + '">' + (top > lt ? "+" : "−") + num(Math.abs(top - lt)) + " " + esc(e.label || "lb") + "</span>";
+      if (top !== lt) d = '<span class="delta ' + (top > lt ? "up" : "dn") + '">' + (top > lt ? "+" : "−") + num(Math.abs(top - lt)) + " " + esc(unitL(e.label)) + "</span>";
       else if (reps !== lr) d = '<span class="delta ' + (reps > lr ? "up" : "dn") + '">' + (reps > lr ? "+" : "−") + Math.abs(reps - lr) + (e.sets[0].m ? " min" : " reps") + "</span>";
       else d = '<span class="delta eq">same</span>';
     }
@@ -1118,7 +1119,7 @@ function render() {
   if (!uid) { $("#app").innerHTML = '<div class="wrap">' + brandH() + loginV() + "</div>"; return; }
   var v = view.name, h = v === "home" ? homeV() : v === "routine" ? routineV() : v === "live" ? liveV() : v === "summary" ? summaryV() : v === "exercise" ? exerciseV() : v === "perf" ? perfV() : v === "session" ? sessionV() : historyV();
   v = view.name;
-  $("#app").innerHTML = '<div class="wrap' + (v === "home" ? " hmw" : "") + '">' + (v === "routine" && view.edit ? "" : brandH()) + h + "</div>" + (v === "home" || v === "history" ? islandH(v) : "");
+  $("#app").innerHTML = '<div class="wrap' + (v === "home" ? " hmw" : "") + '">' + (v === "home" || v === "history" ? brandH() : "") + h + "</div>" + (v === "home" || v === "history" ? islandH(v) : "");
   var sc_ = $("#stories"), cu_ = sc_ && sc_.querySelector(".cur"); if (sc_ && cu_) sc_.scrollLeft = Math.max(0, cu_.offsetLeft - (sc_.clientWidth - cu_.offsetWidth) / 2);
   [].forEach.call(document.querySelectorAll("[data-field=scmt]"), function (t) { if (t.value) cmtFit(t, 44); });
   fitPills();
